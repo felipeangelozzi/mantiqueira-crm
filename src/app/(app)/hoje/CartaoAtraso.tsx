@@ -27,7 +27,7 @@ export async function CartaoAtraso({ usuarioId }: { usuarioId: string }) {
         <Banner
           tom="atencao"
           titulo="O acesso ao Google Tarefas expirou."
-          texto="Suas tarefas pararam de ir para a lista Órbita."
+          texto="Suas tarefas pararam de ir para a lista Mantiqueira."
           acao={<Button href="/configuracoes">Reconectar</Button>}
         />
       ) : null}

@@ -13,7 +13,7 @@ import {
 import { registrarFalha } from "@/lib/registro";
 import { FormularioConferir, FormularioRegistro } from "./Formularios";
 
-export const metadata = { title: "Aprovar aparelho · Sistema Órbita" };
+export const metadata = { title: "Aprovar aparelho · CRM Mantiqueira" };
 
 /** Nunca pré-renderizar nem pré-carregar: a tela tem efeito no servidor. */
 export const dynamic = "force-dynamic";
@@ -40,7 +40,7 @@ export default async function PaginaDispositivo() {
     return (
       <MolduraAuth
         titulo="Registrar este aparelho"
-        subtitulo="O Sistema Órbita só abre em aparelhos aprovados."
+        subtitulo="O CRM Mantiqueira só abre em aparelhos aprovados."
       >
         <div className="flex flex-col gap-4">
           <FormularioRegistro nomeSugerido={await nomeSugerido()} />
@@ -85,7 +85,7 @@ export default async function PaginaDispositivo() {
     >
       <div className="flex flex-col gap-5">
         <p className="text-[13px] text-texto-2">
-          Abra o Sistema Órbita num aparelho já aprovado e vá em Configurações,
+          Abra o CRM Mantiqueira num aparelho já aprovado e vá em Configurações,
           Dispositivos. Aprove o código abaixo. Se não tiver outro aparelho, peça ao
           administrador.
         </p>

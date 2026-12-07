@@ -34,7 +34,7 @@ import { Kanban } from "./Kanban";
 import { TabelaNegocios } from "./TabelaNegocios";
 import { Visoes } from "./Visoes";
 
-export const metadata = { title: "Negócios · Sistema Órbita" };
+export const metadata = { title: "Negócios · CRM Mantiqueira" };
 
 export default async function PaginaNegocios({
   searchParams,

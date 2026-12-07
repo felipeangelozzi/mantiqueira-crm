@@ -183,7 +183,7 @@ export function BarraLateral({
   return (
     <nav
       aria-label="Menu principal"
-      style={{ width: recolhido ? 64 : 232 }}
+      style={{ width: recolhido ? 64 : 248 }}
       className={cn(
         // Fixo na altura da janela: a página rola, o menu não cresce junto e o
         // rodapé (Gmail, usuário, Sair) fica sempre à vista. Em janela baixa,
@@ -200,11 +200,11 @@ export function BarraLateral({
             : "items-center justify-between gap-2 px-2.5",
         )}
       >
-        <Link href="/hoje" aria-label="Sistema Órbita, ir para Hoje">
+        <Link href="/hoje" aria-label="CRM Mantiqueira, ir para Hoje">
           {recolhido ? (
             <Logo simbolo largura={28} className="rounded-md" />
           ) : (
-            <Logo animado largura={124} />
+            <Logo largura={160} />
           )}
         </Link>
 

@@ -26,7 +26,7 @@ import { SeletorDoDia } from "./SeletorDoDia";
 import { EsqueletoTarefas, SecaoTarefas } from "./SecaoTarefas";
 import { CartaoAtraso } from "./CartaoAtraso";
 
-export const metadata = { title: "Hoje · Sistema Órbita" };
+export const metadata = { title: "Hoje · CRM Mantiqueira" };
 
 /**
  * A tela Hoje (refeita na ADM-66).

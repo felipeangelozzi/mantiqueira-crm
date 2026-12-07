@@ -3,7 +3,7 @@ import { Logo } from "@/components/layout/Logo";
 import { Descadastro } from "./Descadastro";
 
 export const metadata = {
-  title: "Descadastro · Órbita Solutions",
+  title: "Descadastro · Mantiqueira Estética Tech",
   robots: { index: false, follow: false },
 };
 
@@ -48,7 +48,7 @@ export default async function PaginaDescadastro({
         </Card>
 
         <p className="text-center text-[12px] text-texto-suave">
-          Órbita Solutions · Ribeirão Preto, SP · orbitasolutions.com.br
+          Mantiqueira Estética Tech · São João da Boa Vista, SP · @mantiqueiraesteticatech
         </p>
       </div>
     </main>

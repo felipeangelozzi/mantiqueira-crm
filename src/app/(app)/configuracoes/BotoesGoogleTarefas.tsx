@@ -86,7 +86,7 @@ export function BotaoDesconectarTarefas() {
   return (
     <form action={acao} className="flex flex-col items-start gap-1.5">
       <span className="max-w-[460px] text-xs text-texto-2">
-        Desconectar o Google Tarefas? A lista Órbita continua no seu Google, mas para
+        Desconectar o Google Tarefas? A lista Mantiqueira continua no seu Google, mas para
         de atualizar. O envio de e-mails não muda.
       </span>
       <div className="flex gap-2">

@@ -15,7 +15,7 @@ import { lerFiltrosContasEnvio, queryDeContasEnvio } from "@/lib/filtros";
 import { FiltrosContas } from "./FiltrosContas";
 import { TabelaContas } from "./TabelaContas";
 
-export const metadata = { title: "Contas de envio · Sistema Órbita" };
+export const metadata = { title: "Contas de envio · CRM Mantiqueira" };
 
 /**
  * Configurações > Contas de envio (ADM-44).

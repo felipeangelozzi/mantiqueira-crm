@@ -45,7 +45,7 @@ type Aba = "todos" | "aviso" | "erro";
 
 const SEM_CONTA: RemetenteDaSequencia = {
   remetente: "Sem conta de envio",
-  assinatura: "Órbita Solutions",
+  assinatura: "Mantiqueira Estética Tech",
 };
 
 export function FilaDoDia({ itens, remetentePorSequencia }: FilaDoDiaProps) {

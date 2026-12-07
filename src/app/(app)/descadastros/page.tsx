@@ -1,6 +1,6 @@
 import { PaginaEmBreve } from "../paginaEmBreve";
 
-export const metadata = { title: "Descadastros · Sistema Órbita" };
+export const metadata = { title: "Descadastros · CRM Mantiqueira" };
 
 export default function PaginaDescadastros() {
   return (

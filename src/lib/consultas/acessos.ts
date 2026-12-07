@@ -178,7 +178,7 @@ function comparar(a: LinhaDoAcesso, b: LinhaDoAcesso, ordem: OrdemMembros): numb
 }
 
 /**
- * Quem tem acesso ao Sistema Órbita: os membros e, misturadas entre eles, as
+ * Quem tem acesso ao CRM Mantiqueira: os membros e, misturadas entre eles, as
  * linhas de convite ainda não aceito.
  *
  * Só o Super Admin chega aqui: `membros_com_acesso()` devolve vazio para

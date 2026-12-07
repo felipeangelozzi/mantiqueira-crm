@@ -10,7 +10,7 @@ import {
 } from "@/lib/consultas/negocios";
 import { EditorProduto } from "./EditorProduto";
 
-export const metadata = { title: "Produto · Sistema Órbita" };
+export const metadata = { title: "Produto · CRM Mantiqueira" };
 
 /** A página lê e escreve, inclusive no Storage: nunca pré-renderizar. */
 export const dynamic = "force-dynamic";

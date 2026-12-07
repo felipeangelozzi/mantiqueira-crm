@@ -191,7 +191,7 @@ export function mensagemDoRetornoDoGmail(
 ): string {
   switch (motivo) {
     case "email_diferente":
-      return `Essa conta Google não é a sua${contaDoGoogle ? ` (${contaDoGoogle})` : ""}. Entre de novo com ${meuEmail ?? "o seu e-mail do Sistema Órbita"}, o mesmo e-mail do seu login no Sistema Órbita.`;
+      return `Essa conta Google não é a sua${contaDoGoogle ? ` (${contaDoGoogle})` : ""}. Entre de novo com ${meuEmail ?? "o seu e-mail do CRM Mantiqueira"}, o mesmo e-mail do seu login no CRM Mantiqueira.`;
     case "recusado":
       return "A conexão foi cancelada na tela do Google. Nada mudou.";
     case "sem_refresh":
@@ -199,7 +199,7 @@ export function mensagemDoRetornoDoGmail(
     case "estado_invalido":
       return "Esse pedido de conexão expirou. Comece de novo pelo botão Conectar Gmail.";
     case "nao_e_membro":
-      return "Só quem é membro do Sistema Órbita pode conectar um Gmail.";
+      return "Só quem é membro do CRM Mantiqueira pode conectar um Gmail.";
     case "sem_sessao":
       return "Sua sessão expirou. Entre de novo e tente outra vez.";
     default:

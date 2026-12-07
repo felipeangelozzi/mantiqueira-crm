@@ -1,6 +1,6 @@
 {
-  "name": "sistema-orbita",
-  "version": "1.0.22",
+  "name": "mantiqueira-crm",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

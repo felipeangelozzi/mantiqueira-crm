@@ -30,7 +30,7 @@ export async function MolduraAuth({
         }`}
       >
         <div className="flex items-center justify-between">
-          <Logo largura={132} />
+          <Logo largura={176} />
           <AlternarTema temaInicial={tema} />
         </div>
         <Card titulo={titulo} subtitulo={subtitulo}>

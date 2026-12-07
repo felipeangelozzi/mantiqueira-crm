@@ -48,7 +48,7 @@ export function AlterarSenha() {
     return (
       <Card
         titulo="Senha"
-        subtitulo="A senha que você usa para entrar no Sistema Órbita."
+        subtitulo="A senha que você usa para entrar no CRM Mantiqueira."
       >
         <Button onClick={() => setAberto(true)}>Alterar senha</Button>
       </Card>
@@ -58,7 +58,7 @@ export function AlterarSenha() {
   return (
     <Card
       titulo="Senha"
-      subtitulo="A senha que você usa para entrar no Sistema Órbita."
+      subtitulo="A senha que você usa para entrar no CRM Mantiqueira."
     >
       <form action={acao} className="flex max-w-[380px] flex-col gap-4">
         {estado.erro ? <Banner tom="erro" titulo={estado.erro} /> : null}

@@ -16,7 +16,7 @@ import {
 import { FiltrosTarefas } from "./FiltrosTarefas";
 import { TabelaTarefas } from "./TabelaTarefas";
 
-export const metadata = { title: "Tarefas · Sistema Órbita" };
+export const metadata = { title: "Tarefas · CRM Mantiqueira" };
 
 /**
  * Consulta das tarefas em aberto. Tarefa concluída deixa de ser tarefa e vira

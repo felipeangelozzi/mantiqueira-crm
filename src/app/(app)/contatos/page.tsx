@@ -14,7 +14,7 @@ import { FiltrosContatos } from "./FiltrosContatos";
 import { FormularioContato } from "./FormularioContato";
 import { TabelaContatos } from "./TabelaContatos";
 
-export const metadata = { title: "Contatos · Sistema Órbita" };
+export const metadata = { title: "Contatos · CRM Mantiqueira" };
 
 const AVISO_SEQUENCIA = "Disponível quando as sequências estiverem prontas (etapa 05)";
 

@@ -11,7 +11,7 @@ import { EditorSequencia } from "./EditorSequencia";
 
 import { abreNoEditor } from "@/lib/sequencia";
 
-export const metadata = { title: "Editar sequência · Sistema Órbita" };
+export const metadata = { title: "Editar sequência · CRM Mantiqueira" };
 
 /** "8h30 a 17h30", a partir das colunas time da sequência. */
 function faixaDaJanela(inicio: string, fim: string) {

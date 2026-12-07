@@ -1,7 +1,7 @@
 import { mcp } from "@/lib/mcp/servidor";
 
 /**
- * O servidor MCP do Sistema Órbita (ADM-52).
+ * O servidor MCP do CRM Mantiqueira (ADM-52).
  *
  * O endereço é exatamente `https://<host>/mcp`: é ele que o Felipe cola em
  * Configurações, Conectores, no Claude. A autenticação é o token Bearer do

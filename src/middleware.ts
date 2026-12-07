@@ -191,14 +191,6 @@ export const config = {
     // navegador busca sem cookie para instalar o app: o manifesto e o
     // service worker. Protegidos, o Chrome recebia o HTML de /entrar no
     // lugar deles e recusava a instalação.
-    //
-    // molpay-demo/assets/ e molpay-demo/produtos/ saem pelo mesmo motivo de
-    // marca/: são arquivo, não página. São o código genérico do portal molPay
-    // e as fotos da demonstração de fábrica, sem dado de cliente nenhum. A
-    // primeira abertura do portal faz cerca de 184 pedidos, e cada um dentro
-    // da cadeia custaria quatro idas ao Supabase. As PÁGINAS do portal
-    // (/molpay-demo, /molpay-demo/pos, /molpay-demo/admin e qualquer outra
-    // rota de SPA lá dentro) seguem na proteção, como qualquer tela do Admin.
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|marca/|molpay-demo/assets/|molpay-demo/produtos/|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|marca/|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico)$).*)",
   ],
 };

@@ -16,7 +16,7 @@ import { FormularioEmpresa } from "../contatos/FormularioEmpresa";
 import { FiltrosEmpresas } from "./FiltrosEmpresas";
 import { TabelaEmpresas } from "./TabelaEmpresas";
 
-export const metadata = { title: "Empresas · Sistema Órbita" };
+export const metadata = { title: "Empresas · CRM Mantiqueira" };
 
 export default async function PaginaEmpresas({
   searchParams,

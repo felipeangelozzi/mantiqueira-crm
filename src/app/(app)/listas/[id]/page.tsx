@@ -11,7 +11,7 @@ import { AcoesDaLista } from "../AcoesDaLista";
 import { EditorLista } from "../EditorLista";
 import { PreviaDaLista } from "./PreviaDaLista";
 
-export const metadata = { title: "Lista · Sistema Órbita" };
+export const metadata = { title: "Lista · CRM Mantiqueira" };
 
 export default async function PaginaDaLista({
   params,

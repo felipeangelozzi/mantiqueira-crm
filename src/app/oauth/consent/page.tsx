@@ -6,13 +6,13 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { registrarFalha } from "@/lib/registro";
 import { Botoes } from "./Botoes";
 
-export const metadata = { title: "Permitir acesso · Sistema Órbita" };
+export const metadata = { title: "Permitir acesso · CRM Mantiqueira" };
 
 /** Nunca pré-renderizar: cada visita traz um pedido de autorização diferente. */
 export const dynamic = "force-dynamic";
 
 /**
- * A tela que autoriza o Claude a consultar o Sistema Órbita (ADM-52).
+ * A tela que autoriza o Claude a consultar o CRM Mantiqueira (ADM-52).
  *
  * Não está em LIBERADAS do middleware, de propósito: exige sessão, MFA,
  * membro e aparelho aprovado, como qualquer outra página. É isso que faz a
@@ -52,7 +52,7 @@ export default async function PaginaConsentimento({
   } = await supabase.auth.getUser();
 
   return (
-    <MolduraAuth titulo="Permitir acesso ao Sistema Órbita" largura="larga">
+    <MolduraAuth titulo="Permitir acesso ao CRM Mantiqueira" largura="larga">
       <div className="flex flex-col gap-5">
         <dl className="flex flex-col gap-3 rounded-card border border-linha bg-fundo px-4 py-3.5">
           <div className="flex flex-col gap-0.5">

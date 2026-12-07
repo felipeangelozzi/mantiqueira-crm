@@ -5,7 +5,7 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { COOKIE_TEMA, TEMA_PADRAO, ehTema } from "@/lib/tema";
 import { FormularioEntrada } from "./FormularioEntrada";
 
-export const metadata = { title: "Entrar · Sistema Órbita" };
+export const metadata = { title: "Entrar · CRM Mantiqueira" };
 
 export default async function PaginaEntrar({
   searchParams,
@@ -20,7 +20,7 @@ export default async function PaginaEntrar({
     <main className="flex min-h-dvh items-center justify-center p-6">
       <div className="flex w-full max-w-[380px] flex-col gap-6">
         <div className="flex items-center justify-between">
-          <Logo largura={132} />
+          <Logo largura={176} />
           <AlternarTema temaInicial={tema} />
         </div>
 
@@ -32,7 +32,7 @@ export default async function PaginaEntrar({
           />
         )}
 
-        <Card titulo="Entrar no Sistema Órbita" subtitulo="Acesso restrito à equipe.">
+        <Card titulo="Entrar no CRM Mantiqueira" subtitulo="Acesso restrito à equipe.">
           <FormularioEntrada de={de} />
         </Card>
       </div>

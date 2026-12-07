@@ -6,7 +6,7 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { passoDoLogin } from "@/lib/mfa";
 import { CadastroAutenticador } from "./CadastroAutenticador";
 
-export const metadata = { title: "Configurar autenticador · Sistema Órbita" };
+export const metadata = { title: "Configurar autenticador · CRM Mantiqueira" };
 
 /** Nunca pré-renderizar nem pré-carregar: a tela tem efeito no servidor. */
 export const dynamic = "force-dynamic";
@@ -33,7 +33,7 @@ export default async function PaginaAutenticador() {
   return (
     <MolduraAuth
       titulo="Configurar o autenticador"
-      subtitulo="O acesso ao Sistema Órbita pede um código que muda a cada 30 segundos."
+      subtitulo="O acesso ao CRM Mantiqueira pede um código que muda a cada 30 segundos."
       largura="larga"
     >
       <div className="flex flex-col gap-5">

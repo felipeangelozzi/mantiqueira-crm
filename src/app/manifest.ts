@@ -10,10 +10,10 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Sistema Órbita",
-    short_name: "Órbita",
+    name: "CRM Mantiqueira",
+    short_name: "Mantiqueira",
     description:
-      "CRM da Órbita Solutions: negócios, propostas, sequências e a tela Hoje.",
+      "CRM da Mantiqueira Estética Tech: clínicas, negócios, tarefas e a tela Hoje.",
     // `id` fixo: sem ele a identidade do app seria o `start_url`, e mudar
     // "/hoje" um dia criaria um app novo em vez de atualizar este. `scope`
     // em "/" para o app cobrir o sistema inteiro, não só a tela Hoje.
@@ -22,8 +22,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/hoje",
     display: "standalone",
     lang: "pt-BR",
-    theme_color: "#070A13",
-    background_color: "#070A13",
+    theme_color: "#12192B",
+    background_color: "#12192B",
     // O Chrome exige um 192 e um 512 "any" para oferecer a instalação, e o
     // "maskable" é o que o Android recorta sem comer a marca. Gerados por
     // scripts/gerar-icones.mjs a partir de src/app/icon.png.

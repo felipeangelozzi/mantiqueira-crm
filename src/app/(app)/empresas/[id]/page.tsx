@@ -37,7 +37,7 @@ import { RegistrarAtividade } from "./Formularios";
 import { LinhaDoTempo } from "./LinhaDoTempo";
 import { SeletorEstagio } from "./SeletorEstagio";
 
-export const metadata = { title: "Empresa · Sistema Órbita" };
+export const metadata = { title: "Empresa · CRM Mantiqueira" };
 
 /** O detalhe lê e escreve: nunca pré-renderizar. */
 export const dynamic = "force-dynamic";

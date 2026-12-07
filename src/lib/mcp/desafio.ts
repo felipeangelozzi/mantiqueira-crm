@@ -54,7 +54,7 @@ export function metadadosDoRecurso(
     resource: urlDoRecurso(origem),
     authorization_servers: [servidorDeAutorizacao(urlDoSupabase)],
     bearer_methods_supported: ["header"],
-    resource_name: "Sistema Órbita",
+    resource_name: "CRM Mantiqueira",
   };
 }
 

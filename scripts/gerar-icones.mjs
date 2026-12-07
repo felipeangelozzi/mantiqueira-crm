@@ -6,8 +6,8 @@
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
-/** Espaço Profundo do tokens.css, o mesmo das cores do manifesto. */
-const FUNDO = "#070A13";
+/** Noite do tokens.css, o mesmo das cores do manifesto. */
+const FUNDO = "#12192B";
 const ORIGEM = "src/app/icon.png";
 const DESTINO = "public/icones";
 

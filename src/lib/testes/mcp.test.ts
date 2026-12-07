@@ -236,7 +236,7 @@ test("os metadados apontam o recurso e o servidor de autorização", () => {
     resource: `${ORIGEM}/mcp`,
     authorization_servers: [`${SUPABASE}/auth/v1`],
     bearer_methods_supported: ["header"],
-    resource_name: "Sistema Órbita",
+    resource_name: "CRM Mantiqueira",
   });
 });
 

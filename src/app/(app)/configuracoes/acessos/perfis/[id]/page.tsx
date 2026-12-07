@@ -7,7 +7,7 @@ import { buscarPerfil } from "@/lib/consultas/acessos";
 import { matrizCheia } from "@/lib/permissoes";
 import { EditorPerfil } from "./EditorPerfil";
 
-export const metadata = { title: "Perfil · Sistema Órbita" };
+export const metadata = { title: "Perfil · CRM Mantiqueira" };
 
 /**
  * Editor de perfil (ADM-64). O id `novo` cria.

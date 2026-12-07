@@ -12,7 +12,7 @@ import { EditorRecado } from "./EditorRecado";
 import { FiltrosRecados } from "./FiltrosRecados";
 import { TabelaRecados } from "./TabelaRecados";
 
-export const metadata = { title: "Recados · Sistema Órbita" };
+export const metadata = { title: "Recados · CRM Mantiqueira" };
 
 /**
  * Configurações > Recados (ADM-66).

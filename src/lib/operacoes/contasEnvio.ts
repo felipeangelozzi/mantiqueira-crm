@@ -191,7 +191,7 @@ export async function pausarContaDeEnvio(
 /**
  * Desliga a sincronização com o Google Tarefas da própria pessoa.
  *
- * A lista "Órbita" continua no Google, só para de atualizar, e o Gmail de
+ * A lista "Mantiqueira" continua no Google, só para de atualizar, e o Gmail de
  * envio não muda: é a mesma conta, mas outra permissão. Quem decide é
  * `google_tarefas_desativar()`, que só mexe na conta de quem chama.
  */

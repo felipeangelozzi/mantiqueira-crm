@@ -104,7 +104,7 @@ export async function PainelDeEnvios({
     remetentePorSequencia[s.id] = {
       remetente: `${c.nome_remetente} <${c.email}>`,
       assinatura:
-        c.assinatura?.trim() || `${c.nome_remetente} · Órbita Solutions`,
+        c.assinatura?.trim() || `${c.nome_remetente} · Mantiqueira Estética Tech`,
     };
   }
 

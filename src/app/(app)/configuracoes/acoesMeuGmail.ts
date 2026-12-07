@@ -111,6 +111,6 @@ export async function desconectarGoogleTarefas(
   revalidatePath(CAMINHO);
   revalidatePath("/hoje");
   return {
-    aviso: "Google Tarefas desconectado. A lista Órbita continua no seu Google, mas para de atualizar.",
+    aviso: "Google Tarefas desconectado. A lista Mantiqueira continua no seu Google, mas para de atualizar.",
   };
 }

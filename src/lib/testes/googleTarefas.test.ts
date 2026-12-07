@@ -34,9 +34,9 @@ const STATUS: StatusGoogleTarefas = {
 test("o aviso antes de conectar diz quantas sobem e quantas estão atrasadas", () => {
   assert.equal(
     avisoAntesDeConectar(31, 30),
-    "31 tarefas abertas vão para a lista Órbita, incluindo 30 atrasadas.",
+    "31 tarefas abertas vão para a lista Mantiqueira, incluindo 30 atrasadas.",
   );
-  assert.equal(avisoAntesDeConectar(1, 0), "1 tarefa aberta vai para a lista Órbita.");
+  assert.equal(avisoAntesDeConectar(1, 0), "1 tarefa aberta vai para a lista Mantiqueira.");
   assert.match(avisoAntesDeConectar(0, 0), /não tem tarefas abertas/);
 });
 
@@ -62,7 +62,7 @@ test("a última sincronização aparece em tempo relativo", () => {
 test("a volta do Google vira frase", () => {
   assert.deepEqual(mensagemDoRetornoDoTarefas("conectado", "", "31"), {
     tom: "acento",
-    texto: "Google Tarefas conectado. Enviando 31 tarefas para a lista Órbita.",
+    texto: "Google Tarefas conectado. Enviando 31 tarefas para a lista Mantiqueira.",
   });
   assert.equal(mensagemDoRetornoDoTarefas("erro", "sem_permissao_tarefas", "")?.tom, "erro");
   assert.match(

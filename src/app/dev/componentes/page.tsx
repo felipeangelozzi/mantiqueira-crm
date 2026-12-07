@@ -38,7 +38,7 @@ import {
   type StatusSelo,
 } from "@/lib/rotulos";
 
-export const metadata = { title: "Componentes · Sistema Órbita" };
+export const metadata = { title: "Componentes · CRM Mantiqueira" };
 
 const ICONES: NomeIcone[] = [
   "mais",

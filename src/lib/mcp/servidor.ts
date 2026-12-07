@@ -10,7 +10,7 @@ import {
 import { opcoesDoServidor } from "./opcoes";
 
 /**
- * O servidor MCP do Sistema Órbita, montado em `/mcp`.
+ * O servidor MCP do CRM Mantiqueira, montado em `/mcp`.
  *
  * Transporte HTTP streamable, sem sessão e sem Redis: cada requisição traz o
  * seu token e monta o seu próprio servidor. É o que cabe numa rota do app na

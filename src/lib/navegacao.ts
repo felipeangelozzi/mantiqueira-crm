@@ -12,7 +12,6 @@ import {
   KanbanSquare,
   ListFilter,
   Plug,
-  Presentation,
   Send,
   Smartphone,
   SlidersVertical,
@@ -115,25 +114,6 @@ export const GRUPOS: GrupoMenu[] = [
         rotulo: "Propostas",
         icone: FileText,
         sinonimos: ["orcamento", "cotacao", "proposta comercial"],
-      },
-      /**
-       * Não é uma tela do Órbita: é o portal molPay servido de
-       * `public/molpay-demo/`, para o comercial apresentar ao prospect. Abre
-       * em nova aba e some do celular. Ver next.config.ts (ADM-58).
-       */
-      {
-        href: "/molpay-demo/",
-        rotulo: "Demo molPay",
-        icone: Presentation,
-        semCelular: true,
-        novaAba: true,
-        sinonimos: [
-          "demonstracao",
-          "prototipo",
-          "portal molPay",
-          "apresentar",
-          "demo",
-        ],
       },
     ],
   },

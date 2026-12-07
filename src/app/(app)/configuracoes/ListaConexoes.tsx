@@ -58,8 +58,8 @@ export async function ListaConexoes({ meuUserId }: { meuUserId: string }) {
   return (
     <div className="flex flex-col gap-4">
       <Card
-        titulo="Conectar o Claude ao Sistema Órbita"
-        subtitulo="No Claude, abra Configurações, Conectores, Adicionar conector personalizado, cole o endereço abaixo e faça login com a sua conta da Órbita."
+        titulo="Conectar o Claude ao CRM Mantiqueira"
+        subtitulo="No Claude, abra Configurações, Conectores, Adicionar conector personalizado, cole o endereço abaixo e faça login com a sua conta da Mantiqueira."
       >
         <div className="flex flex-wrap items-center gap-3">
           <code className="min-w-0 flex-1 overflow-x-auto rounded-sm border border-linha bg-fundo px-3 py-2 text-[13px] tabular-nums">
@@ -79,7 +79,7 @@ export async function ListaConexoes({ meuUserId }: { meuUserId: string }) {
           <EmptyState
             icone="bloqueio"
             titulo="Nenhuma conexão ainda"
-            texto="Ao autorizar o Claude a consultar o Sistema Órbita, a conexão aparece aqui."
+            texto="Ao autorizar o Claude a consultar o CRM Mantiqueira, a conexão aparece aqui."
           />
         </Card>
       ) : (

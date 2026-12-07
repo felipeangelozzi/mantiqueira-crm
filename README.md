@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRM Mantiqueira
 
-## Getting Started
+CRM da Mantiqueira Estética Tech: clínicas, negócios, tarefas, a tela Hoje e a
+passagem das oportunidades de equipamentos Cromatic.
 
-First, run the development server:
+Nasceu como cópia do Sistema Órbita (`felipeangelozzi/orbita-admin`, `main` em
+195db70, v1.0.22) e segue a mesma base: Next.js 16, Supabase, Tailwind 4 e o
+MCP para o Claude operar o CRM. As regras herdadas estão em
+`docs/produto/BIBLIA.md`; o que é próprio da Mantiqueira vai sendo registrado
+lá à medida que cada fase entra.
+
+## Rodar
 
 ```bash
+cp .env.example .env.local   # preencha com o projeto Supabase da Mantiqueira
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm test`, `npm run lint` e `npx tsc --noEmit` antes de cada PR.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Marca
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Manual da Marca v1 (dezembro de 2026): paleta "Crepúsculo da serra" em
+`src/styles/tokens.css` (Noite, Névoa, Índigo, Âmbar e o gradiente só no
+símbolo), Inter e JetBrains Mono, logos em `public/marca/`. Os ícones do app
+saem de `src/app/icon.png` com `node scripts/gerar-icones.mjs`.
