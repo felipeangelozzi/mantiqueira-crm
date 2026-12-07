@@ -106,7 +106,7 @@ export function BlocoPropostas({
             </div>
             <p className="m-0 text-[12px] text-texto-suave">
               {formato === "completa"
-                ? "Capa, Sobre a Órbita, solução por produto, investimento, condições e próximos passos."
+                ? "Capa, Sobre a Mantiqueira, solução por produto, investimento, condições e próximos passos."
                 : "Uma ou duas páginas: solução resumida, investimento e condições."}
             </p>
 

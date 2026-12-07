@@ -8,7 +8,7 @@ import { BUCKET_PROPOSTA } from "@/lib/consultas/propostas";
 import type { EstadoAcao } from "./acoesFunil";
 
 /**
- * Configurações das propostas (ADM-36): o PDF institucional "Sobre a Órbita",
+ * Configurações das propostas (ADM-36): o PDF institucional "Sobre a Mantiqueira",
  * os próximos passos de cada linha de negócio e a validade padrão.
  *
  * Escrever é só para admin, e a trava está na regra de linha do banco. Como

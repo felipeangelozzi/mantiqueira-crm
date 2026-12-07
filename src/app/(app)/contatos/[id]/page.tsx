@@ -36,7 +36,7 @@ import { BotaoNovaTarefa } from "../../negocios/Tarefas";
 import { LinhaDoTempo } from "../../empresas/[id]/LinhaDoTempo";
 import { FormularioContato } from "../FormularioContato";
 
-export const metadata = { title: "Contato · Sistema Órbita" };
+export const metadata = { title: "Contato · CRM Mantiqueira" };
 
 /** O detalhe lê e escreve: nunca pré-renderizar. */
 export const dynamic = "force-dynamic";

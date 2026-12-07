@@ -44,7 +44,7 @@ import { BlocoProdutos } from "./BlocoProdutos";
 import { BlocoPropostas } from "./BlocoPropostas";
 import { BlocoTarefas } from "./BlocoTarefas";
 
-export const metadata = { title: "Negócio · Sistema Órbita" };
+export const metadata = { title: "Negócio · CRM Mantiqueira" };
 
 /** O detalhe lê e escreve: nunca pré-renderizar. */
 export const dynamic = "force-dynamic";

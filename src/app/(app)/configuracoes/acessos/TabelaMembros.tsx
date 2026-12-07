@@ -144,7 +144,7 @@ function Linha({
 }
 
 /**
- * Quem tem acesso ao Sistema Órbita (ADM-59, refeita na ADM-64).
+ * Quem tem acesso ao CRM Mantiqueira (ADM-59, refeita na ADM-64).
  *
  * Uma lista só, com os convites pendentes entre os membros. Só o Super Admin
  * chega aqui: a aba Acessos não existe para mais ninguém, e a função do banco

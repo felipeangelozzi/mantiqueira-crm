@@ -41,7 +41,6 @@ test("cada grupo tem os itens certos, na ordem certa", () => {
     "Negócios",
     "Tarefas",
     "Propostas",
-    "Demo molPay",
   ]);
   assert.deepEqual(porGrupo["Prospecção"], [
     "Sequências",
@@ -88,8 +87,7 @@ test("nenhuma rota se repete no menu", () => {
 /* --------------------------------------------- Itens que abrem fora */
 
 /*
- * A Demo molPay (ADM-58) é o portal molPay servido de `public/molpay-demo/`.
- * Não é rota do Next, então nenhum dos três lugares que usam o menu pode
+ * Item com novaAba (a Demo molPay do Sistema Órbita era um) não é rota do Next, então nenhum dos três lugares que usam o menu pode
  * navegar para ela por dentro: a barra lateral usa âncora crua em vez de
  * next/link, e a busca Ctrl+K usa window.open em vez de router.push. O que
  * dá para medir daqui é o dado de que esses dois dependem.
@@ -101,12 +99,10 @@ test("item com novaAba não usa navegação interna: a marca chega à busca", ()
 
   // Perder a marca no caminho faria a busca cair no router.push e dar 404.
   assert.deepEqual(naBusca, noMenu);
-  assert.ok(noMenu.includes("/molpay-demo/"));
 });
 
 test("quem não abre em nova aba não recebe a marca por engano", () => {
   for (const pagina of PAGINAS) {
-    if (pagina.href === "/molpay-demo/") continue;
     assert.equal(pagina.novaAba, undefined, pagina.rotulo);
   }
 });
@@ -121,7 +117,6 @@ test("novaAba é sempre true, nunca false: o campo é opcional, não um sim/não
 
 test("item com semCelular some do celular por inteiro", () => {
   const some = MENU.filter((i) => i.semCelular).map((i) => i.href);
-  assert.ok(some.includes("/molpay-demo/"));
 
   for (const href of some) {
     // Nem na barra inferior, nem na folha "Mais": 24 MB e de 12 a 17 s na

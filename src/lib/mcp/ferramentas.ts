@@ -187,7 +187,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     {
       title: "Minhas permissões",
       description:
-        "O que você alcança no Sistema Órbita: se é Super Admin, qual é o seu perfil, o nível de cada área (Sem acesso, Visualiza ou Edita), se pode aprovar propostas e quais funis de negócios você alcança, com o nível em cada um. Consulte antes de concluir que algo não existe: uma lista vazia pode ser falta de acesso, não falta de dado.",
+        "O que você alcança no CRM Mantiqueira: se é Super Admin, qual é o seu perfil, o nível de cada área (Sem acesso, Visualiza ou Edita), se pode aprovar propostas e quais funis de negócios você alcança, com o nível em cada um. Consulte antes de concluir que algo não existe: uma lista vazia pode ser falta de acesso, não falta de dado.",
       annotations: { readOnlyHint: true },
     },
     async () => {
@@ -719,7 +719,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     {
       title: "Status do Google Tarefas",
       description:
-        "Se as suas tarefas estão indo para a lista Órbita do seu Google Tarefas: conectado ou não, quando sincronizou, quantas foram, quantas esperam na fila e se o acesso expirou. As tarefas que você cria ou conclui por aqui sincronizam sozinhas. Conectar e desconectar é só na tela, em Configurações.",
+        "Se as suas tarefas estão indo para a lista Mantiqueira do seu Google Tarefas: conectado ou não, quando sincronizou, quantas foram, quantas esperam na fila e se o acesso expirou. As tarefas que você cria ou conclui por aqui sincronizam sozinhas. Conectar e desconectar é só na tela, em Configurações.",
       inputSchema: p.statusGoogleTarefasParams,
       annotations: { readOnlyHint: true },
     },

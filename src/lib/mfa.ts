@@ -5,7 +5,7 @@ import type { Database } from "@/lib/supabase/database.types";
 export type PassoDoLogin = "autenticador" | "codigo" | "pronto";
 
 /** Nome do fator TOTP, como aparece no app autenticador. */
-export const NOME_DO_FATOR = "Sistema Órbita";
+export const NOME_DO_FATOR = "CRM Mantiqueira";
 
 /**
  * O que falta para a sessão virar aal2.

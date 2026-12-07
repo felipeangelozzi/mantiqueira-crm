@@ -10,7 +10,7 @@ import {
 } from "@/lib/consultas/propostas";
 import { EditorProposta } from "./EditorProposta";
 
-export const metadata = { title: "Proposta · Sistema Órbita" };
+export const metadata = { title: "Proposta · CRM Mantiqueira" };
 
 /** A proposta lê e escreve: nunca pré-renderizar. */
 export const dynamic = "force-dynamic";

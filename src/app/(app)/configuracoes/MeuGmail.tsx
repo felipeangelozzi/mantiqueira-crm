@@ -53,7 +53,7 @@ export async function MeuGmail({
         <EmptyState
           icone="email"
           titulo="Você ainda não conectou seu Gmail."
-          texto="Conecte para que suas sequências enviem pela sua caixa. Só a sua conta da Órbita serve: o e-mail do Google precisa ser o mesmo do seu login."
+          texto="Conecte para que suas sequências enviem pela sua caixa. Só a sua conta da Mantiqueira serve: o e-mail do Google precisa ser o mesmo do seu login."
           acao={<BotaoConectar voltarPara={voltarPara} />}
         />
       </Card>
@@ -110,7 +110,7 @@ export async function MeuGmail({
 
         {/*
           O limite é guarda do produto, não preferência: quem o sobe arrisca a
-          reputação do domínio da Órbita inteiro. Fica visível e fora de
+          reputação do domínio da Mantiqueira inteiro. Fica visível e fora de
           alcance, com o caminho de quem muda.
         */}
         <p className="border-t border-linha pt-3 text-[12.5px] text-texto-suave">

@@ -22,7 +22,7 @@ import { ConfiguracoesPropostas } from "./ConfiguracoesPropostas";
 import { TiposDeTarefa } from "./TiposDeTarefa";
 import { getTiposTarefa } from "@/lib/consultas/tiposTarefa";
 
-export const metadata = { title: "Configurações · Sistema Órbita" };
+export const metadata = { title: "Configurações · CRM Mantiqueira" };
 
 /**
  * As abas de Configurações, e quem alcança cada uma (ADM-64).
@@ -168,7 +168,7 @@ export default async function PaginaConfiguracoes({
           <section className="flex flex-col gap-3">
             <h2 className="t-rotulo text-texto-suave">Dispositivos</h2>
             <p className="max-w-[560px] text-[13px] text-texto-suave">
-              O Sistema Órbita só abre em aparelhos aprovados. Para liberar um aparelho
+              O CRM Mantiqueira só abre em aparelhos aprovados. Para liberar um aparelho
               novo, confira o código que aparece nele e aprove aqui.
             </p>
             {membro ? (
@@ -196,7 +196,7 @@ export default async function PaginaConfiguracoes({
               <h2 className="t-rotulo text-texto-suave">Meu Gmail de envio</h2>
               <p className="max-w-[560px] text-[13px] text-texto-suave">
                 Suas sequências enviam pela sua própria caixa. Conecte a conta
-                do Google com o mesmo e-mail do seu login no Sistema Órbita.
+                do Google com o mesmo e-mail do seu login no CRM Mantiqueira.
               </p>
               <Suspense fallback={<EsqueletoMeuGmail />}>
                 <MeuGmail meuUserId={membro.userId} voltarPara="/configuracoes" />
@@ -221,7 +221,7 @@ export default async function PaginaConfiguracoes({
         <section className="flex flex-col gap-3">
           <h2 className="t-rotulo text-texto-suave">Conexões</h2>
           <p className="max-w-[560px] text-[13px] text-texto-suave">
-            Aplicativos que você autorizou a consultar o Sistema Órbita em seu
+            Aplicativos que você autorizou a consultar o CRM Mantiqueira em seu
             nome. Eles enxergam só o que você enxerga. Revogue o acesso quando
             não precisar mais.
           </p>

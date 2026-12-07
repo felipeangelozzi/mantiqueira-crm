@@ -24,7 +24,7 @@ export async function GoogleTarefas({ voltarPara }: { voltarPara: string }) {
       <Card>
         <div className="flex flex-col gap-3">
           <p className="m-0 max-w-[560px] text-[13px] text-texto-2">
-            Suas tarefas do Órbita aparecem numa lista &quot;Órbita&quot; no seu Google, e o
+            Suas tarefas do CRM aparecem numa lista &quot;Mantiqueira&quot; no seu Google, e o
             que você concluir lá conclui aqui.
           </p>
           <p className="m-0 text-[13px] text-texto">
@@ -52,7 +52,7 @@ export async function GoogleTarefas({ voltarPara }: { voltarPara: string }) {
           <dt className="text-texto-suave">Conta</dt>
           <dd className="m-0 text-texto">{status.email}</dd>
           <dt className="text-texto-suave">Lista</dt>
-          <dd className="m-0 text-texto">Órbita</dd>
+          <dd className="m-0 text-texto">Mantiqueira</dd>
           <dt className="text-texto-suave">Última sincronização</dt>
           <dd className="m-0 text-texto">{tempoDesde(status.ultimaSincronizacao)}</dd>
           <dt className="text-texto-suave">Sincronizadas</dt>

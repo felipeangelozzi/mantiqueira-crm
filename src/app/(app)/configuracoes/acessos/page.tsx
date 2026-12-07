@@ -14,7 +14,7 @@ import { TabelaMembros } from "./TabelaMembros";
 import { CartoesPerfis } from "./CartoesPerfis";
 import { FormularioConvite } from "./AcoesMembro";
 
-export const metadata = { title: "Acessos · Sistema Órbita" };
+export const metadata = { title: "Acessos · CRM Mantiqueira" };
 
 const ABAS = [
   { valor: "membros", rotulo: "Membros" },
@@ -117,7 +117,7 @@ export default async function PaginaAcessos({
       {aba === "membros" ? (
         <>
           <p className="max-w-[560px] text-[13px] text-texto-suave">
-            Quem tem acesso ao Sistema Órbita. O convite chega por e-mail, e o
+            Quem tem acesso ao CRM Mantiqueira. O convite chega por e-mail, e o
             acesso começa quando a pessoa define a senha.
           </p>
 

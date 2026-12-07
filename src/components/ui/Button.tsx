@@ -11,7 +11,7 @@ import { Icone, type NomeIcone } from "./Icone";
 export type VarianteBotao = "primario" | "secundario" | "fantasma" | "perigo";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primario: Gradiente Órbita, um por tela. secundario: padrão. fantasma: ação de texto. perigo: cancela ou remove. */
+  /** primario: cor do acento, um por tela. secundario: padrão. fantasma: ação de texto. perigo: cancela ou remove. */
   variante?: VarianteBotao;
   /** toque = 44px, para celular. */
   tamanho?: "padrao" | "toque";

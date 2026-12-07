@@ -15,7 +15,7 @@ import {
 import { FiltrosPropostas } from "./FiltrosPropostas";
 import { TabelaPropostas } from "./TabelaPropostas";
 
-export const metadata = { title: "Propostas · Sistema Órbita" };
+export const metadata = { title: "Propostas · CRM Mantiqueira" };
 
 /**
  * Consulta das propostas. A proposta nasce no negócio, pelo botão "Gerar

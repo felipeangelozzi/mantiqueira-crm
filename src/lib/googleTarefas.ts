@@ -27,9 +27,9 @@ export interface StatusGoogleTarefas {
 /** A frase de antes de conectar, para ninguém se assustar com a lista cheia. */
 export function avisoAntesDeConectar(abertas: number, vencidas: number): string {
   if (abertas <= 0) {
-    return "Você não tem tarefas abertas agora. As próximas vão para a lista Órbita assim que forem criadas.";
+    return "Você não tem tarefas abertas agora. As próximas vão para a lista Mantiqueira assim que forem criadas.";
   }
-  const base = `${abertas} ${abertas === 1 ? "tarefa aberta vai" : "tarefas abertas vão"} para a lista Órbita`;
+  const base = `${abertas} ${abertas === 1 ? "tarefa aberta vai" : "tarefas abertas vão"} para a lista Mantiqueira`;
   if (vencidas <= 0) return `${base}.`;
   return `${base}, incluindo ${vencidas} ${vencidas === 1 ? "atrasada" : "atrasadas"}.`;
 }
@@ -67,8 +67,8 @@ export function mensagemDoRetornoDoTarefas(
       tom: "acento",
       texto:
         Number.isFinite(n) && n > 0
-          ? `Google Tarefas conectado. Enviando ${n} ${n === 1 ? "tarefa" : "tarefas"} para a lista Órbita.`
-          : "Google Tarefas conectado. Suas próximas tarefas vão para a lista Órbita.",
+          ? `Google Tarefas conectado. Enviando ${n} ${n === 1 ? "tarefa" : "tarefas"} para a lista Mantiqueira.`
+          : "Google Tarefas conectado. Suas próximas tarefas vão para a lista Mantiqueira.",
     };
   }
   if (resultado === "erro") {

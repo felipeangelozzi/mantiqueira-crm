@@ -1,4 +1,4 @@
-/* Órbita Solutions · tema do Tailwind v4.
+/* Mantiqueira Estética Tech · tema do Tailwind v4 (herdado do CRM Mantiqueira).
    Use no CSS global, DEPOIS de importar tokens.css:
      @import "tailwindcss";
      @import "../../docs/design/tokens/tokens.css";   (ou copie tokens.css para src/styles)
@@ -30,6 +30,7 @@
   --color-espaco-profundo: var(--espaco-profundo);
   --color-branco-estelar: var(--branco-estelar);
 
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
   --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-sm: 8px;
@@ -41,6 +42,14 @@
   --shadow-flutuante: var(--sombra-flutuante);
 }
 
+/* Fundo do botão primário. Cor sólida do acento (âmbar no escuro, índigo no
+   claro): o manual proíbe o gradiente Crepúsculo como fundo. O nome ficou do
+   CRM Mantiqueira para não mexer em todos os botões. */
 @utility bg-orbita {
-  background-image: linear-gradient(135deg, var(--azul-orbita), var(--azul-orbita-fim));
+  background-color: var(--acento);
+}
+
+/* Barra fina com o gradiente Crepúsculo, o único uso dele fora do símbolo. */
+@utility barra-crepusculo {
+  background-image: var(--gradiente-crepusculo);
 }

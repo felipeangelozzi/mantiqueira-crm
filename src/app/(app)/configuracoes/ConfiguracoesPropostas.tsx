@@ -191,7 +191,7 @@ function SobreOrbita({
 
   return (
     <Card
-      titulo="Sobre a Órbita (PDF institucional)"
+      titulo="Sobre a Mantiqueira (PDF institucional)"
       subtitulo="Entra logo depois da capa, só na proposta Completa."
     >
       <div className="flex flex-col gap-3">
@@ -210,7 +210,7 @@ function SobreOrbita({
               disabled={ocupado}
               className="min-w-0 flex-1 cursor-pointer truncate border-0 bg-transparent p-0 text-left text-[12.5px] text-acento hover:underline"
             >
-              {sobre.nome ?? "Sobre a Órbita.pdf"}
+              {sobre.nome ?? "Sobre a Mantiqueira.pdf"}
             </button>
             <span className="flex-none text-[11.5px] tabular-nums text-texto-suave">
               {sobre.paginas ?? 0} página{sobre.paginas === 1 ? "" : "s"}
@@ -219,7 +219,7 @@ function SobreOrbita({
         ) : (
           <p className="m-0 rounded-card border border-dashed border-linha px-3 py-4 text-center text-[12.5px] text-texto-suave">
             Nenhum PDF institucional. Sem ele, a proposta Completa sai sem a
-            página Sobre a Órbita.
+            página Sobre a Mantiqueira.
           </p>
         )}
 

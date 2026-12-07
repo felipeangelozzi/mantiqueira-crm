@@ -14,7 +14,7 @@ import { FiltrosSequencias } from "./FiltrosSequencias";
 import { TabelaSequencias } from "./TabelaSequencias";
 import { PainelDeEnvios } from "./painel/PainelDeEnvios";
 
-export const metadata = { title: "Sequências · Sistema Órbita" };
+export const metadata = { title: "Sequências · CRM Mantiqueira" };
 
 export default async function PaginaSequencias({
   searchParams,

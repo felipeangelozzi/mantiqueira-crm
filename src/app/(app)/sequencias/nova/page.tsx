@@ -8,7 +8,7 @@ import { contasParaSeletor } from "@/lib/consultas/contasEnvio";
 import { contaConectada, opcoesDeConta } from "@/lib/contasEnvio";
 import { EditorSequencia } from "../[id]/editar/EditorSequencia";
 
-export const metadata = { title: "Nova sequência · Sistema Órbita" };
+export const metadata = { title: "Nova sequência · CRM Mantiqueira" };
 
 export default async function PaginaNovaSequencia() {
   const [{ envio, iniciais, tema, comErro, membro, permissoes }, listas, contas, contatos] =

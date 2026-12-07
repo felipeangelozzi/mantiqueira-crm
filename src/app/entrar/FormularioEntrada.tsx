@@ -47,7 +47,7 @@ export function FormularioEntrada({ de }: { de?: string }) {
           name="email"
           type="email"
           autoComplete="username"
-          placeholder="voce@orbitasolutions.com.br"
+          placeholder="voce@mantiqueiraesteticatech.com.br"
         />
         <TextField
           rotulo="Senha"

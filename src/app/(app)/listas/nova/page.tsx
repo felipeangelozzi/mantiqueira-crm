@@ -5,7 +5,7 @@ import { contextoApp } from "@/lib/contextoApp";
 import { lotesDisponiveis } from "@/lib/consultas/listas";
 import { EditorLista } from "../EditorLista";
 
-export const metadata = { title: "Nova lista · Sistema Órbita" };
+export const metadata = { title: "Nova lista · CRM Mantiqueira" };
 
 export default async function PaginaNovaLista() {
   const [{ envio, iniciais, tema, comErro }, lotes] = await Promise.all([

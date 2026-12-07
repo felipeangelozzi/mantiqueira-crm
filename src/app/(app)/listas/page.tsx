@@ -11,7 +11,7 @@ import { lerFiltrosListas, queryDeListas } from "@/lib/filtros";
 import { FiltrosListas } from "./FiltrosListas";
 import { TabelaListas } from "./TabelaListas";
 
-export const metadata = { title: "Listas · Sistema Órbita" };
+export const metadata = { title: "Listas · CRM Mantiqueira" };
 
 export default async function PaginaListas({
   searchParams,

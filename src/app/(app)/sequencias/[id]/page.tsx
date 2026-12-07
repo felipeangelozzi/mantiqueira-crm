@@ -20,7 +20,7 @@ import { AcoesDaSequencia } from "./AcoesDaSequencia";
 import { FiltrosDasInscricoes } from "./FiltrosInscricoes";
 import { Visoes } from "./Visoes";
 
-export const metadata = { title: "Sequência · Sistema Órbita" };
+export const metadata = { title: "Sequência · CRM Mantiqueira" };
 
 export default async function PaginaDaSequencia({
   params,

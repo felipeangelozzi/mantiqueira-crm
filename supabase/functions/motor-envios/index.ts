@@ -460,7 +460,7 @@ async function enviar(acesso: string, conta: Conta): Promise<ResultadoEnvio> {
 
     if (enviados > 0) await esperar(esperaAleatoria());
 
-    const messageId = `<${crypto.randomUUID()}@orbitasolutions.com.br>`;
+    const messageId = `<${crypto.randomUUID()}@mantiqueiraesteticatech.com.br>`;
     const { assunto, corpo, bruto } = montarMensagem(reserva, messageId);
 
     const payload: Record<string, string> = {

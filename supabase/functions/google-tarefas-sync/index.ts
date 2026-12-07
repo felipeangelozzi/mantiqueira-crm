@@ -10,7 +10,7 @@
  *      banco; aqui só se executa. Tela, funil e MCP chegam todos pela fila,
  *      porque quem enfileira é um gatilho em `atividades`.
  *
- *   2. VOLTA. Lê na lista "Órbita" o que mudou desde a última leitura. Só o
+ *   2. VOLTA. Lê na lista "Mantiqueira" o que mudou desde a última leitura. Só o
  *      concluído volta (decisão do Felipe, 30/11/2026): título, data e
  *      desmarcar são ignorados. Quem conclui é `concluir_tarefa_google()`,
  *      que grava `concluida_via = 'google_tarefas'` para o histórico.
@@ -29,7 +29,7 @@ const GOOGLE_CLIENT_SECRET = Deno.env.get("GOOGLE_CLIENT_SECRET")!;
 const APP_URL = (Deno.env.get("APP_URL") ?? "").replace(/\/+$/, "");
 
 const TASKS = "https://tasks.googleapis.com/tasks/v1";
-const NOME_LISTA = "Órbita";
+const NOME_LISTA = "Mantiqueira";
 const LIMITE_FILA = 100;
 
 const banco = createClient(SUPABASE_URL, SERVICE_ROLE, {
@@ -130,7 +130,7 @@ async function garantirLista(acesso: string, conta: Conta): Promise<string> {
 
   const resposta = await google(acesso, "POST", "/users/@me/lists", { title: NOME_LISTA });
   if (!resposta.ok) {
-    throw new Error(`Não foi possível criar a lista Órbita (${resposta.status}).`);
+    throw new Error(`Não foi possível criar a lista Mantiqueira (${resposta.status}).`);
   }
   const lista = await resposta.json();
   await banco.rpc("google_tarefas_marcar", { p_conta: conta.id, p_lista_id: lista.id });
@@ -148,7 +148,7 @@ function notas(item: Item): string {
   if (item.empresa) linhas.push(`Empresa: ${item.empresa}`);
   if (APP_URL && item.negocio_id) linhas.push(`${APP_URL}/negocios/${item.negocio_id}`);
   else if (APP_URL && item.empresa_id) linhas.push(`${APP_URL}/empresas/${item.empresa_id}`);
-  linhas.push("Concluir aqui conclui no Órbita.");
+  linhas.push("Concluir aqui conclui no CRM Mantiqueira.");
   return linhas.join("\n");
 }
 
@@ -397,7 +397,7 @@ async function rodada(lerVolta: boolean): Promise<Record<string, unknown>> {
       resumo[conta.email] = `${feitos} enviada(s), ${concluidas} concluída(s) pelo Google, ${erros} erro(s)`;
     } catch (falha) {
       if (falha instanceof ListaPerdida) {
-        // A pessoa apagou a lista "Órbita": recria e reenvia tudo na próxima volta.
+        // A pessoa apagou a lista "Mantiqueira": recria e reenvia tudo na próxima volta.
         await banco.rpc("google_tarefas_lista_perdida", { p_conta: conta.id });
         resumo[conta.email] = "lista recriada na próxima volta";
       } else if (falha instanceof SemAcesso) {

@@ -110,8 +110,8 @@ export function EditorSequencia(props: EditorSequenciaProps) {
   const assinatura =
     remetenteDaConta?.assinatura?.trim() ||
     (remetenteDaConta
-      ? `${remetenteDaConta.nome} · Órbita Solutions`
-      : "Órbita Solutions");
+      ? `${remetenteDaConta.nome} · Mantiqueira Estética Tech`
+      : "Mantiqueira Estética Tech");
   const remetente = remetenteDaConta
     ? `${remetenteDaConta.nome} <${remetenteDaConta.email}>`
     : "Sem conta";

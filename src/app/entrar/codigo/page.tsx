@@ -6,7 +6,7 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { fatorConfirmado, passoDoLogin } from "@/lib/mfa";
 import { FormularioCodigo } from "./FormularioCodigo";
 
-export const metadata = { title: "Código de acesso · Sistema Órbita" };
+export const metadata = { title: "Código de acesso · CRM Mantiqueira" };
 
 export default async function PaginaCodigo() {
   if (!supabaseConfigurado()) redirect("/entrar");

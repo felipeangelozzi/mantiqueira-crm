@@ -1,56 +1,71 @@
-/* Órbita Solutions · tokens. Gerado de tokens.json. Tema escuro é o padrão; claro com data-theme="claro" no <html>. */
+/* Mantiqueira Estética Tech · tokens. Paleta "Crepúsculo da serra" do Manual da Marca v1.
+   Tema escuro (Noite) é o padrão; claro (Névoa) com data-theme="claro" no <html>.
+   O gradiente Crepúsculo (âmbar > coral > magenta > violeta) é só do símbolo e
+   da barra fina sob títulos: nunca fundo de botão, cartão ou tela. */
 
 :root, [data-theme="escuro"] {
-  --espaco-profundo: #070A13;
-  --branco-estelar: #F8FAFC;
-  --cinza-nebulosa: #7588A3;
-  --azul-orbita: #1F8FFF;
-  --azul-orbita-fim: #0099E6;
-  --azul-noturno: #1C2F4D;
-  --orbitalab-fim: #BB33FF;
-  --fundo: var(--espaco-profundo);
-  --superficie: #0B111E;
-  --superficie-2: #111A2B;
-  --linha: #20283C;
-  --texto: var(--branco-estelar);
-  --texto-2: #C3CDDB;
-  --texto-suave: var(--cinza-nebulosa);
-  --acento: var(--azul-orbita);
-  --acento-fundo: rgba(31, 143, 255, 0.13);
-  --tag-fundo: var(--azul-noturno);
-  --tag-texto: var(--branco-estelar);
-  --texto-sobre-acento: var(--espaco-profundo);
+  --noite: #12192B;
+  --nevoa: #F7F4EF;
+  --indigo: #4B4A8F;
+  --ambar: #F4A259;
+  --coral: #E8735A;
+  --magenta: #C2559B;
+  --violeta: #7B5BC7;
+  --gradiente-crepusculo: linear-gradient(90deg, var(--ambar), var(--coral), var(--magenta), var(--violeta));
+
+  /* Nomes herdados do CRM Mantiqueira, mantidos para as classes que já usam.
+     Apontam para a paleta da Mantiqueira. */
+  --espaco-profundo: var(--noite);
+  --branco-estelar: var(--nevoa);
+  --cinza-nebulosa: #8C93A8;
+  --azul-orbita: var(--ambar);
+  --azul-orbita-fim: var(--ambar);
+  --azul-noturno: #262C55;
+
+  --fundo: var(--noite);
+  --superficie: #18213A;
+  --superficie-2: #1F2946;
+  --linha: #2A3453;
+  --texto: var(--nevoa);
+  --texto-2: #D3D5DE;
+  --texto-suave: #8C93A8;
+  --acento: var(--ambar);
+  --acento-fundo: rgba(244, 162, 89, 0.13);
+  --tag-fundo: #262C55;
+  --tag-texto: var(--nevoa);
+  --texto-sobre-acento: var(--noite);
   --sucesso: #3DD68C;
   --sucesso-fundo: rgba(61, 214, 140, 0.12);
-  --atencao: #F5B544;
-  --atencao-fundo: rgba(245, 181, 68, 0.12);
+  --atencao: #F2C94C;
+  --atencao-fundo: rgba(242, 201, 76, 0.12);
   --erro: #F87171;
   --erro-fundo: rgba(248, 113, 113, 0.12);
-  --barra-destaque: inset 0 2px 0 #1F8FFF;
+  --barra-destaque: inset 0 2px 0 var(--ambar);
   --sombra-flutuante: 0 12px 32px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
 [data-theme="claro"] {
-  --fundo: #F3F5F9;
+  --fundo: var(--nevoa);
   --superficie: #FFFFFF;
-  --superficie-2: #F7F9FC;
-  --linha: #E1E6EF;
-  --texto: var(--espaco-profundo);
-  --texto-2: #2B3648;
-  --texto-suave: #5A6A82;
-  --acento: #0B6FD6;
-  --acento-fundo: rgba(11, 111, 214, 0.09);
-  --tag-fundo: #E7F1FF;
-  --tag-texto: #0B4E99;
+  --superficie-2: #FBF9F5;
+  --linha: #E6E0D6;
+  --texto: var(--noite);
+  --texto-2: #2E3550;
+  --texto-suave: #676C84;
+  --acento: var(--indigo);
+  --acento-fundo: rgba(75, 74, 143, 0.10);
+  --tag-fundo: #ECEBF6;
+  --tag-texto: #3A3973;
+  --texto-sobre-acento: #FFFFFF;
   --sucesso: #13824F;
   --sucesso-fundo: rgba(19, 130, 79, 0.10);
   --atencao: #9A6100;
   --atencao-fundo: rgba(245, 181, 68, 0.18);
   --erro: #C2362F;
   --erro-fundo: rgba(194, 54, 47, 0.08);
-  --barra-destaque: inset 0 2px 0 #0B6FD6;
-  --sombra-flutuante: 0 12px 32px rgba(7, 10, 19, 0.12);
+  --barra-destaque: inset 0 2px 0 var(--indigo);
+  --sombra-flutuante: 0 12px 32px rgba(18, 25, 43, 0.12);
   color-scheme: light;
 }
 
@@ -86,7 +101,7 @@
   --altura-toque: 44px;
   --altura-linha: 48px;
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .t-titulo-pagina { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.56px; }

@@ -1,6 +1,6 @@
 import { PaginaEmBreve } from "../paginaEmBreve";
 
-export const metadata = { title: "Formulários · Sistema Órbita" };
+export const metadata = { title: "Formulários · CRM Mantiqueira" };
 
 export default function PaginaFormularios() {
   return (

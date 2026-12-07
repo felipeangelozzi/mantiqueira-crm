@@ -8,7 +8,7 @@ import { COOKIE_TEMA, TEMA_PADRAO, ehTema } from "@/lib/tema";
 import { fatorConfirmado } from "@/lib/mfa";
 import { FormularioSenha } from "./FormularioSenha";
 
-export const metadata = { title: "Definir senha · Sistema Órbita" };
+export const metadata = { title: "Definir senha · CRM Mantiqueira" };
 
 /**
  * A tela de senha nova (ADM-59).
@@ -99,7 +99,7 @@ export default async function PaginaDefinirSenha({
 
       <Card
         titulo="Definir sua senha"
-        subtitulo="Escolha a senha que você vai usar para entrar no Sistema Órbita."
+        subtitulo="Escolha a senha que você vai usar para entrar no CRM Mantiqueira."
       >
         <FormularioSenha
           precisaDoCodigo={precisaDoCodigo}
