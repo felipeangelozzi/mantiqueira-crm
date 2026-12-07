@@ -1,0 +1,14 @@
+<!-- @dsCard group="Ações" height=80 subtitle="Ícones de traço, 1,8 de espessura, cor do texto" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Icone</title></head>
+<body>
+<div id="root" class="ob-previa ob-linha" style="gap: 18px; color: var(--texto-2)"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  var nomes = ['mais','check','pausa','busca','alerta','relogio','info','enviar','externo','fechar','seta','email','responder','bloqueio'];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    nomes.map(function (n) { return h('span', { key: n, title: n }, h(O.Icone, { nome: n, tamanho: 20 })); })));
+</script>
+</body>
+</html>

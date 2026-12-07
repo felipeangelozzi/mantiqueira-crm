@@ -1,0 +1,23 @@
+<!-- @dsCard group="Ações" height=150 subtitle="Principal, secundário, link, perigo, ícone e tamanho de toque" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Button</title></head>
+<body>
+<div id="root" class="ob-previa ob-pilha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h('div', { className: 'ob-linha' },
+      h(O.Button, { variante: 'primario', icone: 'mais' }, 'Inscrever contatos'),
+      h(O.Button, { variante: 'secundario', icone: 'pausa' }, 'Pausar envios'),
+      h(O.Button, { variante: 'fantasma' }, 'Ver fila completa'),
+      h(O.Button, { variante: 'perigo' }, 'Cancelar inscrição'),
+      h(O.Button, { variante: 'secundario', icone: 'check', somenteIcone: true, 'aria-label': 'Marcar como tratada' }),
+      h(O.Button, { variante: 'primario', disabled: true }, 'Limite atingido')),
+    h('div', { className: 'ob-linha' },
+      h(O.Button, { variante: 'secundario', tamanho: 'toque' }, 'Abrir conversa'),
+      h(O.Button, { variante: 'primario', tamanho: 'toque' }, 'Inscrever na sequência'))
+  ));
+</script>
+</body>
+</html>

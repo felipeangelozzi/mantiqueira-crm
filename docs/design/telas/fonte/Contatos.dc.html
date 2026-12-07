@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contatos · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+</style>
+</helmet>
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --mub:rgba(117,136,163,.14); --nt:#1C2F4D; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+  <dc-import name="Sidebar" active="contatos" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Contatos</h1>
+        <div style="font-size: 13px; color: var(--mu)">188 contatos em 230 empresas</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <label style="width: 280px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 999px; background: var(--sf); color: var(--mu)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar contato</span>
+          <input type="search" placeholder="Buscar por nome, e-mail ou empresa" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tx); font: 400 13.5px Inter, system-ui, sans-serif">
+        </label>
+        <button type="button" style="height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font: 600 13px Inter, system-ui, sans-serif">Novo contato</button>
+      </div>
+    </header>
+
+    <div role="group" aria-label="Qualidade do e-mail" style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{qchips}}" as="qc" hint-placeholder-count="6">
+        <button type="button" style="{{qc.style}}">{{qc.label}} <span style="color: var(--mu); font-weight: 400">{{qc.n}}</span></button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-label="Lista de contatos" style="flex: 999 1 600px; min-width: 0; background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+        <div style="overflow-x: auto">
+          <div style="min-width: 780px">
+            <div style="display: grid; grid-template-columns: 1.3fr 1.6fr 100px 1.2fr 130px; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+              <div>Contato</div><div>E-mail</div><div>Papel</div><div>Consentimento</div><div>Sequência</div>
+            </div>
+            <sc-for list="{{contatos}}" as="c" hint-placeholder-count="11">
+              <div style="{{c.rowStyle}}">
+                <div style="min-width: 0">
+                  <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.nome}}</div>
+                  <div style="font-size: 12px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.empresa}}</div>
+                </div>
+                <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
+                  <span style="font-size: 13px; color: var(--tx2); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.email}}</span>
+                  <span style="{{c.qStyle}}">{{c.q}}</span>
+                </div>
+                <div><span style="height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--tx2)">{{c.papel}}</span></div>
+                <div style="font-size: 12.5px; color: var(--tx2)">{{c.cons}}</div>
+                <div><span style="{{c.sStyle}}">{{c.s}}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <aside aria-labelledby="det" style="flex: 1 1 340px; max-width: 400px; background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; display: flex; flex-direction: column">
+        <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid var(--ln)">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--nt); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">LB</div>
+            <button type="button" aria-label="Fechar detalhe" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: var(--mu)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+          <div>
+            <h2 id="det" style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">Lucas Batista</h2>
+            <div style="font-size: 13px; color: var(--mu)">Diretor comercial · <a href="EmpresaDetalhe.dc.html" style="text-decoration: none">Grupo Vale Embalagens</a></div>
+          </div>
+        </div>
+
+        <dl style="margin: 0; padding: 16px 20px; display: grid; grid-template-columns: 104px 1fr; row-gap: 12px; column-gap: 12px; font-size: 13.5px; border-bottom: 1px solid var(--ln)">
+          <dt style="color: var(--mu)">E-mail</dt>
+          <dd style="margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+            <span>lucas.batista@valeemb.com.br</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ok); background: var(--okb)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              Nominal validado
+            </span>
+            <span style="font-size: 12px; color: var(--mu)">Validado em 08/10. A caixa existe e aceita e-mail.</span>
+          </dd>
+          <dt style="color: var(--mu)">Telefone</dt><dd style="margin: 0">(47) 99812-4410</dd>
+          <dt style="color: var(--mu)">Papel</dt>
+          <dd style="margin: 0">
+            <div role="radiogroup" aria-label="Papel do contato" style="display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+              <button type="button" role="radio" aria-checked="true" style="height: 26px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif">Fornecedor</button>
+              <button type="button" role="radio" aria-checked="false" style="height: 26px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Revenda</button>
+            </div>
+          </dd>
+          <dt style="color: var(--mu)">Consentimento</dt>
+          <dd style="margin: 0; display: flex; flex-direction: column; gap: 2px">
+            <span>Formulário do site</span>
+            <span style="font-size: 12px; color: var(--mu)">Simulador molPay · 09/10 às 19:12 · aceite registrado</span>
+          </dd>
+          <dt style="color: var(--mu)">Sequências</dt><dd style="margin: 0; color: var(--tx2)">Nenhuma até agora</dd>
+        </dl>
+
+        <section aria-labelledby="insc" style="margin: 16px; padding: 16px; border: 1px solid var(--ln); border-radius: 12px; background: var(--bg); box-shadow: inset 0 2px 0 var(--ac); display: flex; flex-direction: column; gap: 12px">
+          <h3 id="insc" style="margin: 0; font-size: 14px; font-weight: 600">Inscrever em uma sequência</h3>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+            Sequência
+            <span style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font-size: 13.5px">molPay · Fornecedores
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </span>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+            Primeiro envio
+            <span style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font-size: 13.5px">Próximo horário livre · amanhã 08:30
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </span>
+          </label>
+          <div style="font-size: 12.5px; color: var(--mu)">4 toques em 14 dias, pela caixa felipe@orbitasolutions.com.br. A sequência para sozinha se Lucas responder.</div>
+          <button type="button" style="height: 40px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font: 600 13.5px Inter, system-ui, sans-serif">Inscrever na sequência</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = {
+      'Nominal validado': 'color:var(--ok);background:var(--okb);',
+      'Nominal': 'color:var(--ac);background:var(--acb);',
+      'Genérico': 'color:var(--wa);background:var(--wab);',
+      'Sem e-mail': 'color:var(--er);background:var(--erb);',
+      'Não avaliado': 'color:var(--mu);background:transparent;border:1px dashed var(--mu);'
+    };
+    const qs = (k) => 'display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;box-sizing:border-box;' + q[k];
+    const sk = { 'Ativa · toque 1':'ac', 'Ativa · toque 2':'ac', 'Respondeu':'ok', 'Erro':'er', 'Descadastrou':'er', 'Fora de sequência':'mu' };
+    const ss = (k) => 'display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--' + sk[k] + ');background:var(--' + sk[k] + 'b)';
+    const rows = [
+      ['Lucas Batista','Grupo Vale Embalagens','lucas.batista@valeemb.com.br','Nominal validado','Fornecedor','Formulário do site','Fora de sequência',true],
+      ['Mariana Lopes','Casa Forte Materiais de Construção','mariana.lopes@casaforte.com.br','Nominal validado','Fornecedor','Prospecção B2B','Respondeu',false],
+      ['Ricardo Tanaka','Tanaka Autopeças','ricardo@tanakapecas.com.br','Nominal','Fornecedor','Resposta 1:1','Respondeu',false],
+      ['Juliana Prado','Distribuidora Bela Pele','juliana.prado@belapele.com.br','Nominal validado','Revenda','Evento','Respondeu',false],
+      ['Fernanda Lima','Lima Cosméticos','fernanda@limacosmeticos.com.br','Nominal','Revenda','Prospecção B2B','Ativa · toque 1',false],
+      ['Carlos Mendes','Casa Forte Materiais de Construção','financeiro@casaforte.com.br','Genérico','Fornecedor','Prospecção B2B','Fora de sequência',false],
+      ['Diego Martins','Martins Pet Distribuidora','diego.martins@martinspet.com.br','Nominal','Fornecedor','Cliente molPay','Erro',false],
+      ['Thiago Ribeiro','Ribeiro Moda Atacado','contato@ribeiromoda.com.br','Genérico','Revenda','Prospecção B2B','Ativa · toque 2',false],
+      ['Roberta Dias','Casa Forte Materiais de Construção','Sem e-mail','Sem e-mail','Fornecedor','Resposta 1:1','Fora de sequência',false],
+      ['Helena Duarte','Farma Campos','helena@farmacampos.com.br','Não avaliado','Revenda','Cliente molPay','Fora de sequência',false],
+      ['Bruno Teixeira','Alves Distribuidora','bruno@alvesdistribuidora.com.br','Nominal validado','Fornecedor','Formulário do site','Descadastrou',false]
+    ];
+    const contatos = rows.map(([nome,empresa,email,qq,papel,cons,s,sel]) => ({
+      nome, empresa, email, q: qq, papel, cons, s,
+      qStyle: qs(qq), sStyle: ss(s),
+      rowStyle: 'display:grid;grid-template-columns:1.3fr 1.6fr 100px 1.2fr 130px;gap:14px;align-items:center;padding:10px 18px;min-height:60px;box-sizing:border-box;border-bottom:1px solid var(--ln);' + (sel ? 'background:var(--sf2);box-shadow:inset 2px 0 0 var(--ac);' : '')
+    }));
+    const chip = (on) => 'height:30px;padding:0 12px;border-radius:999px;font:600 12.5px Inter,system-ui,sans-serif;' + (on ? 'border:1px solid var(--ac);background:var(--nt);color:var(--tx)' : 'border:1px solid var(--ln);background:transparent;color:var(--tx2)');
+    const qchips = [['Todos','188'],['Nominal validado','14'],['Nominal','74'],['Genérico','71'],['Sem e-mail','29'],['Não avaliado','0']].map(([label,n],i) => ({ label, n, style: chip(i === 0) }));
+    return { contatos, qchips };
+  }
+}
+</script>
+</body>
+</html>

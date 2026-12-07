@@ -1,0 +1,13 @@
+# Configuração da CLI do Supabase.
+#
+# As Edge Functions são publicadas pelo Claude do Projeto, via MCP do Supabase,
+# nunca por `supabase functions deploy` daqui. Este arquivo registra, versionado,
+# como cada função deve ser publicada.
+
+project_id = "orbita-admin"
+
+# Formulário de contato do site institucional (orbita-site, na Vercel).
+# O site não tem login, então a função é pública: a proteção está no código da
+# própria função — origem, isca, tempo mínimo de preenchimento e limite por IP.
+[functions.contato-site]
+verify_jwt = false

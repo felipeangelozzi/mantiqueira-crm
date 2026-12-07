@@ -1,0 +1,90 @@
+/* Órbita Solutions · tokens. Gerado de tokens.json. Tema escuro é o padrão; claro com data-theme="claro" no <html>. */
+
+:root, [data-theme="escuro"] {
+  --espaco-profundo: #070A13;
+  --branco-estelar: #F8FAFC;
+  --cinza-nebulosa: #7588A3;
+  --azul-orbita: #1F8FFF;
+  --azul-orbita-fim: #0099E6;
+  --azul-noturno: #1C2F4D;
+  --orbitalab-fim: #BB33FF;
+  --fundo: var(--espaco-profundo);
+  --superficie: #0B111E;
+  --superficie-2: #111A2B;
+  --linha: #20283C;
+  --texto: var(--branco-estelar);
+  --texto-2: #C3CDDB;
+  --texto-suave: var(--cinza-nebulosa);
+  --acento: var(--azul-orbita);
+  --acento-fundo: rgba(31, 143, 255, 0.13);
+  --tag-fundo: var(--azul-noturno);
+  --tag-texto: var(--branco-estelar);
+  --texto-sobre-acento: var(--espaco-profundo);
+  --sucesso: #3DD68C;
+  --sucesso-fundo: rgba(61, 214, 140, 0.12);
+  --atencao: #F5B544;
+  --atencao-fundo: rgba(245, 181, 68, 0.12);
+  --erro: #F87171;
+  --erro-fundo: rgba(248, 113, 113, 0.12);
+  --barra-destaque: inset 0 2px 0 #1F8FFF;
+  --sombra-flutuante: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="claro"] {
+  --fundo: #F3F5F9;
+  --superficie: #FFFFFF;
+  --superficie-2: #F7F9FC;
+  --linha: #E1E6EF;
+  --texto: var(--espaco-profundo);
+  --texto-2: #2B3648;
+  --texto-suave: #5A6A82;
+  --acento: #0B6FD6;
+  --acento-fundo: rgba(11, 111, 214, 0.09);
+  --tag-fundo: #E7F1FF;
+  --tag-texto: #0B4E99;
+  --sucesso: #13824F;
+  --sucesso-fundo: rgba(19, 130, 79, 0.10);
+  --atencao: #9A6100;
+  --atencao-fundo: rgba(245, 181, 68, 0.18);
+  --erro: #C2362F;
+  --erro-fundo: rgba(194, 54, 47, 0.08);
+  --barra-destaque: inset 0 2px 0 #0B6FD6;
+  --sombra-flutuante: 0 12px 32px rgba(7, 10, 19, 0.12);
+  color-scheme: light;
+}
+
+:root {
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --raio-sm: 8px;
+  --raio-controle: 10px;
+  --raio-card: 14px;
+  --raio-painel: 16px;
+  --raio-pill: 999px;
+  --altura-controle: 36px;
+  --altura-toque: 44px;
+  --altura-linha: 48px;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.t-titulo-pagina { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.56px; }
+.t-titulo-secao { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.17px; }
+.t-corpo { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-corpo-forte { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.t-descricao { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 300; }
+.t-numero { font-family: var(--font-sans); font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+.t-legenda { font-family: var(--font-sans); font-size: 12.5px; line-height: 18px; font-weight: 400; }
+.t-rotulo { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.72px; text-transform: uppercase; }
+.t-display { font-family: var(--font-sans); font-size: 80px; line-height: 84px; font-weight: 700; letter-spacing: -2px; }
+.t-titulo { font-family: var(--font-sans); font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -1.5px; }
+.t-subtitulo { font-family: var(--font-sans); font-size: 36px; line-height: 44px; font-weight: 600; }
+.t-corpo-marca { font-family: var(--font-sans); font-size: 28px; line-height: 40px; font-weight: 300; }
+.t-rotulo-marca { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }

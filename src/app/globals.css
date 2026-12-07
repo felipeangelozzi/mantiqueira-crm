@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/tailwind-tema.css";
+@import "../styles/orbita-utilidades.css";
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/*
+  O iPhone dá zoom sozinho em qualquer campo com fonte menor que 16px, e a
+  tela fica deslocada depois: o ajuste é a fonte do campo, não o viewport com
+  `maximum-scale`, que tiraria o zoom de pinça de quem precisa dele.
+
+  Vale só abaixo de 768px. No computador o campo continua na escala de
+  interface do MARCA.md (14px de corpo), que é onde ela foi desenhada.
+*/
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A marca é tinta única: branca no tema escuro, preta no claro. Nunca recolorir. */
+[data-theme="claro"] .so-escuro {
+  display: none;
+}
+[data-theme="escuro"] .so-claro {
+  display: none;
+}

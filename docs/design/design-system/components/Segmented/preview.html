@@ -1,0 +1,14 @@
+<!-- @dsCard group="Formulários" height=110 subtitle="Filtro da fila e escolha de lote" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Segmented</title></head>
+<body>
+<div id="root" class="ob-previa ob-pilha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.Segmented, { rotulo: 'Filtrar fila', opcoes: [{ valor: 'todos', rotulo: 'Todos', contagem: 40 }, { valor: 'agendados', rotulo: 'Agendados', contagem: 21 }, { valor: 'enviados', rotulo: 'Enviados', contagem: 18 }, { valor: 'erros', rotulo: 'Erros', contagem: 1 }] }),
+    h(O.Segmented, { rotulo: 'Lote', valorInicial: '2', opcoes: [{ valor: 't', rotulo: 'Todos' }, { valor: '1', rotulo: 'Lote 1' }, { valor: '2', rotulo: 'Lote 2' }, { valor: '3', rotulo: 'Lote 3' }, { valor: '4', rotulo: 'Lote 4' }] })));
+</script>
+</body>
+</html>

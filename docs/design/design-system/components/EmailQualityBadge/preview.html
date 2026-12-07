@@ -1,0 +1,13 @@
+<!-- @dsCard group="Status" height=72 subtitle="Valores de contatos.qualidade_email" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>EmailQualityBadge</title></head>
+<body>
+<div id="root" class="ob-previa ob-linha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    ['nominal_validado','nominal','generico','sem_email','nao_avaliado'].map(function (q) { return h(O.EmailQualityBadge, { key: q, qualidade: q }); })));
+</script>
+</body>
+</html>

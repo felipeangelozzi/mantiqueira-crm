@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Listas · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+@keyframes obpulse{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+  <dc-import name="Sidebar" active="listas" tema="{{tema}}" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Listas</h1>
+        <div style="font-size: 13.5px; color: var(--tx2)">Quem recebe cada sequência. A lista é viva: quem passa a bater nos filtros entra sozinho.</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13.5px Inter, system-ui, sans-serif; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+          Exportar Excel
+        </button>
+        <a href="ListaEditor.dc.html" style="height: 40px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 13.5px; font-weight: 600">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Nova lista
+        </a>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <label style="flex: 1 1 280px; max-width: 380px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--mu)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" placeholder="Buscar lista pelo nome" aria-label="Buscar lista pelo nome" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: 400 14px Inter, system-ui, sans-serif; outline: none">
+      </label>
+      <div role="group" aria-label="Tipo de lista" style="display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+        <button type="button" aria-pressed="true" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tagtx); font: 600 12.5px Inter, system-ui, sans-serif">Todas</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Reais</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">De teste</button>
+      </div>
+      <div role="group" aria-label="Uso" style="display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+        <button type="button" aria-pressed="true" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tagtx); font: 600 12.5px Inter, system-ui, sans-serif">Qualquer uso</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Em uso</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Sem uso</button>
+      </div>
+    </div>
+
+    <section aria-label="Listas" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+      <div style="overflow-x: auto">
+        <div style="min-width: 980px">
+          <div style="display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(260px, 2fr) 100px minmax(180px, 1.2fr) 130px 130px; gap: 16px; padding: 0 20px; height: 44px; align-items: center; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+            <sc-for list="{{colunas}}" as="c" hint-placeholder-count="6">
+              <div aria-sort="{{c.sort}}" style="display: flex; justify-content: {{c.just}}">
+                <button type="button" style="{{c.style}}">{{c.rotulo}}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icone}}"></path></svg>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{esqueleto}}" as="e" hint-placeholder-count="6">
+              <div style="display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(260px, 2fr) 100px minmax(180px, 1.2fr) 130px 130px; gap: 16px; padding: 0 20px; height: 64px; align-items: center; border-bottom: 1px solid var(--ln)">
+                <span style="{{e.a}}"></span><span style="{{e.b}}"></span><span style="{{e.c}}"></span><span style="{{e.a}}"></span><span style="{{e.c}}"></span><span style="{{e.c}}"></span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{erro}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin: 20px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--er); border-radius: 12px; background: var(--erb); color: var(--er)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+              <div style="flex: 1; color: var(--tx)"><div style="font-weight: 600">Não foi possível carregar as listas.</div><div style="font-size: 13px; color: var(--tx2)">Verifique a conexão e tente de novo. Nada foi alterado.</div></div>
+              <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Tentar de novo</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{vazia}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+              <div style="width: 48px; height: 48px; border-radius: 14px; background: var(--acb); color: var(--ac); display: flex; align-items: center; justify-content: center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+              </div>
+              <div style="font-size: 16px; font-weight: 600">Nenhuma lista ainda</div>
+              <div style="font-size: 13.5px; color: var(--tx2); max-width: 420px">Crie uma lista para escolher quem recebe uma sequência. Comece por uma lista de teste com os seus e-mails.</div>
+              <a href="ListaEditor.dc.html" style="margin-top: 4px; height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 14px; font-weight: 600">Nova lista</a>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{listas}}" as="l" hint-placeholder-count="6">
+              <a href="ListaEditor.dc.html" style="display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(260px, 2fr) 100px minmax(180px, 1.2fr) 130px 130px; gap: 16px; padding: 12px 20px; min-height: 64px; box-sizing: border-box; align-items: center; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none">
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span style="font-weight: 600">{{l.nome}}</span>
+                  <span style="font-size: 12.5px; color: var(--mu)">{{l.descricao}}</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <sc-for list="{{l.filtros}}" as="t" hint-placeholder-count="3"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--nt); color: var(--tagtx); white-space: nowrap">{{t}}</span></sc-for>
+                </div>
+                <div style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{l.contatos}}</div>
+                <div style="font-size: 13px; color: {{l.seqCor}}">{{l.sequencias}}</div>
+                <div><sc-if value="{{l.teste}}" hint-placeholder-val="{{ false }}"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--wa); background: var(--wab)">Lista de teste</span></sc-if></div>
+                <div style="font-size: 13px; color: var(--tx2); font-variant-numeric: tabular-nums">{{l.atualizada}}</div>
+              </a>
+            </sc-for>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12.5px; color: var(--mu)">
+        <span>{{rodape}}</span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Anterior</button>
+          <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Próxima</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro"},"estado":{"editor":"enum","options":["normal","vazia","carregando","erro"],"default":"normal"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema || 'escuro';
+    const estado = this.props.estado || 'normal';
+    const P = {
+      escuro: { bg:'#070A13', sf:'#0B111E', sf2:'#111A2B', ln:'#20283C', ac:'#1F8FFF', acb:'rgba(31,143,255,.13)', tx:'#F8FAFC', tx2:'#C3CDDB', mu:'#7588A3', nt:'#1C2F4D', tagtx:'#F8FAFC', ok:'#3DD68C', okb:'rgba(61,214,140,.12)', wa:'#F5B544', wab:'rgba(245,181,68,.12)', er:'#F87171', erb:'rgba(248,113,113,.12)' },
+      claro: { bg:'#F3F5F9', sf:'#FFFFFF', sf2:'#F7F9FC', ln:'#E1E6EF', ac:'#0B6FD6', acb:'rgba(11,111,214,.09)', tx:'#070A13', tx2:'#2B3648', mu:'#5A6A82', nt:'#E7F1FF', tagtx:'#0B4E99', ok:'#13824F', okb:'rgba(19,130,79,.10)', wa:'#8A5700', wab:'rgba(245,181,68,.20)', er:'#C2362F', erb:'rgba(194,54,47,.08)' }
+    };
+    const v = P[tema] || P.escuro;
+    const rootStyle = Object.keys(v).map(k => '--' + k + ':' + v[k]).join(';') + ';min-height:100vh;display:flex;flex-wrap:wrap;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased';
+    const up = 'M12 19V5M5 12l7-7 7 7';
+    const both = 'M8 9l4-4 4 4M8 15l4 4 4-4';
+    const colunas = [
+      ['Nome','ascending',up,'flex-start'],['Filtros','none',both,'flex-start'],['Contatos','none',both,'flex-end'],['Sequências que usam','none',both,'flex-start'],['Tipo','none',both,'flex-start'],['Atualizada em','none',both,'flex-start']
+    ].map(([rotulo, sort, icone, just]) => ({ rotulo, sort, icone, just,
+      style: 'display:inline-flex;align-items:center;gap:6px;height:32px;padding:0;border:0;background:transparent;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:' + (sort === 'none' ? 'var(--mu)' : 'var(--tx)') }));
+    const listas = [
+      ['Segmento B · Piloto','Primeira turma da sequência',['Distribuidora','Nominal ou Nominal validado','Score 70+'],20,'molPay · Distribuidoras',false,'13/10 · 18h40'],
+      ['Teste · meus e-mails','Só os endereços do Felipe',['2 adicionados à mão'],2,'molPay · Distribuidoras',true,'14/10 · 8h02'],
+      ['Lote 1 · Interior de SP','Distribuidoras perto de São João',['Lote 1','Distribuidora','Score 75+'],26,'Nenhuma',false,'12/10 · 10h15'],
+      ['Pneus · Sul de MG','Revendas de pneus',['Lote 3','Distribuidora','Nominal'],14,'molPay · Revendas de pneus',false,'11/10 · 16h30'],
+      ['Indústrias · Móveis e colchões','Lote 4',['Indústria','Lote 4','Nominal validado'],9,'Nenhuma',false,'10/10 · 9h05'],
+      ['Marcas com revenda','Clientes molPay e parecidos',['Marca com revenda'],4,'Nenhuma',false,'09/10 · 14h22']
+    ].map(([nome, descricao, filtros, contatos, sequencias, teste, atualizada]) => ({ nome, descricao, filtros, contatos, sequencias, teste, atualizada, seqCor: sequencias === 'Nenhuma' ? 'var(--mu)' : 'var(--tx2)' }));
+    const bar = (w) => 'width:' + w + ';height:12px;border-radius:6px;background:var(--ln);animation:obpulse 1.4s infinite';
+    const esqueleto = [1,2,3,4,5,6].map(() => ({ a: bar('80%'), b: bar('65%'), c: bar('50%') }));
+    const carregando = estado === 'carregando', erro = estado === 'erro', vazia = estado === 'vazia';
+    return {
+      tema, rootStyle, colunas, listas, esqueleto, carregando, erro, vazia,
+      pronto: estado === 'normal',
+      rodape: estado === 'normal' ? '1 a 6 de 6 listas · Exportar Excel leva o que está filtrado' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

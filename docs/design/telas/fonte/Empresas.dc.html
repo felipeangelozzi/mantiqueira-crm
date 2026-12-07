@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Empresas · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+</style>
+</helmet>
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --mub:rgba(117,136,163,.14); --nt:#1C2F4D; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+  <dc-import name="Sidebar" active="empresas" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Empresas</h1>
+        <div style="font-size: 13px; color: var(--mu)">48 de 230 empresas com os filtros atuais</div>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="height: 36px; padding: 0 16px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Importar CSV</button>
+        <button type="button" style="height: 36px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font: 600 13px Inter, system-ui, sans-serif">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Nova empresa
+        </button>
+      </div>
+    </header>
+
+    <section aria-label="Filtros" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <label style="flex: 1 1 260px; max-width: 340px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 999px; background: var(--sf); color: var(--mu)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar empresa</span>
+          <input type="search" placeholder="Buscar por nome ou CNPJ" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tx); font: 400 13.5px Inter, system-ui, sans-serif">
+        </label>
+        <div role="group" aria-label="Lote" style="display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+          <span style="padding: 0 8px 0 10px; font-size: 12.5px; color: var(--mu)">Lote</span>
+          <button type="button" style="height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Todos</button>
+          <button type="button" style="height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">1</button>
+          <button type="button" aria-pressed="true" style="height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif">2</button>
+          <button type="button" style="height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">3</button>
+          <button type="button" style="height: 28px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">4</button>
+        </div>
+        <sc-for list="{{filtros}}" as="fl" hint-placeholder-count="5">
+          <button type="button" style="height: 36px; padding: 0 12px 0 14px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ln); border-radius: 999px; background: var(--sf); color: var(--tx2); font: 400 13px Inter, system-ui, sans-serif">
+            {{fl}}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <sc-for list="{{ativos}}" as="a" hint-placeholder-count="3">
+          <span style="height: 26px; padding: 0 6px 0 11px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--ac); border-radius: 999px; background: var(--nt); font-size: 12px; font-weight: 600">
+            {{a}}
+            <button type="button" aria-label="Remover filtro" style="width: 20px; height: 20px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--tx2)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </span>
+        </sc-for>
+        <a href="#" style="font-size: 12.5px; font-weight: 600; color: var(--ac); text-decoration: none; padding: 0 6px">Limpar filtros</a>
+      </div>
+    </section>
+
+    <section aria-label="Lista de empresas" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+      <div style="overflow-x: auto">
+        <div style="min-width: 1040px">
+          <div style="display: grid; grid-template-columns: 2.1fr 1.3fr 44px 1.15fr 56px 150px 150px 74px 1fr; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+            <div>Empresa</div><div>Segmento</div><div>UF</div><div>Faturamento</div><div>Lote</div><div>Estágio</div><div>Score molPay</div><div>Contatos</div><div>Última atividade</div>
+          </div>
+          <sc-for list="{{empresas}}" as="e" hint-placeholder-count="12">
+            <a href="EmpresaDetalhe.dc.html" style="display: grid; grid-template-columns: 2.1fr 1.3fr 44px 1.15fr 56px 150px 150px 74px 1fr; gap: 16px; align-items: center; padding: 0 20px; height: 56px; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none">
+              <div style="min-width: 0">
+                <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.nome}}</div>
+                <div style="font-size: 12px; color: var(--mu); font-variant-numeric: tabular-nums">{{e.cnpj}}</div>
+              </div>
+              <div style="color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.seg}}</div>
+              <div style="color: var(--tx2)">{{e.uf}}</div>
+              <div style="color: var(--tx2); white-space: nowrap">{{e.fat}}</div>
+              <div><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 22px; border-radius: 6px; border: 1px solid var(--ln); font-size: 12px; font-weight: 600; color: var(--tx2)">{{e.lote}}</span></div>
+              <div><span style="{{e.stStyle}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{e.st}}</span></div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="width: 26px; font-weight: 600; font-variant-numeric: tabular-nums">{{e.score}}</span>
+                <span style="flex: 1; height: 5px; border-radius: 3px; background: var(--ln); overflow: hidden"><span style="{{e.scoreBar}}"></span></span>
+              </div>
+              <div style="color: var(--tx2); font-variant-numeric: tabular-nums">{{e.contatos}}</div>
+              <div style="font-size: 12.5px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.ult}}</div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12.5px; color: var(--mu)">
+        <span>1 a 12 de 48</span>
+        <div style="display: flex; gap: 6px">
+          <button type="button" style="height: 30px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 8px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Anterior</button>
+          <button type="button" style="height: 30px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 8px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif">Próxima</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const badge = (c) => 'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--' + c + ');background:var(--' + c + 'b)';
+    const stK = { 'Lead':'mu', 'Qualificado':'ac', 'Oportunidade':'ac', 'Cliente':'ok', 'Perdido':'er' };
+    const rows = [
+      ['Casa Forte Materiais de Construção','12.418.903/0001-55','Distribuidora','SP','R$ 78 a 340 mi',2,'Oportunidade',82,3,'Resposta · hoje 09:12'],
+      ['Tanaka Autopeças','08.771.245/0001-10','Distribuidora','SP','R$ 4,8 a 78 mi',2,'Qualificado',77,2,'Resposta · hoje 08:55'],
+      ['Distribuidora Bela Pele','21.904.388/0001-02','Distribuidora','MG','R$ 4,8 a 78 mi',2,'Qualificado',71,2,'Resposta · ontem'],
+      ['Nogueira Alimentos','05.332.118/0001-97','Distribuidora','SP','R$ 78 a 340 mi',2,'Lead',88,4,'Toque 3 enviado · seg'],
+      ['Sá & Filhos Embalagens','17.650.402/0001-31','Indústria','SP','R$ 4,8 a 78 mi',2,'Lead',64,1,'Toque 3 enviado · hoje'],
+      ['Ferreira Autopeças','33.129.774/0001-08','Distribuidora','MG','R$ 4,8 a 78 mi',2,'Lead',61,2,'Toque 1 enviado · qui'],
+      ['Souza Materiais Elétricos','11.287.560/0001-44','Distribuidora','SP','R$ 4,8 a 78 mi',2,'Lead',74,1,'Agendado · hoje 12:16'],
+      ['Alves Distribuidora','26.048.913/0001-76','Distribuidora','MG','R$ 78 a 340 mi',2,'Oportunidade',90,3,'Reunião · sex'],
+      ['Costa & Cia Ferragens','09.553.201/0001-63','Distribuidora','SP','R$ 4,8 a 78 mi',2,'Lead',66,1,'Toque 2 enviado · sex'],
+      ['Martins Pet Distribuidora','30.712.884/0001-29','Distribuidora','MG','R$ 4,8 a 78 mi',2,'Lead',69,2,'Erro de envio · hoje'],
+      ['Grupo Vale Embalagens','14.876.330/0001-81','Indústria','SP','R$ 78 a 340 mi',2,'Lead',93,0,'Importada · 02/10'],
+      ['Ribeiro Moda Atacado','19.230.556/0001-12','Marca com revenda','SP','R$ 4,8 a 78 mi',2,'Perdido',48,1,'Nota · 28/09']
+    ];
+    const empresas = rows.map(([nome,cnpj,seg,uf,fat,lote,st,score,contatos,ult]) => ({
+      nome, cnpj, seg, uf, fat, lote, st, score, contatos, ult,
+      stStyle: badge(stK[st]),
+      scoreBar: 'display:block;height:100%;border-radius:3px;width:' + score + '%;background:' + (score >= 70 ? 'var(--ac)' : 'var(--mu)')
+    }));
+    return {
+      empresas,
+      filtros: ['Segmento', 'Estágio', 'UF', 'Faturamento', 'Score molPay'],
+      ativos: ['Lote 2', 'Score molPay 40 a 100']
+    };
+  }
+}
+</script>
+</body>
+</html>

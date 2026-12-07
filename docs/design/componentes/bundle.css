@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+
+/* Órbita Solutions · componentes. Tudo lê os tokens de tokens.css (var(--nome)). */
+
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.ob-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
+.ob-pilha { display: flex; flex-direction: column; gap: var(--espaco-3); }
+.ob-previa { padding: var(--espaco-5); box-sizing: border-box; }
+
+/* Botão */
+.ob-btn { height: var(--altura-controle); padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2); border: 1px solid transparent; border-radius: var(--raio-controle); font: 600 13px/1 var(--font-sans); cursor: pointer; white-space: nowrap; transition: transform .08s ease; box-sizing: border-box; text-decoration: none; }
+.ob-btn:active { transform: scale(.97); }
+.ob-btn:focus-visible, .ob-seg button:focus-visible, .ob-switch:focus-visible, .ob-campo input:focus-visible, .ob-busca:focus-within { outline: 2px solid var(--acento); outline-offset: 2px; }
+.ob-btn-primario { background: linear-gradient(135deg, var(--azul-orbita), var(--azul-orbita-fim)); color: var(--texto-sobre-acento); }
+.ob-btn-secundario { background: var(--superficie); border-color: var(--linha); color: var(--texto); }
+.ob-btn-fantasma { background: transparent; color: var(--acento); padding: 0 10px; }
+.ob-btn-perigo { background: transparent; border-color: var(--linha); color: var(--erro); }
+.ob-btn-toque { height: var(--altura-toque); font-size: 14px; }
+.ob-btn-icone { width: var(--altura-controle); padding: 0; }
+.ob-btn-toque.ob-btn-icone { width: var(--altura-toque); }
+.ob-btn:disabled { background: var(--linha); border-color: transparent; color: var(--texto-suave); cursor: not-allowed; transform: none; }
+.ob-btn svg { width: 15px; height: 15px; flex: none; }
+
+/* Tag */
+.ob-tag { height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--acento); border-radius: var(--raio-pill); background: var(--tag-fundo); color: var(--tag-texto); font: 600 12px/1 var(--font-sans); white-space: nowrap; box-sizing: border-box; }
+.ob-tag-contorno { border-color: var(--linha); background: transparent; color: var(--texto-2); }
+
+/* Selo (status e qualidade) */
+.ob-selo { height: 22px; padding: 0 9px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--raio-pill); font: 600 12px/1 var(--font-sans); white-space: nowrap; box-sizing: border-box; }
+.ob-selo-ponto { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.ob-selo svg { width: 12px; height: 12px; flex: none; }
+.ob-tom-acento { color: var(--acento); background: var(--acento-fundo); }
+.ob-tom-sucesso { color: var(--sucesso); background: var(--sucesso-fundo); }
+.ob-tom-atencao { color: var(--atencao); background: var(--atencao-fundo); }
+.ob-tom-erro { color: var(--erro); background: var(--erro-fundo); }
+.ob-tom-neutro { color: var(--texto-2); background: var(--linha); }
+.ob-tom-vazio { color: var(--texto-suave); background: transparent; border: 1px dashed var(--texto-suave); }
+
+/* Medidor de toque */
+.ob-toque { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+.ob-toque-trilho { display: flex; gap: 3px; }
+.ob-toque-seg { width: 14px; height: 5px; border-radius: 3px; background: var(--linha); }
+.ob-toque-seg.on { background: var(--acento); }
+.ob-toque-neutro .ob-toque-seg.on { background: var(--texto-suave); }
+.ob-toque-txt { font-size: 12.5px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+
+/* Card */
+.ob-card { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-card); overflow: hidden; }
+.ob-card-destaque { box-shadow: var(--barra-destaque); }
+.ob-card-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: 18px var(--espaco-5) 14px; }
+.ob-card-titulo { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.ob-card-sub { font-size: 12.5px; color: var(--texto-suave); }
+.ob-card-corpo { padding: 0 var(--espaco-5) var(--espaco-5); }
+
+/* Contador */
+.ob-kpi { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-card); padding: 18px var(--espaco-5); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ob-rotulo { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); }
+.ob-kpi-valor { display: flex; align-items: baseline; gap: 6px; }
+.ob-kpi-num { font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ob-kpi-suf { font-size: 16px; color: var(--texto-suave); }
+.ob-kpi-det { font-size: 12.5px; color: var(--texto-suave); }
+.ob-barra { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; }
+.ob-barra > span { display: block; height: 100%; border-radius: 3px; background: var(--acento); }
+.ob-barra.ob-tom-atencao > span { background: var(--atencao); }
+
+/* Faixa de aviso */
+.ob-faixa { display: flex; align-items: center; gap: var(--espaco-3); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--linha); }
+.ob-faixa > svg { width: 18px; height: 18px; flex: none; }
+.ob-faixa-txt { flex: 1; min-width: 0; }
+.ob-faixa-tit { font-weight: 600; color: var(--texto); }
+.ob-faixa-desc { font-size: 12.5px; color: var(--texto-2); }
+.ob-faixa.ob-tom-erro { border-color: var(--erro-fundo); }
+.ob-faixa.ob-tom-atencao { border-color: var(--atencao-fundo); }
+.ob-faixa.ob-tom-acento { border-color: var(--acento-fundo); }
+
+/* Estado vazio */
+.ob-vazio { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 24px; text-align: center; }
+.ob-vazio-icone { width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--acento-fundo); color: var(--acento); }
+.ob-vazio-icone svg { width: 20px; height: 20px; }
+.ob-vazio-tit { font-size: 16px; font-weight: 600; }
+.ob-vazio-txt { max-width: 360px; font-size: 13px; color: var(--texto-suave); }
+
+/* Campos */
+.ob-campo { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--texto-suave); }
+.ob-campo input { height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--linha); border-radius: var(--raio-controle); background: var(--fundo); color: var(--texto); font: 400 14px var(--font-sans); outline: none; }
+.ob-campo input::placeholder { color: var(--texto-suave); }
+.ob-campo-ajuda { font-size: 12px; color: var(--texto-suave); }
+.ob-campo-erro input { border-color: var(--erro); }
+.ob-campo-erro .ob-campo-ajuda { color: var(--erro); }
+.ob-busca { height: var(--altura-controle); display: flex; align-items: center; gap: var(--espaco-2); padding: 0 14px; border: 1px solid var(--linha); border-radius: var(--raio-pill); background: var(--superficie); color: var(--texto-suave); box-sizing: border-box; }
+.ob-busca svg { width: 15px; height: 15px; flex: none; }
+.ob-busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--texto); font: 400 13.5px var(--font-sans); }
+.ob-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Controle segmentado */
+.ob-seg { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border: 1px solid var(--linha); border-radius: var(--raio-pill); }
+.ob-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: var(--raio-pill); background: transparent; color: var(--texto-suave); font: 600 12.5px var(--font-sans); cursor: pointer; white-space: nowrap; }
+.ob-seg button[aria-pressed="true"] { background: var(--tag-fundo); color: var(--tag-texto); }
+.ob-seg-n { font-weight: 400; opacity: .8; margin-left: 4px; }
+
+/* Chave */
+.ob-chave { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--texto-2); }
+.ob-switch { width: 40px; height: 24px; padding: 2px; border: 0; border-radius: var(--raio-pill); background: var(--linha); display: inline-flex; justify-content: flex-start; cursor: pointer; box-sizing: border-box; }
+.ob-switch[aria-checked="true"] { background: var(--acento); justify-content: flex-end; }
+.ob-switch > span { width: 20px; height: 20px; border-radius: 50%; background: var(--branco-estelar); }
+
+/* Avatar */
+.ob-avatar { width: 36px; height: 36px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--tag-fundo); color: var(--tag-texto); font: 600 12.5px var(--font-sans); }
+.ob-avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) { .ob-btn { transition: none; } .ob-btn:active { transform: none; } }

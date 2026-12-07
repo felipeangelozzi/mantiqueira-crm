@@ -1,0 +1,15 @@
+<!-- @dsCard group="Formulários" height=130 subtitle="Campo com rótulo, ajuda e erro" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>TextField</title></head>
+<body>
+<div id="root" class="ob-previa" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.TextField, { rotulo: 'Nome do remetente', defaultValue: 'Felipe Angelozzi' }),
+    h(O.TextField, { rotulo: 'Limite diário', type: 'number', defaultValue: 40, ajuda: 'Somando todas as sequências desta conta' }),
+    h(O.TextField, { rotulo: 'Convidar por e-mail', type: 'email', defaultValue: 'comercial@', erro: 'Falta o domínio do e-mail' })));
+</script>
+</body>
+</html>

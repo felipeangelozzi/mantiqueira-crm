@@ -1,0 +1,52 @@
+/* Órbita Solutions · utilidades que faltam no tema do Tailwind.
+   Alturas de controle do tokens.css viram classes, para não repetir
+   h-[var(--altura-controle)] em todo componente. */
+
+@utility h-controle {
+  height: var(--altura-controle);
+}
+@utility w-controle {
+  width: var(--altura-controle);
+}
+@utility h-toque {
+  height: var(--altura-toque);
+}
+@utility w-toque {
+  width: var(--altura-toque);
+}
+@utility h-linha {
+  height: var(--altura-linha);
+}
+
+/* Camadas do tokens.css viram classe, para nenhum z-index voltar a ser
+   escolhido no olho dentro de um componente. */
+@utility z-folha-mais {
+  z-index: var(--camada-folha-mais);
+}
+@utility z-barra {
+  z-index: var(--camada-barra);
+}
+@utility z-flutuante {
+  z-index: var(--camada-flutuante);
+}
+@utility z-modal {
+  z-index: var(--camada-modal);
+}
+/* Diálogo que abre por cima de outro diálogo (empresa dentro de contato) e a
+   busca de páginas, que precisa ficar acima de qualquer um deles. */
+@utility z-modal-acima {
+  z-index: calc(var(--camada-modal) + 5);
+}
+@utility z-modal-topo {
+  z-index: calc(var(--camada-modal) + 10);
+}
+
+/* Área segura do aparelho: a faixa de gestos do iPhone e do Android. Vale
+   zero em tela que não tem recorte, então pode entrar sem condicional.
+   Depende do viewportFit "cover" do src/app/layout.tsx. */
+@utility pb-seguro {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility pt-seguro {
+  padding-top: env(safe-area-inset-top, 0px);
+}

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Superfícies" height=250 subtitle="Lista vazia com ação" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>EmptyState</title></head>
+<body>
+<div id="root" class="ob-previa"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(O.Card, { semPadding: true, 'aria-label': 'Fila de envios' },
+      h(O.EmptyState, { titulo: 'Nenhum envio para hoje', texto: 'Inscreva contatos em uma sequência para encher a fila. O primeiro toque sai no próximo horário livre.', acao: h(O.Button, { variante: 'primario' }, 'Inscrever contatos') })));
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tokens e componentes · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+</style>
+</helmet>
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --mub:rgba(117,136,163,.14); --nt:#1C2F4D; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); width: 1440px; height: 1460px; box-sizing: border-box; padding: 56px 64px; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; gap: 36px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="align-self: flex-start; height: 28px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ac); border-radius: 999px; background: var(--nt); font-size: 13px; font-weight: 600">Componentes</span>
+      <h1 style="margin: 0; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Tokens e peças <span style="color: var(--ac)">do sistema</span></h1>
+      <p style="margin: 0; max-width: 720px; font-size: 15px; font-weight: 300; color: var(--tx2)">Tudo como variável CSS, pronto para o tema do Tailwind. O tema claro troca só os valores, nunca os nomes.</p>
+    </div>
+    <img src="/_blob/67a515dab2954748cb6eac8ab868563f" alt="Órbita Solutions" style="width: 150px; height: auto">
+  </header>
+
+  <section aria-labelledby="c1" style="display: flex; flex-direction: column; gap: 14px">
+    <h2 id="c1" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Cores · escuro e claro</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{cores}}" as="c" hint-placeholder-count="12">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; height: 56px; border-radius: 12px; overflow: hidden; border: 1px solid var(--ln)">
+            <span style="{{c.d}}"></span><span style="{{c.l}}"></span>
+          </div>
+          <div style="font-size: 13px; font-weight: 600">{{c.nome}}</div>
+          <div style="font-size: 12px; color: var(--mu); font-family: ui-monospace, SFMono-Regular, Menlo, monospace">{{c.tw}} · {{c.hex}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <section aria-labelledby="c2" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="c2" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Tipografia · Inter</h2>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+        <sc-for list="{{tipos}}" as="t" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--ln)">
+            <div style="font-size: 12px; color: var(--mu)">{{t.spec}}</div>
+            <div style="{{t.style}}">{{t.ex}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="c3" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="c3" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Botões e controles</h2>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <button type="button" style="height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font: 600 13px Inter, system-ui, sans-serif">Principal</button>
+          <button type="button" style="height: 36px; padding: 0 16px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Secundário</button>
+          <button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ac); font: 600 13px Inter, system-ui, sans-serif">Link</button>
+          <button type="button" style="height: 36px; padding: 0 16px; border: 1px solid var(--ln); border-radius: 10px; background: transparent; color: var(--er); font: 600 13px Inter, system-ui, sans-serif">Cancelar inscrição</button>
+          <button type="button" aria-label="Marcar como tratada" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ln); border-radius: 10px; background: transparent; color: var(--ok)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+          <button type="button" disabled style="height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--ln); color: var(--mu); font: 600 13px Inter, system-ui, sans-serif">Desativado</button>
+        </div>
+        <div style="font-size: 12px; color: var(--mu)">Altura 36 no desktop e 44 no celular. Raio 10. Um só botão principal por tela. Texto escuro sobre o Gradiente Órbita para manter contraste acima de 4,5:1.</div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <label style="width: 220px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 999px; background: var(--bg); color: var(--mu); font-size: 13px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"></path></svg>Buscar
+          </label>
+          <span style="height: 36px; min-width: 170px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: space-between; border: 1px solid var(--ln); border-radius: 10px; background: var(--bg); font-size: 13.5px">Seleção
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mu)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Exemplo de chave" style="width: 40px; height: 24px; padding: 2px; border: 0; border-radius: 999px; background: var(--ac); display: inline-flex; justify-content: flex-end"><span style="width: 20px; height: 20px; border-radius: 50%; background: #F8FAFC"></span></button>
+          <div style="display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+            <span style="height: 26px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--nt); font-size: 12.5px; font-weight: 600">Ativo</span>
+            <span style="height: 26px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; color: var(--mu); font-size: 12.5px; font-weight: 600">Outro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <section aria-labelledby="c4" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="c4" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Status da inscrição</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{status}}" as="s" hint-placeholder-count="7">
+          <span style="{{s.style}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{s.label}}</span>
+        </sc-for>
+      </div>
+      <h2 style="margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Qualidade do e-mail</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{qualidade}}" as="q" hint-placeholder-count="5">
+          <span style="{{q.style}}">{{q.label}}</span>
+        </sc-for>
+      </div>
+      <h2 style="margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Tag, papel e toque</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <span style="height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--ac); border-radius: 999px; background: var(--nt); font-size: 12px; font-weight: 600">Lote 2</span>
+        <span style="height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--tx2)">Fornecedor</span>
+        <span style="height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--tx2)">Revenda</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px">
+          <span style="display: flex; gap: 3px" aria-hidden="true"><span style="width: 14px; height: 5px; border-radius: 3px; background: var(--ac)"></span><span style="width: 14px; height: 5px; border-radius: 3px; background: var(--ac)"></span><span style="width: 14px; height: 5px; border-radius: 3px; background: var(--ln)"></span><span style="width: 14px; height: 5px; border-radius: 3px; background: var(--ln)"></span></span>
+          <span style="font-size: 12.5px; color: var(--tx2)">2 de 4</span>
+        </span>
+      </div>
+    </section>
+
+    <section aria-labelledby="c5" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="c5" style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Cartões</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Contador</div>
+          <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 30px; font-weight: 600">18</span><span style="color: var(--mu)">/ 40</span></div>
+          <div style="height: 6px; border-radius: 3px; background: var(--ln); overflow: hidden"><div style="width: 45%; height: 100%; background: var(--ac)"></div></div>
+        </div>
+        <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; box-shadow: inset 0 2px 0 var(--ac); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-weight: 600">Cartão com barra</div>
+          <div style="font-size: 13px; color: var(--mu)">Só para o que pede ação. No máximo um por tela.</div>
+        </div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px 18px; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--tx2); white-space: pre">{{tw}}</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (hex) => 'flex:1;background:' + hex;
+    const cores = [
+      ['Espaço Profundo','bg','#070A13','#F3F5F9'],
+      ['Superfície','surface','#0B111E','#FFFFFF'],
+      ['Superfície 2','surface-2','#111A2B','#F7F9FC'],
+      ['Linha de Órbita','line','#20283C','#E1E6EF'],
+      ['Azul Órbita','accent','#1F8FFF','#0B6FD6'],
+      ['Azul Noturno','night','#1C2F4D','#E7F1FF'],
+      ['Branco Estelar','text','#F8FAFC','#070A13'],
+      ['Texto 2','text-2','#C3CDDB','#2B3648'],
+      ['Cinza Nebulosa','muted','#7588A3','#5A6A82'],
+      ['Respondeu','ok','#3DD68C','#13824F'],
+      ['Pausada','warn','#F5B544','#9A6100'],
+      ['Erro e descadastro','danger','#F87171','#C2362F']
+    ].map(([nome,tw,d,l]) => ({ nome, tw, hex: d, d: sw(d), l: sw(l) }));
+    const tipos = [
+      ['Título · 28 · Bold · −2%','font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.15','3 pessoas responderam'],
+      ['Seção · 17 · SemiBold','font-size:17px;font-weight:600','Fila de envios'],
+      ['Corpo · 14 · Regular · 1,45','font-size:14px','Mariana respondeu ao toque 2.'],
+      ['Descrição · 15 · Light','font-size:15px;font-weight:300;color:var(--tx2)','Texto de apoio em telas de configuração.'],
+      ['Número · 30 · SemiBold · tabular','font-size:30px;font-weight:600;font-variant-numeric:tabular-nums','7,8%'],
+      ['Rótulo · 12 · SemiBold · caixa alta','font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--mu)','Enviados hoje']
+    ].map(([spec,style,ex]) => ({ spec, style, ex }));
+    const badge = (c) => 'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--' + c + ');background:var(--' + c + 'b)';
+    const status = [['Ativa','ac'],['Pausada','wa'],['Respondeu','ok'],['Concluída','mu'],['Cancelada','mu'],['Descadastrou','er'],['Erro','er']].map(([label,c]) => ({ label, style: badge(c) }));
+    const qmap = {
+      'Nominal validado': 'color:var(--ok);background:var(--okb);',
+      'Nominal': 'color:var(--ac);background:var(--acb);',
+      'Genérico': 'color:var(--wa);background:var(--wab);',
+      'Sem e-mail': 'color:var(--er);background:var(--erb);',
+      'Não avaliado': 'color:var(--mu);border:1px dashed var(--mu);'
+    };
+    const qualidade = Object.keys(qmap).map(label => ({ label, style: 'display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;box-sizing:border-box;' + qmap[label] }));
+    const tw = "// tailwind.config: theme.extend\ncolors: {\n  bg: 'var(--bg)', surface: 'var(--sf)', line: 'var(--ln)',\n  accent: 'var(--ac)', night: 'var(--nt)', muted: 'var(--mu)',\n  ok: 'var(--ok)', warn: 'var(--wa)', danger: 'var(--er)'\n},\nborderRadius: { control: '10px', card: '14px' },\nbackgroundImage: { orbita: 'linear-gradient(135deg,#1F8FFF,#0099E6)' }";
+    return { cores, tipos, status, qualidade, tw };
+  }
+}
+</script>
+</body>
+</html>

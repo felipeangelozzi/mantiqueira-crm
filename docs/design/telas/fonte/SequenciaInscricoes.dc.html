@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inscrições da sequência · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+@keyframes obpulse{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+  <dc-import name="Sidebar" active="sequencias" tema="{{tema}}" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 40px 48px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <a href="SequenciaEditor.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--mu)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"></path></svg>
+          molPay · Distribuidoras
+        </a>
+        <h1 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Inscrições</h1>
+        <div style="font-size: 13.5px; color: var(--tx2)">Lista Segmento B · Piloto · 20 contatos · ativa desde 9 de outubro</div>
+      </div>
+      <button type="button" style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13.5px Inter, system-ui, sans-serif; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+        Exportar Excel
+      </button>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <label style="flex: 1 1 240px; max-width: 320px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--mu)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" placeholder="Buscar contato ou empresa" aria-label="Buscar contato ou empresa" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: 400 14px Inter, system-ui, sans-serif; outline: none">
+      </label>
+      <div role="group" aria-label="Status" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+        <sc-for list="{{filtros}}" as="f" hint-placeholder-count="6">
+          <button type="button" aria-pressed="{{f.aria}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.rotulo}} {{f.n}}</button>
+        </sc-for>
+      </div>
+      <label style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); font-size: 13px; color: var(--tx2)">
+        Etapa
+        <select aria-label="Filtrar por etapa" style="border: 0; background: transparent; color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">
+          <option>Todas</option><option>Etapa 1</option><option>Etapa 2</option><option>Etapa 3</option><option>Etapa 4</option>
+        </select>
+      </label>
+    </div>
+
+    <sc-if value="{{temSelecao}}" hint-placeholder-val="{{ false }}">
+      <div role="region" aria-label="Ações em lote" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--ac); border-radius: 12px; background: var(--acb)">
+        <span style="font-weight: 600">{{nSel}} selecionados</span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" onClick="{{limpar}}" style="height: 34px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">Limpar seleção</button>
+          <button type="button" onClick="{{pausarSel}}" style="height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 9px; background: var(--tx); color: var(--bg); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6v16h4zM18 4h-4v16h4z"></path></svg>
+            Pausar selecionados
+          </button>
+        </div>
+      </div>
+    </sc-if>
+
+    <section aria-label="Inscrições" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+      <div style="overflow-x: auto">
+        <div style="min-width: 1100px">
+          <div style="display: grid; grid-template-columns: 28px minmax(200px, 1.5fr) 120px 130px 120px 110px minmax(170px, 1.2fr) 190px; gap: 14px; padding: 0 20px; height: 44px; align-items: center; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+            <span></span><div aria-sort="ascending" style="color: var(--tx)">Contato ↑</div><div>Etapa ↕</div><div>Status ↕</div><div>Próximo envio ↕</div><div>Último envio</div><div>Motivo de encerramento</div><div></div>
+          </div>
+
+          <sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{esqueleto}}" as="e" hint-placeholder-count="8">
+              <div style="display: grid; grid-template-columns: 28px minmax(200px, 1.5fr) 120px 130px 120px 110px minmax(170px, 1.2fr) 190px; gap: 14px; padding: 0 20px; height: 58px; align-items: center; border-bottom: 1px solid var(--ln)">
+                <span style="{{e.c}}"></span><span style="{{e.a}}"></span><span style="{{e.c}}"></span><span style="{{e.b}}"></span><span style="{{e.b}}"></span><span style="{{e.c}}"></span><span style="{{e.a}}"></span><span style="{{e.b}}"></span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{vazia}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+              <div style="font-size: 16px; font-weight: 600">Ninguém inscrito ainda</div>
+              <div style="font-size: 13.5px; color: var(--tx2); max-width: 440px">Ative a sequência para uma lista. Quem estiver na lista entra na etapa 1 e aparece aqui.</div>
+              <a href="SequenciaEditor.dc.html" style="margin-top: 4px; height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 14px; font-weight: 600">Abrir a sequência</a>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{erro}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin: 20px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--er); border-radius: 12px; background: var(--erb)">
+              <div style="flex: 1"><div style="font-weight: 600">Não foi possível carregar as inscrições.</div><div style="font-size: 13px; color: var(--tx2)">Nada mudou nos envios. Tente de novo em instantes.</div></div>
+              <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Tentar de novo</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{linhas}}" as="l" hint-placeholder-count="12">
+              <div style="{{l.rowStyle}}">
+                <input type="checkbox" checked="{{l.marcado}}" onChange="{{l.alternar}}" aria-label="Selecionar {{l.nome}}" style="width: 18px; height: 18px; margin: 0; accent-color: var(--ac)">
+                <div style="min-width: 0">
+                  <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.nome}}</div>
+                  <div style="font-size: 12.5px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.empresa}}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <div style="display: flex; gap: 3px" aria-hidden="true"><sc-for list="{{l.segs}}" as="s" hint-placeholder-count="4"><span style="{{s.style}}"></span></sc-for></div>
+                  <span style="font-size: 12.5px; color: var(--tx2)">{{l.etapa}} de 4</span>
+                </div>
+                <div><span style="{{l.badge}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{l.status}}</span></div>
+                <div style="font-size: 13px; font-variant-numeric: tabular-nums; color: var(--tx2)">{{l.proximo}}</div>
+                <div style="font-size: 13px; font-variant-numeric: tabular-nums; color: var(--tx2)">{{l.ultimo}}</div>
+                <div style="font-size: 13px; color: var(--mu)">{{l.motivo}}</div>
+                <div style="display: flex; justify-content: flex-end; gap: 6px">
+                  <sc-if value="{{l.podePausar}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{l.pausar}}" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Pausar</button>
+                  </sc-if>
+                  <sc-if value="{{l.podeRetomar}}" hint-placeholder-val="{{ false }}">
+                    <button type="button" onClick="{{l.retomar}}" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Retomar</button>
+                  </sc-if>
+                  <sc-if value="{{l.podeTirar}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--er); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Tirar da sequência</button>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12.5px; color: var(--mu)">
+        <span>{{rodape}}</span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Anterior</button>
+          <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Próxima</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro"},"estado":{"editor":"enum","options":["normal","vazia","carregando","erro"],"default":"normal"},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const tema = this.props.tema || 'escuro';
+    const estado = this.props.estado || 'normal';
+    const P = {
+      escuro: { bg:'#070A13', sf:'#0B111E', sf2:'#111A2B', ln:'#20283C', ac:'#1F8FFF', acb:'rgba(31,143,255,.13)', tx:'#F8FAFC', tx2:'#C3CDDB', mu:'#7588A3', mub:'rgba(117,136,163,.14)', nt:'#1C2F4D', tagtx:'#F8FAFC', ok:'#3DD68C', okb:'rgba(61,214,140,.12)', wa:'#F5B544', wab:'rgba(245,181,68,.12)', er:'#F87171', erb:'rgba(248,113,113,.12)' },
+      claro: { bg:'#F3F5F9', sf:'#FFFFFF', sf2:'#F7F9FC', ln:'#E1E6EF', ac:'#0B6FD6', acb:'rgba(11,111,214,.09)', tx:'#070A13', tx2:'#2B3648', mu:'#5A6A82', mub:'rgba(90,106,130,.10)', nt:'#E7F1FF', tagtx:'#0B4E99', ok:'#13824F', okb:'rgba(19,130,79,.10)', wa:'#8A5700', wab:'rgba(245,181,68,.20)', er:'#C2362F', erb:'rgba(194,54,47,.08)' }
+    };
+    const v = P[tema] || P.escuro;
+    const rootStyle = Object.keys(v).map(k => '--' + k + ':' + v[k]).join(';') + ';min-height:100vh;display:flex;flex-wrap:wrap;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased';
+    const tone = { Ativa:'ac', Pausada:'wa', Respondeu:'ok', 'Concluída':'mu', Cancelada:'mu', Descadastrou:'er', Erro:'er' };
+    const base = [
+      ['Marcelo Antunes','Antunes Autopeças · Ribeirão Preto',1,'Ativa','Hoje · na fila','—',''],
+      ['Renata Vasconcelos','Sapucaí Pneus · Pouso Alegre',2,'Ativa','Hoje · na fila','09/10',''],
+      ['Jorge Bertolucci','Bertolucci Peças Pesadas · Sertãozinho',3,'Ativa','Hoje · na fila','10/10',''],
+      ['Edson Prado','Prado Rolamentos · São Carlos',2,'Ativa','Hoje · na fila','09/10',''],
+      ['Fábio Lemos','Lemos Freios · Bebedouro',3,'Ativa','15/10','10/10',''],
+      ['Lucas Pereira','Pereira Distribuidora de Peças · Franca',2,'Respondeu','—','13/10','Respondeu na etapa 2'],
+      ['Mariana Toledo','Toledo Pneus · Lavras',1,'Respondeu','—','09/10','Respondeu na etapa 1'],
+      ['Débora Siqueira','Siqueira Lubrificantes · Mococa',4,'Concluída','—','13/10','Recebeu as 4 etapas'],
+      ['Paulo Furlan','Furlan Distribuidora Automotiva · Jaboticabal',3,'Pausada','—','08/10','Pausada por você em 12/10'],
+      ['Rogério Tavares','Tavares Filtros · Poços de Caldas',2,'Cancelada','—','07/10','Saiu da lista'],
+      ['Vanessa Ribeiro','Ribeiro Pneus · Guaxupé',1,'Descadastrou','—','09/10','Clicou em descadastrar'],
+      ['Henrique Dutra','Dutra Autopeças · São João da Boa Vista',2,'Erro','—','09/10','E-mail voltou. Corrija o endereço.']
+    ];
+    const pausados = st.pausados || {};
+    const sel = st.sel || {};
+    const filtro = st.filtro || 'Todas';
+    const linhasAll = base.map((r, i) => {
+      let [nome, empresa, etapa, status, proximo, ultimo, motivo] = r;
+      if (pausados[i] === true && status === 'Ativa') { status = 'Pausada'; proximo = '—'; motivo = 'Pausada por você agora'; }
+      if (pausados[i] === false && status === 'Pausada') { status = 'Ativa'; proximo = '15/10'; motivo = ''; }
+      const on = !!sel[i];
+      return {
+        i, nome, empresa, etapa, status, proximo, ultimo, motivo: motivo || '—', marcado: on,
+        badge: 'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--' + tone[status] + ');background:var(--' + tone[status] + 'b)',
+        segs: [1,2,3,4].map(k => ({ style: 'width:14px;height:5px;border-radius:3px;background:' + (k <= etapa ? 'var(--ac)' : 'var(--ln)') })),
+        podePausar: status === 'Ativa', podeRetomar: status === 'Pausada', podeTirar: status === 'Ativa' || status === 'Pausada' || status === 'Erro',
+        pausar: () => this.setState({ pausados: Object.assign({}, pausados, { [i]: true }) }),
+        retomar: () => this.setState({ pausados: Object.assign({}, pausados, { [i]: false }) }),
+        alternar: () => this.setState({ sel: Object.assign({}, sel, { [i]: !on }) }),
+        rowStyle: 'display:grid;grid-template-columns:28px minmax(200px,1.5fr) 120px 130px 120px 110px minmax(170px,1.2fr) 190px;gap:14px;padding:0 20px;min-height:58px;align-items:center;border-bottom:1px solid var(--ln);' + (on ? 'background:var(--acb);' : (status === 'Erro' ? 'background:var(--erb);' : ''))
+      };
+    });
+    const conta = (s) => linhasAll.filter(l => l.status === s).length;
+    const pill = (on) => 'height:32px;padding:0 11px;border:0;border-radius:999px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;' + (on ? 'background:var(--nt);color:var(--tagtx)' : 'background:transparent;color:var(--mu)');
+    const filtros = [['Todas', linhasAll.length], ['Ativa', conta('Ativa')], ['Pausada', conta('Pausada')], ['Respondeu', conta('Respondeu')], ['Concluída', conta('Concluída')], ['Erro', conta('Erro') + conta('Descadastrou') + conta('Cancelada')]]
+      .map(([rotulo, n]) => ({ rotulo: rotulo === 'Erro' ? 'Encerradas' : rotulo, n, aria: filtro === rotulo ? 'true' : 'false', style: pill(filtro === rotulo), pick: () => this.setState({ filtro: rotulo }) }));
+    const linhas = filtro === 'Todas' ? linhasAll : filtro === 'Erro' ? linhasAll.filter(l => ['Erro','Descadastrou','Cancelada'].indexOf(l.status) >= 0) : linhasAll.filter(l => l.status === filtro);
+    const nSel = linhasAll.filter(l => l.marcado).length;
+    const bar = (w) => 'width:' + w + ';height:12px;border-radius:6px;background:var(--ln);animation:obpulse 1.4s infinite';
+    const esqueleto = [1,2,3,4,5,6,7,8].map(() => ({ a: bar('80%'), b: bar('60%'), c: bar('40%') }));
+    return {
+      tema, rootStyle, linhas, filtros, esqueleto, nSel, temSelecao: nSel > 0,
+      carregando: estado === 'carregando', vazia: estado === 'vazia', erro: estado === 'erro', pronto: estado === 'normal',
+      rodape: estado === 'normal' ? '1 a ' + linhas.length + ' de 20 inscrições · Exportar Excel leva o que está filtrado' : '',
+      limpar: () => this.setState({ sel: {} }),
+      pausarSel: () => { const p = Object.assign({}, pausados); Object.keys(sel).forEach(k => { if (sel[k]) p[k] = true; }); this.setState({ pausados: p, sel: {} }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

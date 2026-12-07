@@ -1,0 +1,17 @@
+<!-- @dsCard group="Superfícies" height=260 subtitle="Card padrão e card com barra de destaque" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Card</title></head>
+<body>
+<div id="root" class="ob-previa" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.Card, { destaque: true, titulo: '3 pessoas responderam', subtitulo: 'As sequências já pararam sozinhas.', acao: h(O.StatusBadge, { tom: 'sucesso' }, 'Precisa de ação') },
+      h('div', { className: 'ob-linha', style: { gap: 12 } }, h(O.Avatar, { nome: 'Mariana Lopes' }),
+        h('div', null, h('div', { style: { fontWeight: 600 } }, 'Mariana Lopes'), h('div', { className: 'ob-card-sub' }, 'Respondeu ao toque 2 · hoje 09:12')))),
+    h(O.Card, { titulo: 'Dados da empresa' },
+      h('div', { style: { fontSize: 13.5, color: 'var(--texto-2)' } }, 'CNPJ, segmento, faturamento, cidade e lote. Card padrão, sem barra.'))));
+</script>
+</body>
+</html>

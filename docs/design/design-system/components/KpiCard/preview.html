@@ -1,0 +1,16 @@
+<!-- @dsCard group="Superfícies" height=170 subtitle="Contadores da tela Hoje" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>KpiCard</title></head>
+<body>
+<div id="root" class="ob-previa" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.KpiCard, { rotulo: 'Enviados hoje', valor: '18', sufixo: '/ 40', progresso: 0.45, detalhe: '22 na fila até 17h30' }),
+    h(O.KpiCard, { rotulo: 'Respostas da semana', valor: '9', detalhe: '3 hoje' }),
+    h(O.KpiCard, { rotulo: 'Taxa de resposta', valor: '7,8%', detalhe: 'Semana · 115 enviados' }),
+    h(O.KpiCard, { rotulo: 'Enviados hoje', valor: '40', sufixo: '/ 40', progresso: 1, tom: 'atencao', detalhe: 'Limite de hoje atingido' })));
+</script>
+</body>
+</html>

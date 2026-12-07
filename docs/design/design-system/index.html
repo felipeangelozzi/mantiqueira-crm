@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System · Órbita Solutions</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  .vt { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 28px; }
+  .vt-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .vt-topo p { margin: 0; color: var(--texto-suave); font-size: 13px; }
+  .vt-capa { border: 1px solid var(--linha); border-radius: var(--raio-card); overflow: hidden; }
+  .vt-sec { display: flex; flex-direction: column; gap: 10px; }
+  .vt-cab { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .vt-cab h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .vt-cab span { font-size: 12.5px; color: var(--texto-suave); }
+  .vt-card { border: 1px solid var(--linha); border-radius: var(--raio-card); background: var(--fundo); overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="vt">
+  <div class="vt-topo"><p>Vitrine dos componentes. Fonte: tokens.css, components/bundle.css e components/bundle.js. Guia de cada um em components/&lt;Nome&gt;/README.md.</p>
+  <button type="button" class="ob-btn ob-btn-secundario" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='claro'?'escuro':'claro'">Alternar tema</button></div>
+  <style>
+  
+  .capa { position: relative; width: 960px; height: 288px; overflow: hidden; font-family: var(--font-sans); }
+  .capa svg { position: absolute; left: 480px; top: 0; }
+  .azul { fill: var(--azul-orbita); }
+  .noturno { fill: var(--azul-noturno); }
+  .nebulosa { fill: var(--cinza-nebulosa); }
+  .estelar { fill: var(--texto); }
+  .corte { fill: var(--fundo); }
+  .bloco { rx: var(--raio-card); }
+  .nome { position: absolute; left: 40px; bottom: 64px; margin: 0; max-width: 440px; font-size: 76px; line-height: .95; font-weight: 700; letter-spacing: -0.03em; color: var(--texto); }
+  .frase { position: absolute; left: 40px; bottom: 32px; max-width: 440px; font-size: 14px; color: var(--texto-suave); }
+</style><section class="vt-capa">
+<div class="capa">
+  <svg width="480" height="288" viewBox="0 0 480 288" aria-hidden="true">
+    <!-- blocos: azul-orbita 200x240, azul-noturno 200x112, cinza-nebulosa 96x112, texto (branco-estelar no escuro) 88x112; cantos raio-card -->
+    <!-- arranjo: laje alta à esquerda com satélites à direita, gaps de espaco-4 (16) e margem espaco-6 (24) -->
+    <!-- padrão: motivo literal do logo, a linha de horizonte que atravessa as letras, cortada na cor do fundo, e satélites (pingo do i, ponto do t) -->
+    <!-- escalas: espaco-4 16, espaco-6 24, raio-card 14, corte de 6 -->
+    <rect class="azul bloco" x="40" y="24" width="200" height="240"></rect>
+    <rect class="noturno bloco" x="256" y="24" width="200" height="112"></rect>
+    <rect class="nebulosa bloco" x="256" y="152" width="96" height="112"></rect>
+    <rect class="estelar bloco" x="368" y="152" width="88" height="112"></rect>
+    <rect class="corte" x="0" y="196" width="480" height="6"></rect>
+    <circle class="corte" cx="140" cy="92" r="24"></circle>
+    <circle class="azul" cx="360" cy="199" r="7"></circle>
+    <circle class="azul" cx="404" cy="80" r="14"></circle>
+  </svg>
+  <h1 class="nome">Órbita<br>Solutions</h1>
+  <div class="frase">Negócio, finanças e tecnologia na mesma trajetória.</div>
+</div>
+</section><section class="vt-sec"><div class="vt-cab"><h2>Button</h2><span>Ações · Principal, secundário, link, perigo, ícone e tamanho de toque</span></div><div class="vt-card">
+<div id="root-Button" class="ob-previa ob-pilha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Icone</h2><span>Ações · Ícones de traço, 1,8 de espessura, cor do texto</span></div><div class="vt-card">
+<div id="root-Icone" class="ob-previa ob-linha" style="gap: 18px; color: var(--texto-2)"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Tag</h2><span>Status · Tag da marca e variante contorno</span></div><div class="vt-card">
+<div id="root-Tag" class="ob-previa ob-linha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>StatusBadge</h2><span>Status · Os 7 status de inscrição, mais agendado e enviado</span></div><div class="vt-card">
+<div id="root-StatusBadge" class="ob-previa ob-pilha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>EmailQualityBadge</h2><span>Status · Valores de contatos.qualidade_email</span></div><div class="vt-card">
+<div id="root-EmailQualityBadge" class="ob-previa ob-linha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>ToqueMeter</h2><span>Status · Em que toque da sequência a pessoa está</span></div><div class="vt-card">
+<div id="root-ToqueMeter" class="ob-previa ob-linha" style="gap: 28px"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Card</h2><span>Superfícies · Card padrão e card com barra de destaque</span></div><div class="vt-card">
+<div id="root-Card" class="ob-previa" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>KpiCard</h2><span>Superfícies · Contadores da tela Hoje</span></div><div class="vt-card">
+<div id="root-KpiCard" class="ob-previa" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Banner</h2><span>Superfícies · Gmail desconectado, limite atingido e aviso informativo</span></div><div class="vt-card">
+<div id="root-Banner" class="ob-previa ob-pilha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>EmptyState</h2><span>Superfícies · Lista vazia com ação</span></div><div class="vt-card">
+<div id="root-EmptyState" class="ob-previa"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>TextField</h2><span>Formulários · Campo com rótulo, ajuda e erro</span></div><div class="vt-card">
+<div id="root-TextField" class="ob-previa" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>SearchField</h2><span>Formulários · Busca em pílula</span></div><div class="vt-card">
+<div id="root-SearchField" class="ob-previa" style="max-width: 360px"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Segmented</h2><span>Formulários · Filtro da fila e escolha de lote</span></div><div class="vt-card">
+<div id="root-Segmented" class="ob-previa ob-pilha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Switch</h2><span>Formulários · Chave liga e desliga</span></div><div class="vt-card">
+<div id="root-Switch" class="ob-previa ob-pilha"></div>
+
+</div></section><section class="vt-sec"><div class="vt-cab"><h2>Avatar</h2><span>Identidade · Iniciais de pessoas</span></div><div class="vt-card">
+<div id="root-Avatar" class="ob-previa ob-linha"></div>
+
+</div></section>
+</main>
+<script src="components/lib/react.production.min.js"></script>
+<script src="components/lib/react-dom.production.min.js"></script>
+<script src="components/bundle.js"></script>
+<script>
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Button')).render(h(React.Fragment, null,
+    h('div', { className: 'ob-linha' },
+      h(O.Button, { variante: 'primario', icone: 'mais' }, 'Inscrever contatos'),
+      h(O.Button, { variante: 'secundario', icone: 'pausa' }, 'Pausar envios'),
+      h(O.Button, { variante: 'fantasma' }, 'Ver fila completa'),
+      h(O.Button, { variante: 'perigo' }, 'Cancelar inscrição'),
+      h(O.Button, { variante: 'secundario', icone: 'check', somenteIcone: true, 'aria-label': 'Marcar como tratada' }),
+      h(O.Button, { variante: 'primario', disabled: true }, 'Limite atingido')),
+    h('div', { className: 'ob-linha' },
+      h(O.Button, { variante: 'secundario', tamanho: 'toque' }, 'Abrir conversa'),
+      h(O.Button, { variante: 'primario', tamanho: 'toque' }, 'Inscrever na sequência'))
+  ));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  var nomes = ['mais','check','pausa','busca','alerta','relogio','info','enviar','externo','fechar','seta','email','responder','bloqueio'];
+  ReactDOM.createRoot(document.getElementById('root-Icone')).render(h(React.Fragment, null,
+    nomes.map(function (n) { return h('span', { key: n, title: n }, h(O.Icone, { nome: n, tamanho: 20 })); })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Tag')).render(h(React.Fragment, null,
+    h(O.Tag, null, 'Lote 2'),
+    h(O.Tag, null, 'Distribuidora'),
+    h(O.Tag, null, 'Automação & IA'),
+    h(O.Tag, { variante: 'contorno' }, 'Fornecedor'),
+    h(O.Tag, { variante: 'contorno' }, 'Revenda')));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  var ins = ['ativa','pausada','respondeu','concluida','cancelada','descadastrou','erro'];
+  ReactDOM.createRoot(document.getElementById('root-StatusBadge')).render(h(React.Fragment, null,
+    h('div', { className: 'ob-linha' }, ins.map(function (s) { return h(O.StatusBadge, { key: s, status: s }); })),
+    h('div', { className: 'ob-linha' },
+      h(O.StatusBadge, { status: 'agendado' }),
+      h(O.StatusBadge, { status: 'enviado' }),
+      h(O.StatusBadge, { tom: 'sucesso' }, 'Precisa de ação'),
+      h(O.StatusBadge, { tom: 'erro' }, 'Erro de envio'))));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-EmailQualityBadge')).render(h(React.Fragment, null,
+    ['nominal_validado','nominal','generico','sem_email','nao_avaliado'].map(function (q) { return h(O.EmailQualityBadge, { key: q, qualidade: q }); })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-ToqueMeter')).render(h(React.Fragment, null,
+    h(O.ToqueMeter, { atual: 1 }),
+    h(O.ToqueMeter, { atual: 2 }),
+    h(O.ToqueMeter, { atual: 4 }),
+    h(O.ToqueMeter, { atual: 3, tom: 'neutro' }),
+    h(O.ToqueMeter, { atual: 2, semTexto: true })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Card')).render(h(React.Fragment, null,
+    h(O.Card, { destaque: true, titulo: '3 pessoas responderam', subtitulo: 'As sequências já pararam sozinhas.', acao: h(O.StatusBadge, { tom: 'sucesso' }, 'Precisa de ação') },
+      h('div', { className: 'ob-linha', style: { gap: 12 } }, h(O.Avatar, { nome: 'Mariana Lopes' }),
+        h('div', null, h('div', { style: { fontWeight: 600 } }, 'Mariana Lopes'), h('div', { className: 'ob-card-sub' }, 'Respondeu ao toque 2 · hoje 09:12')))),
+    h(O.Card, { titulo: 'Dados da empresa' },
+      h('div', { style: { fontSize: 13.5, color: 'var(--texto-2)' } }, 'CNPJ, segmento, faturamento, cidade e lote. Card padrão, sem barra.'))));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-KpiCard')).render(h(React.Fragment, null,
+    h(O.KpiCard, { rotulo: 'Enviados hoje', valor: '18', sufixo: '/ 40', progresso: 0.45, detalhe: '22 na fila até 17h30' }),
+    h(O.KpiCard, { rotulo: 'Respostas da semana', valor: '9', detalhe: '3 hoje' }),
+    h(O.KpiCard, { rotulo: 'Taxa de resposta', valor: '7,8%', detalhe: 'Semana · 115 enviados' }),
+    h(O.KpiCard, { rotulo: 'Enviados hoje', valor: '40', sufixo: '/ 40', progresso: 1, tom: 'atencao', detalhe: 'Limite de hoje atingido' })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Banner')).render(h(React.Fragment, null,
+    h(O.Banner, { tom: 'erro', titulo: 'Gmail desconectado. Os envios estão pausados.', texto: 'felipe@orbitasolutions.com.br · 22 e-mails esperando na fila', acao: h(O.Button, { variante: 'primario' }, 'Reconectar') }),
+    h(O.Banner, { tom: 'atencao', titulo: 'Limite de hoje atingido. 40 de 40 enviados.', texto: 'Os próximos saem amanhã a partir das 8h30.', acao: h(O.Button, { variante: 'fantasma' }, 'Ajustar limite') }),
+    h(O.Banner, { tom: 'acento', titulo: 'O link de descadastro entra sozinho no fim de cada e-mail.' })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(
+    h(O.Card, { semPadding: true, 'aria-label': 'Fila de envios' },
+      h(O.EmptyState, { titulo: 'Nenhum envio para hoje', texto: 'Inscreva contatos em uma sequência para encher a fila. O primeiro toque sai no próximo horário livre.', acao: h(O.Button, { variante: 'primario' }, 'Inscrever contatos') })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-TextField')).render(h(React.Fragment, null,
+    h(O.TextField, { rotulo: 'Nome do remetente', defaultValue: 'Felipe Angelozzi' }),
+    h(O.TextField, { rotulo: 'Limite diário', type: 'number', defaultValue: 40, ajuda: 'Somando todas as sequências desta conta' }),
+    h(O.TextField, { rotulo: 'Convidar por e-mail', type: 'email', defaultValue: 'comercial@', erro: 'Falta o domínio do e-mail' })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-SearchField')).render(h(O.SearchField, { rotulo: 'Buscar empresa', placeholder: 'Buscar por nome ou CNPJ' }));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Segmented')).render(h(React.Fragment, null,
+    h(O.Segmented, { rotulo: 'Filtrar fila', opcoes: [{ valor: 'todos', rotulo: 'Todos', contagem: 40 }, { valor: 'agendados', rotulo: 'Agendados', contagem: 21 }, { valor: 'enviados', rotulo: 'Enviados', contagem: 18 }, { valor: 'erros', rotulo: 'Erros', contagem: 1 }] }),
+    h(O.Segmented, { rotulo: 'Lote', valorInicial: '2', opcoes: [{ valor: 't', rotulo: 'Todos' }, { valor: '1', rotulo: 'Lote 1' }, { valor: '2', rotulo: 'Lote 2' }, { valor: '3', rotulo: 'Lote 3' }, { valor: '4', rotulo: 'Lote 4' }] })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Switch')).render(h(React.Fragment, null,
+    h(O.Switch, { ligadoInicial: true, texto: 'Só dias úteis' }),
+    h(O.Switch, { ligadoInicial: false, texto: 'Seguir na mesma conversa' })));
+})();
+(function(){
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root-Avatar')).render(h(React.Fragment, null,
+    h(O.Avatar, { nome: 'Felipe Angelozzi' }),
+    h(O.Avatar, { nome: 'Mariana Lopes' }),
+    h(O.Avatar, { nome: 'Ricardo Tanaka', tamanho: 'sm' })));
+})();
+</script>
+</body>
+</html>

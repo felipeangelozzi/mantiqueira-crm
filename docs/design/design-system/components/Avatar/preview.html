@@ -1,0 +1,15 @@
+<!-- @dsCard group="Identidade" height=72 subtitle="Iniciais de pessoas" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Avatar</title></head>
+<body>
+<div id="root" class="ob-previa ob-linha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.Avatar, { nome: 'Felipe Angelozzi' }),
+    h(O.Avatar, { nome: 'Mariana Lopes' }),
+    h(O.Avatar, { nome: 'Ricardo Tanaka', tamanho: 'sm' })));
+</script>
+</body>
+</html>

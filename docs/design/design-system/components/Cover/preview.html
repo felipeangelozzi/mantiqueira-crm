@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Órbita Solutions</title>
+<style>
+  html, body { margin: 0; background: var(--fundo); }
+  .capa { position: relative; width: 960px; height: 288px; overflow: hidden; font-family: var(--font-sans); }
+  .capa svg { position: absolute; left: 480px; top: 0; }
+  .azul { fill: var(--azul-orbita); }
+  .noturno { fill: var(--azul-noturno); }
+  .nebulosa { fill: var(--cinza-nebulosa); }
+  .estelar { fill: var(--texto); }
+  .corte { fill: var(--fundo); }
+  .bloco { rx: var(--raio-card); }
+  .nome { position: absolute; left: 40px; bottom: 64px; margin: 0; max-width: 440px; font-size: 76px; line-height: .95; font-weight: 700; letter-spacing: -0.03em; color: var(--texto); }
+  .frase { position: absolute; left: 40px; bottom: 32px; max-width: 440px; font-size: 14px; color: var(--texto-suave); }
+</style>
+</head>
+<body>
+<div class="capa">
+  <svg width="480" height="288" viewBox="0 0 480 288" aria-hidden="true">
+    <!-- blocos: azul-orbita 200x240, azul-noturno 200x112, cinza-nebulosa 96x112, texto (branco-estelar no escuro) 88x112; cantos raio-card -->
+    <!-- arranjo: laje alta à esquerda com satélites à direita, gaps de espaco-4 (16) e margem espaco-6 (24) -->
+    <!-- padrão: motivo literal do logo, a linha de horizonte que atravessa as letras, cortada na cor do fundo, e satélites (pingo do i, ponto do t) -->
+    <!-- escalas: espaco-4 16, espaco-6 24, raio-card 14, corte de 6 -->
+    <rect class="azul bloco" x="40" y="24" width="200" height="240"></rect>
+    <rect class="noturno bloco" x="256" y="24" width="200" height="112"></rect>
+    <rect class="nebulosa bloco" x="256" y="152" width="96" height="112"></rect>
+    <rect class="estelar bloco" x="368" y="152" width="88" height="112"></rect>
+    <rect class="corte" x="0" y="196" width="480" height="6"></rect>
+    <circle class="corte" cx="140" cy="92" r="24"></circle>
+    <circle class="azul" cx="360" cy="199" r="7"></circle>
+    <circle class="azul" cx="404" cy="80" r="14"></circle>
+  </svg>
+  <h1 class="nome">Órbita<br>Solutions</h1>
+  <div class="frase">Negócio, finanças e tecnologia na mesma trajetória.</div>
+</div>
+</body>
+</html>

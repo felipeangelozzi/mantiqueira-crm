@@ -1,0 +1,17 @@
+<!-- @dsCard group="Status" height=80 subtitle="Em que toque da sequência a pessoa está" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ToqueMeter</title></head>
+<body>
+<div id="root" class="ob-previa ob-linha" style="gap: 28px"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.ToqueMeter, { atual: 1 }),
+    h(O.ToqueMeter, { atual: 2 }),
+    h(O.ToqueMeter, { atual: 4 }),
+    h(O.ToqueMeter, { atual: 3, tom: 'neutro' }),
+    h(O.ToqueMeter, { atual: 2, semTexto: true })));
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Barra lateral · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Menu principal" style="{{rootStyle}}">
+  <div style="padding: 6px 10px 22px; display: flex; align-items: center; justify-content: space-between">
+    <img src="{{logo}}" alt="Órbita Solutions" style="width: 124px; height: auto; display: block">
+    <button type="button" aria-label="Recolher menu" style="{{iconBtn}}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM9 5v14"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <a href="{{n.href}}" style="{{n.style}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.iconColor}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+        <span style="flex: 1">{{n.label}}</span>
+        <sc-if value="{{n.count}}" hint-placeholder-val="{{ false }}"><span style="{{n.countStyle}}">{{n.count}}</span></sc-if>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <div style="{{gmailCard}}">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600">
+      <span style="{{dot}}"></span>Gmail conectado
+    </div>
+    <div style="{{muted}}">felipe@orbitasolutions.com.br</div>
+    <div style="{{muted}}">Limite de 40 envios por dia</div>
+  </div>
+
+  <a href="Configuracoes.dc.html" style="{{cfgStyle}}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{cfgIcon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+    <span>Configurações</span>
+  </a>
+
+  <div style="{{userRow}}">
+    <div style="{{avatar}}">FA</div>
+    <div style="min-width: 0">
+      <div style="font-size: 13px; font-weight: 600">Felipe Angelozzi</div>
+      <div style="{{muted}}">Admin</div>
+    </div>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["hoje","empresas","contatos","listas","sequencias","formularios","descadastros","configuracoes"],"default":"hoje"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro"},"$preview":{"width":232,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active || 'hoje';
+    const claro = this.props.tema === 'claro';
+    const c = claro
+      ? { bg:'#FFFFFF', ln:'#E1E6EF', tx:'#070A13', tx2:'#2B3648', mu:'#5A6A82', act:'#EEF4FD', ac:'#0B6FD6', nt:'#E7F1FF', tagtx:'#0B4E99', ok:'#13824F', sf:'#F7F9FC' }
+      : { bg:'#070A13', ln:'#20283C', tx:'#F8FAFC', tx2:'#C3CDDB', mu:'#7588A3', act:'#111A2B', ac:'#1F8FFF', nt:'#1C2F4D', tagtx:'#F8FAFC', ok:'#3DD68C', sf:'#0B111E' };
+    const item = (on) => 'display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:' + (on ? '600' : '400') + ';color:' + (on ? c.tx : c.tx2) + ';background:' + (on ? c.act : 'transparent');
+    const items = [
+      ['hoje','Hoje','Main.dc.html','M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z','2'],
+      ['empresas','Empresas','Empresas.dc.html','M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4',''],
+      ['contatos','Contatos','Contatos.dc.html','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',''],
+      ['listas','Listas','Listas.dc.html','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',''],
+      ['sequencias','Sequências','Sequencias.dc.html','M22 2 11 13M22 2l-7 20-4-9-9-4z',''],
+      ['formularios','Formulários','Formularios.dc.html','M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z','2'],
+      ['descadastros','Descadastros','Descadastros.dc.html','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM4.93 4.93l14.14 14.14','']
+    ];
+    const nav = items.map(([id,label,href,d,count]) => {
+      const on = id === active;
+      return { label, href, d, count, style: item(on), iconColor: on ? c.ac : c.mu,
+        countStyle: 'min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;background:' + c.nt + ';color:' + c.tagtx + ';border:1px solid ' + c.ac };
+    });
+    const onCfg = active === 'configuracoes';
+    return {
+      nav,
+      logo: claro ? '/_blob/a3770ebafcb0d6255f875ff443ed6daa' : '/_blob/67a515dab2954748cb6eac8ab868563f',
+      rootStyle: 'width:232px;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:22px 14px 16px;background:' + c.bg + ';border-right:1px solid ' + c.ln + ';color:' + c.tx + ';font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased',
+      iconBtn: 'width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:' + c.mu + ';cursor:pointer',
+      gmailCard: 'display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid ' + c.ln + ';border-radius:12px;background:' + c.sf,
+      dot: 'width:8px;height:8px;border-radius:50%;background:' + c.ok,
+      muted: 'font-size:12px;color:' + c.mu,
+      barTrack: 'height:4px;border-radius:2px;background:' + c.ln + ';overflow:hidden',
+      barFill: 'width:57%;height:100%;border-radius:2px;background:' + c.ac,
+      cfgStyle: item(onCfg) + ';margin-top:6px',
+      cfgIcon: onCfg ? c.ac : c.mu,
+      userRow: 'display:flex;align-items:center;gap:10px;padding:12px 8px 0;margin-top:6px;border-top:1px solid ' + c.ln,
+      avatar: 'width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:' + c.nt + ';color:' + c.tagtx
+    };
+  }
+}
+</script>
+</body>
+</html>

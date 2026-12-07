@@ -1,0 +1,19 @@
+<!-- @dsCard group="Status" height=96 subtitle="Os 7 status de inscrição, mais agendado e enviado" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>StatusBadge</title></head>
+<body>
+<div id="root" class="ob-previa ob-pilha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  var ins = ['ativa','pausada','respondeu','concluida','cancelada','descadastrou','erro'];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h('div', { className: 'ob-linha' }, ins.map(function (s) { return h(O.StatusBadge, { key: s, status: s }); })),
+    h('div', { className: 'ob-linha' },
+      h(O.StatusBadge, { status: 'agendado' }),
+      h(O.StatusBadge, { status: 'enviado' }),
+      h(O.StatusBadge, { tom: 'sucesso' }, 'Precisa de ação'),
+      h(O.StatusBadge, { tom: 'erro' }, 'Erro de envio'))));
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sequências · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+@keyframes obpulse{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+  <dc-import name="Sidebar" active="sequencias" tema="{{tema}}" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Sequências</h1>
+        <div style="font-size: 13.5px; color: var(--tx2)">Cada sequência é um funil de etapas, ativado para uma lista.</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13.5px Inter, system-ui, sans-serif; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+          Exportar Excel
+        </button>
+        <a href="SequenciaEditor.dc.html" style="height: 40px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 13.5px; font-weight: 600">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Nova sequência
+        </a>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <label style="flex: 1 1 260px; max-width: 360px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--mu)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" placeholder="Buscar sequência" aria-label="Buscar sequência" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: 400 14px Inter, system-ui, sans-serif; outline: none">
+      </label>
+      <div role="group" aria-label="Status" style="display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+        <button type="button" aria-pressed="true" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tagtx); font: 600 12.5px Inter, system-ui, sans-serif">Todas 4</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Ativas 2</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Pausadas 1</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Rascunhos 1</button>
+      </div>
+      <label style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); font-size: 13px; color: var(--tx2)">
+        Lista
+        <select aria-label="Filtrar por lista" style="border: 0; background: transparent; color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">
+          <option>Todas as listas</option><option>Segmento B · Piloto</option><option>Teste · meus e-mails</option><option>Pneus · Sul de MG</option>
+        </select>
+      </label>
+    </div>
+
+    <section aria-label="Sequências" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+      <div style="overflow-x: auto">
+        <div style="min-width: 1060px">
+          <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(170px, 1.1fr) 110px 70px 90px 100px 90px 230px; gap: 14px; padding: 0 20px; height: 44px; align-items: center; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+            <div aria-sort="ascending" style="color: var(--tx)">Nome ↑</div><div>Lista ativa ↕</div><div>Status ↕</div><div style="text-align: right">Etapas</div><div style="text-align: right">Ativos ↕</div><div style="text-align: right">Responderam</div><div style="text-align: right">Concluíram</div><div></div>
+          </div>
+
+          <sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{esqueleto}}" as="e" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(170px, 1.1fr) 110px 70px 90px 100px 90px 230px; gap: 14px; padding: 0 20px; height: 64px; align-items: center; border-bottom: 1px solid var(--ln)">
+                <span style="{{e.a}}"></span><span style="{{e.b}}"></span><span style="{{e.c}}"></span><span style="{{e.c}}"></span><span style="{{e.c}}"></span><span style="{{e.c}}"></span><span style="{{e.c}}"></span><span style="{{e.b}}"></span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{vazia}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+              <div style="width: 48px; height: 48px; border-radius: 14px; background: var(--acb); color: var(--ac); display: flex; align-items: center; justify-content: center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+              </div>
+              <div style="font-size: 16px; font-weight: 600">Nenhuma sequência ainda</div>
+              <div style="font-size: 13.5px; color: var(--tx2); max-width: 420px">Monte as etapas, escreva os toques e ative para uma lista. Nada sai antes de você liberar a fila do dia.</div>
+              <a href="SequenciaEditor.dc.html" style="margin-top: 4px; height: 40px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 14px; font-weight: 600">Nova sequência</a>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{erro}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin: 20px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--er); border-radius: 12px; background: var(--erb); color: var(--er)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+              <div style="flex: 1; color: var(--tx)"><div style="font-weight: 600">Não foi possível carregar as sequências.</div><div style="font-size: 13px; color: var(--tx2)">Os envios continuam normalmente. Tente de novo em instantes.</div></div>
+              <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Tentar de novo</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{seqs}}" as="s" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) minmax(170px, 1.1fr) 110px 70px 90px 100px 90px 230px; gap: 14px; padding: 12px 20px; min-height: 64px; box-sizing: border-box; align-items: center; border-bottom: 1px solid var(--ln)">
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <a href="SequenciaEditor.dc.html" style="font-weight: 600; color: var(--tx); text-decoration: none">{{s.nome}}</a>
+                  <span style="font-size: 12.5px; color: var(--mu)">{{s.sub}}</span>
+                </div>
+                <div style="font-size: 13px; color: {{s.listaCor}}">{{s.lista}}</div>
+                <div><span style="{{s.badge}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{s.status}}</span></div>
+                <div style="text-align: right; font-variant-numeric: tabular-nums">{{s.etapas}}</div>
+                <div style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{s.ativos}}</div>
+                <div style="text-align: right; font-variant-numeric: tabular-nums; color: {{s.respCor}}">{{s.resp}}</div>
+                <div style="text-align: right; font-variant-numeric: tabular-nums">{{s.conc}}</div>
+                <div style="display: flex; justify-content: flex-end; gap: 6px">
+                  <a href="SequenciaEditor.dc.html" style="height: 32px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; color: var(--tx); text-decoration: none; font-size: 12.5px; font-weight: 600">Abrir</a>
+                  <button type="button" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Clonar</button>
+                  <button type="button" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">{{s.acao}}</button>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12.5px; color: var(--mu)">
+        <span>{{rodape}}</span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Anterior</button>
+          <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Próxima</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro"},"estado":{"editor":"enum","options":["normal","vazia","carregando","erro"],"default":"normal"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema || 'escuro';
+    const estado = this.props.estado || 'normal';
+    const P = {
+      escuro: { bg:'#070A13', sf:'#0B111E', sf2:'#111A2B', ln:'#20283C', ac:'#1F8FFF', acb:'rgba(31,143,255,.13)', tx:'#F8FAFC', tx2:'#C3CDDB', mu:'#7588A3', mub:'rgba(117,136,163,.14)', nt:'#1C2F4D', tagtx:'#F8FAFC', ok:'#3DD68C', okb:'rgba(61,214,140,.12)', wa:'#F5B544', wab:'rgba(245,181,68,.12)', er:'#F87171', erb:'rgba(248,113,113,.12)' },
+      claro: { bg:'#F3F5F9', sf:'#FFFFFF', sf2:'#F7F9FC', ln:'#E1E6EF', ac:'#0B6FD6', acb:'rgba(11,111,214,.09)', tx:'#070A13', tx2:'#2B3648', mu:'#5A6A82', mub:'rgba(90,106,130,.10)', nt:'#E7F1FF', tagtx:'#0B4E99', ok:'#13824F', okb:'rgba(19,130,79,.10)', wa:'#8A5700', wab:'rgba(245,181,68,.20)', er:'#C2362F', erb:'rgba(194,54,47,.08)' }
+    };
+    const v = P[tema] || P.escuro;
+    const rootStyle = Object.keys(v).map(k => '--' + k + ':' + v[k]).join(';') + ';min-height:100vh;display:flex;flex-wrap:wrap;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased';
+    const badge = (c) => 'display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--' + c + ');background:var(--' + c + 'b)';
+    const tone = { Ativa: 'ok', Pausada: 'wa', Rascunho: 'mu' };
+    const seqs = [
+      ['molPay · Distribuidoras','4 toques em 14 dias','Segmento B · Piloto','Ativa',4,14,2,3],
+      ['molPay · Distribuidoras · teste','Clone para testar textos','Teste · meus e-mails','Ativa',4,2,0,0],
+      ['molPay · Revendas de pneus','3 toques em 10 dias','Pneus · Sul de MG','Pausada',3,9,1,2],
+      ['molPay · Indústrias','Em construção','Sem lista','Rascunho',2,0,0,0]
+    ].map(([nome, sub, lista, status, etapas, ativos, resp, conc]) => ({
+      nome, sub, lista, status, etapas, ativos, resp, conc,
+      badge: badge(tone[status]),
+      listaCor: lista === 'Sem lista' ? 'var(--mu)' : 'var(--tx2)',
+      respCor: resp ? 'var(--ok)' : 'var(--tx2)',
+      acao: status === 'Ativa' ? 'Pausar' : status === 'Pausada' ? 'Retomar' : 'Editar'
+    }));
+    const bar = (w) => 'width:' + w + ';height:12px;border-radius:6px;background:var(--ln);animation:obpulse 1.4s infinite';
+    const esqueleto = [1,2,3,4].map(() => ({ a: bar('80%'), b: bar('65%'), c: bar('50%') }));
+    return {
+      tema, rootStyle, seqs, esqueleto,
+      carregando: estado === 'carregando', vazia: estado === 'vazia', erro: estado === 'erro', pronto: estado === 'normal',
+      rodape: estado === 'normal' ? '1 a 4 de 4 sequências · Exportar Excel leva o que está filtrado' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

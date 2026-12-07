@@ -1,0 +1,62 @@
+/**
+ * Como o servidor MCP se apresenta e o que ele aceita.
+ *
+ * Fica separado de `servidor.ts` porque lá dentro moram o `mcp-handler` e o
+ * Supabase, e isto aqui é só texto e número: assim o teste de unidade alcança
+ * as opções sem subir nada.
+ */
+
+// Com a extensão, o mesmo import serve ao Next e ao `node --test`.
+import { resumoDaVersao, versaoAtual } from "../versao.ts";
+
+export const NOME = "sistema-orbita";
+
+/**
+ * A versão do sistema, a mesma que a etiqueta da barra lateral mostra. Antes
+ * era um número escrito à mão aqui, que envelhecia sozinho; agora sai do
+ * package.json, no build.
+ */
+export const VERSAO = versaoAtual().versao;
+
+/**
+ * Quantos `subscriptions/listen` o servidor aceita ao mesmo tempo.
+ *
+ * Zero, de propósito. Cada inscrição abre um fluxo SSE que fica aberto
+ * esperando mudança, e na Vercel um fluxo aberto segura a função até o limite
+ * de 300 segundos: foram 7 execuções estouradas no primeiro dia de uso, todas
+ * em `/mcp`. Este servidor não tem recurso que mude e precise avisar o
+ * cliente, então não há o que escutar. Com zero, o `mcp-handler` recusa a
+ * inscrição dentro da própria resposta, sem abrir fluxo nenhum, e a chamada
+ * termina em milissegundos como as outras.
+ */
+export const MAXIMO_DE_INSCRICOES = 0;
+
+export const INSTRUCOES = [
+  "O Sistema Órbita é o CRM da Órbita Solutions: empresas e contatos prospectados, negócios em funis com etapas e tarefas, propostas comerciais e sequências de e-mail enviadas um a um.",
+  "Você consulta e também escreve: criar empresa (com logo) e contato, atualizar empresa, criar negócio e tarefa, mover de etapa, preencher campos da etapa, concluir tarefa, registrar anotação, anexar arquivo, cuidar das listas de prospecção (criar, editar, inativar e reativar) e gravar as premissas de TPV de um negócio molPay. Quando montar o dossiê de uma empresa e descobrir a carteira de revendas e o ticket médio, grave em atualizar_premissas_negocio com origem = dossie: é de lá que sai a Receita Anual Potencial do negócio.",
+  "Lista sem critério nenhum resolve só os contatos postos à mão — nunca a base inteira. Antes de ligar uma lista a uma sequência, confira a contagem de contatos que as ferramentas de lista devolvem: foi a falta dessa conferência que fez duas listas com a base toda passarem despercebidas.",
+  "Fica de fora, e não existe ferramenta para isso: excluir qualquer coisa, enviar ou aprovar proposta, ativar sequência, disparar e-mail e tudo que é configuração (funis, etapas, campos, produtos, usuários e aparelhos). Isso continua só nas telas.",
+  "Antes de criar, procure se já existe: buscar_empresas, buscar_contatos e listar_negocios. Criar repetido é o erro mais caro aqui, porque ninguém apaga depois.",
+  "Nunca invente id. Os ids vêm de listar_funis (funis e etapas), listar_produtos, listar_membros e listar_motivos_perda.",
+  "Mover para etapa de Ganho ou de Perdido fecha o negócio. Confirme com a pessoa antes, e em Perdido informe o motivo.",
+  "Você entra como a pessoa que autorizou a conexão e enxerga e escreve exatamente o que ela enxergaria e escreveria nas telas. Tudo que você gravar fica no histórico em nome dela, com a marca via Claude.",
+  "Os tipos de tarefa são cadastrados em Configurações: consulte listar_tipos_tarefa e use a chave de um tipo ativo em criar_tarefa. Quem tem o Google Tarefas conectado vê as próprias tarefas numa lista Órbita do Google: o que você cria ou conclui por aqui chega ao Google em segundos, e o que a pessoa conclui no Google volta em até 2 minutos como concluído 'via Google Tarefas' (status_google_tarefas, listar_tarefas_concluidas, pontualidade_tarefas). Conectar, desconectar e forçar sincronização continuam só na tela. O logo da empresa entra de dois jeitos: por endereço de imagem, que o servidor baixa, ou pela imagem em si, em base64, quando ela veio no chat e não tem endereço público.",
+  "Valores em reais já vêm formatados. A RAP (Receita Anual Potencial) e a comissão do adquirente são números internos de gestão e nunca devem ir para material de cliente. O campo fap ainda vem junto, repetindo a RAP, mas está obsoleto e sai na próxima versão: leia rap. Contato marcado como descadastrado nunca pode ser sugerido para abordagem.",
+].join(" ");
+
+/**
+ * As opções que vão para o `createMcpHandler`, a cada requisição.
+ *
+ * As instruções levam junto o ambiente e o commit: sem isso o Claude não tem
+ * como saber se está falando com o HML ou com a produção, e os dois têm
+ * dados parecidos e consequências bem diferentes.
+ */
+export function opcoesDoServidor() {
+  const info = versaoAtual();
+
+  return {
+    serverInfo: { name: NOME, version: VERSAO },
+    instructions: `${INSTRUCOES} Você está falando com o ambiente ${resumoDaVersao(info)}. HML é homologação, com dados de cópia; PROD é o sistema de verdade, com os dados do time.`,
+    maxSubscriptions: MAXIMO_DE_INSCRICOES,
+  };
+}

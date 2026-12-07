@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados · bot de sequências</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); width: 1440px; height: 1320px; box-sizing: border-box; padding: 48px 56px; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; gap: 28px">
+  <header style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu)">Bot de sequências</div>
+    <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Estados de cada tela</h1>
+    <div style="font-size: 14px; color: var(--tx2)">Carregando, vazio, erro e sucesso. A mensagem de erro diz o problema e o que fazer.</div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 180px repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch">
+    <div></div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Carregando</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Vazio</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Erro</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Sucesso</div>
+    <sc-for list="{{linhas}}" as="l" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">{{l.tela}}</div>
+        <div style="font-size: 12.5px; color: var(--mu)">{{l.nota}}</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">{{l.carregando}}</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">{{l.vazioT}}</div>
+        <div style="font-size: 13px; color: var(--tx2)">{{l.vazioD}}</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">{{l.vazioB}}</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          {{l.erroT}}
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">{{l.erroD}}</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">{{l.erroB}}</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          {{l.okT}}
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">{{l.okD}}</div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const linhas = [
+      { tela: 'Fila do dia', nota: 'Tela Hoje',
+        carregando: 'Montando a fila do dia',
+        vazioT: 'Nada para enviar hoje', vazioD: 'Ative uma sequência para uma lista.', vazioB: 'Ver sequências',
+        erroT: 'Não conseguimos acessar o Gmail.', erroD: 'Reconecte a conta em Configurações. A fila fica guardada.', erroB: 'Reconectar Gmail',
+        okT: 'Liberada às 8h12', okD: '23 enviados, 4 na janela. Desfazer só enquanto nada saiu.' },
+      { tela: 'Listas', nota: 'Consulta e editor',
+        carregando: 'Contando os contatos',
+        vazioT: 'Nenhuma lista ainda', vazioD: 'Comece por uma lista de teste com os seus e-mails.', vazioB: 'Nova lista',
+        erroT: 'Não foi possível salvar a lista.', erroD: 'Suas mudanças continuam na tela. Tente de novo em instantes.', erroB: 'Tentar de novo',
+        okT: 'Salvo agora', okD: '20 contatos nesta lista. Quem passar a bater nos filtros entra sozinho.' },
+      { tela: 'Sequências', nota: 'Consulta e editor',
+        carregando: 'Abrindo as etapas',
+        vazioT: 'Nenhuma sequência ainda', vazioD: 'Monte as etapas e ative para uma lista.', vazioB: 'Nova sequência',
+        erroT: 'A etapa 3 está sem assunto.', erroD: 'Escreva um assunto para poder ativar a sequência.', erroB: 'Ir para a etapa 3',
+        okT: 'Sequência ativada', okD: '20 contatos na etapa 1. Nada sai antes de você liberar a fila.' },
+      { tela: 'Inscrições', nota: 'Por sequência',
+        carregando: 'Buscando as inscrições',
+        vazioT: 'Ninguém inscrito ainda', vazioD: 'Ative a sequência para uma lista.', vazioB: 'Abrir a sequência',
+        erroT: 'Não foi possível pausar 1 inscrição.', erroD: 'Henrique Dutra já tinha saído da sequência. As outras 2 foram pausadas.', erroB: 'Ver inscrição',
+        okT: '3 inscrições pausadas', okD: 'Ficam paradas até você retomar. O tempo de espera recomeça ao retomar.' },
+      { tela: 'Exportar Excel', nota: 'Todas as consultas',
+        carregando: 'Gerando a planilha',
+        vazioT: 'Nada para exportar', vazioD: 'Os filtros não trouxeram nenhuma linha.', vazioB: 'Limpar filtros',
+        erroT: 'A planilha não foi gerada.', erroD: 'Tente de novo. Se continuar, exporte com menos filtros.', erroB: 'Tentar de novo',
+        okT: 'Planilha pronta', okD: 'listas-2026-10-14.xlsx · 6 linhas, com os filtros aplicados.' }
+    ];
+    return { linhas };
+  }
+}
+</script>
+</body>
+</html>

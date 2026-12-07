@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+</style>
+</helmet>
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --mub:rgba(117,136,163,.14); --nt:#1C2F4D; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+  <dc-import name="Sidebar" active="configuracoes" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 48px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; max-width: 1120px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Configurações</h1>
+      <div style="font-size: 13px; color: var(--mu)">Só admins podem mudar estas opções.</div>
+    </header>
+
+    <section aria-labelledby="contas" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <h2 id="contas" style="margin: 0; font-size: 17px; font-weight: 600">Contas de envio</h2>
+        <button type="button" style="height: 34px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Conectar outra conta Gmail</button>
+      </div>
+
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-weight: 600">felipe@orbitasolutions.com.br</div>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ok); background: var(--okb)"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Gmail conectado</span>
+          <div style="font-size: 12px; color: var(--mu)">Desde 01/10 · usada por 3 sequências</div>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+          Nome do remetente
+          <input type="text" value="Felipe Angelozzi" onChange="{{noop}}" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--bg); color: var(--tx); font: 400 14px Inter, system-ui, sans-serif">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+          Limite diário
+          <span style="display: flex; align-items: center; gap: 8px; color: var(--tx2); font-size: 13px">
+            <input type="number" value="40" onChange="{{noop}}" style="width: 72px; height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--bg); color: var(--tx); font: 600 14px Inter, system-ui, sans-serif">
+            e-mails por dia
+          </span>
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 12.5px; color: var(--mu)">Hoje</div>
+          <div style="font-size: 13.5px"><strong style="font-weight: 600">18</strong> <span style="color: var(--mu)">de 40 enviados</span></div>
+          <div style="height: 5px; border-radius: 3px; background: var(--ln); overflow: hidden"><div style="width: 45%; height: 100%; background: var(--ac)"></div></div>
+        </div>
+      </div>
+
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; align-items: center; box-shadow: inset 2px 0 0 var(--er)">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-weight: 600">comercial@orbitasolutions.com.br</div>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--er); background: var(--erb)"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Gmail desconectado</span>
+          <div style="font-size: 12px; color: var(--mu)">A autorização expirou em 11/10</div>
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Os envios desta conta estão pausados. Nada se perde: a fila volta a andar quando você reconectar.</div>
+        <div style="font-size: 13px; color: var(--mu)">Limite diário: 40</div>
+        <div style="display: flex; justify-content: flex-end">
+          <button type="button" style="height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font: 600 13px Inter, system-ui, sans-serif">Reconectar Gmail</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="membros" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 id="membros" style="margin: 0; font-size: 17px; font-weight: 600">Membros</h2>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+        <div style="display: grid; grid-template-columns: 1.4fr 1.4fr 160px 160px; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+          <div>Pessoa</div><div>E-mail</div><div>Perfil</div><div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.4fr 1.4fr 160px 160px; gap: 16px; align-items: center; padding: 0 20px; height: 60px; border-bottom: 1px solid var(--ln)">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--nt); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">FA</span>
+            <span style="font-weight: 600">Felipe Angelozzi</span>
+            <span style="font-size: 12px; color: var(--mu)">você</span>
+          </div>
+          <div style="color: var(--tx2)">felipe@orbitasolutions.com.br</div>
+          <div><span style="height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--ac); border-radius: 999px; background: var(--nt); font-size: 12px; font-weight: 600">Admin</span></div>
+          <div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.4fr 1.4fr 160px 160px; gap: 16px; align-items: center; padding: 0 20px; height: 60px; border-bottom: 1px solid var(--ln)">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 50%; border: 1px dashed var(--mu); display: inline-flex; align-items: center; justify-content: center; color: var(--mu)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg>
+            </span>
+            <span style="color: var(--tx2)">Convite pendente</span>
+          </div>
+          <div style="color: var(--tx2)">comercial@orbitasolutions.com.br</div>
+          <div><span style="height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--tx2)">Comercial</span></div>
+          <div style="display: flex; justify-content: flex-end"><button type="button" style="height: 30px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 8px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif">Reenviar convite</button></div>
+        </div>
+        <form style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px 20px">
+          <label style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+            Convidar por e-mail
+            <input type="email" placeholder="nome@orbitasolutions.com.br" style="height: 38px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--bg); color: var(--tx); font: 400 14px Inter, system-ui, sans-serif">
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--mu)">
+            Perfil
+            <div role="radiogroup" aria-label="Perfil" style="display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+              <button type="button" role="radio" aria-checked="false" style="height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Admin</button>
+              <button type="button" role="radio" aria-checked="true" style="height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nt); color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif">Comercial</button>
+            </div>
+          </div>
+          <button type="button" style="height: 38px; padding: 0 16px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf2); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif">Enviar convite</button>
+        </form>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; font-size: 12.5px; color: var(--mu)">
+        <div><strong style="color: var(--tx2); font-weight: 600">Admin.</strong> Faz tudo, inclusive contas de envio, limites e membros.</div>
+        <div><strong style="color: var(--tx2); font-weight: 600">Comercial.</strong> Opera empresas, contatos, sequências e respostas. Não mexe em contas nem em membros.</div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return { noop: () => {} }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Editor de lista · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F8FFF}a:hover{color:#5AABFF}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+  <dc-import name="Sidebar" active="listas" tema="{{tema}}" hint-size="232px,100vh"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 40px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <a href="Listas.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--mu)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"></path></svg>
+          Listas
+        </a>
+        <h1 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{nome}}</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--tx2)">
+          <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ok)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            {{salvo}}
+          </span>
+          <span style="color: var(--mu)">Usada por molPay · Distribuidoras</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf); color: var(--tx); font: 600 13.5px Inter, system-ui, sans-serif; cursor: pointer">Clonar lista</button>
+        <a href="SequenciaEditor.dc.html" style="height: 40px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; text-decoration: none; font-size: 13.5px; font-weight: 600">Usar numa sequência</a>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <section aria-label="Configuração da lista" style="flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 16px">
+
+        <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+          <label style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 13px; font-weight: 600">Nome da lista</span>
+            <input type="text" value="{{nome}}" style="height: 40px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf2); color: var(--tx); font: 400 14px Inter, system-ui, sans-serif">
+          </label>
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span id="lbl-teste" style="font-size: 13.5px; font-weight: 600">Lista de teste</span>
+              <span style="font-size: 12.5px; color: var(--tx2)">Só seus endereços. Cada dia de espera vira 15 minutos, para testar a sequência inteira em cerca de 1 hora.</span>
+            </div>
+            <button type="button" role="switch" aria-checked="{{testeAria}}" aria-labelledby="lbl-teste" onClick="{{alternarTeste}}" style="{{switchStyle}}"><span style="{{switchKnob}}"></span></button>
+          </div>
+        </div>
+
+        <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">Filtros</h2>
+            <span style="font-size: 12px; color: var(--mu)">Quem bate em todos entra</span>
+          </div>
+          <sc-for list="{{grupos}}" as="g" hint-placeholder-count="3">
+            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+              <legend style="padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">{{g.titulo}}</legend>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{g.opcoes}}" as="o" hint-placeholder-count="4">
+                  <button type="button" aria-pressed="{{o.aria}}" onClick="{{o.alternar}}" style="{{o.style}}">{{o.rotulo}}</button>
+                </sc-for>
+              </div>
+            </fieldset>
+          </sc-for>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: baseline; justify-content: space-between">
+              <label for="score" style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">Score molPay mínimo</label>
+              <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{score}}</span>
+            </div>
+            <input id="score" type="range" min="0" max="100" step="5" value="{{score}}" onChange="{{mudarScore}}" style="width: 100%; accent-color: var(--ac)">
+          </div>
+        </div>
+
+        <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Adicionados à mão</h2>
+          <label style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf2); color: var(--mu)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" value="fa" aria-label="Buscar contato para incluir" placeholder="Buscar contato pelo nome, e-mail ou empresa" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: 400 14px Inter, system-ui, sans-serif; outline: none">
+          </label>
+          <div style="border: 1px solid var(--ln); border-radius: 10px; overflow: hidden">
+            <sc-for list="{{sugestoes}}" as="s" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+                <div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 600">{{s.nome}}</div><div style="font-size: 12px; color: var(--mu)">{{s.empresa}}</div></div>
+                <button type="button" onClick="{{s.add}}" disabled="{{s.ja}}" style="{{s.style}}">{{s.rotulo}}</button>
+              </div>
+            </sc-for>
+          </div>
+          <sc-for list="{{adicionados}}" as="a" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ln)">
+              <div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 600">{{a.nome}}</div><div style="font-size: 12px; color: var(--mu)">{{a.empresa}}</div></div>
+              <button type="button" onClick="{{a.tirar}}" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Tirar</button>
+            </div>
+          </sc-for>
+          <h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">Tirados à mão</h2>
+          <div style="font-size: 12.5px; color: var(--tx2)">Batem nos filtros, mas ficam fora desta lista.</div>
+          <sc-for list="{{tirados}}" as="t" hint-placeholder-count="1">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ln)">
+              <div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 600">{{t.nome}}</div><div style="font-size: 12px; color: var(--mu)">{{t.empresa}}</div></div>
+              <button type="button" onClick="{{t.devolver}}" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Devolver</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="previa" style="flex: 999 1 520px; min-width: 0; background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <h2 id="previa" style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums" aria-live="polite">{{total}} contatos nesta lista</h2>
+            <div style="font-size: 12.5px; color: var(--mu)">{{porFiltro}} pelos filtros · {{manuais}} à mão · prévia ao vivo</div>
+          </div>
+          <button type="button" style="height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ln); border-radius: 10px; background: var(--sf2); color: var(--tx); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+            Exportar Excel
+          </button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 20px 14px">
+          <div role="group" aria-label="Origem" style="display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ln); border-radius: 999px">
+            <sc-for list="{{origens}}" as="o" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{o.aria}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.rotulo}}</button>
+            </sc-for>
+          </div>
+          <span style="font-size: 12.5px; color: var(--mu)">Filtre também por segmento e qualidade nos cabeçalhos</span>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="min-width: 760px">
+            <div style="display: grid; grid-template-columns: minmax(160px, 1.3fr) minmax(170px, 1.4fr) 130px 150px 70px 90px; gap: 14px; padding: 0 20px; height: 40px; align-items: center; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu)">
+              <div>Nome</div><div>Empresa</div><div>Segmento</div><div>Qualidade</div><div aria-sort="descending" style="color: var(--tx)">Score ↓</div><div>Origem</div>
+            </div>
+            <sc-if value="{{semContatos}}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 40px 20px; text-align: center; font-size: 13.5px; color: var(--tx2)">Nenhum contato bate nesses filtros. Tire um filtro ou baixe o score mínimo.</div>
+            </sc-if>
+            <sc-for list="{{linhas}}" as="l" hint-placeholder-count="10">
+              <div style="display: grid; grid-template-columns: minmax(160px, 1.3fr) minmax(170px, 1.4fr) 130px 150px 70px 90px; gap: 14px; padding: 0 20px; height: 50px; align-items: center; border-bottom: 1px solid var(--ln)">
+                <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.nome}}</div>
+                <div style="color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.empresa}}</div>
+                <div style="font-size: 13px; color: var(--tx2)">{{l.segmento}}</div>
+                <div><span style="{{l.qStyle}}">{{l.qRotulo}}</span></div>
+                <div style="font-weight: 600; font-variant-numeric: tabular-nums">{{l.score}}</div>
+                <div><span style="{{l.oStyle}}">{{l.origem}}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; font-size: 12.5px; color: var(--mu)">
+          <span>{{paginacao}}</span>
+          <div style="display: flex; gap: 8px">
+            <button type="button" disabled style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--mu); font: 600 12.5px Inter, system-ui, sans-serif">Anterior</button>
+            <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); border-radius: 9px; background: transparent; color: var(--tx); font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer">Próxima</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro"},"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const tema = this.props.tema || 'escuro';
+    const P = {
+      escuro: { bg:'#070A13', sf:'#0B111E', sf2:'#111A2B', ln:'#20283C', ac:'#1F8FFF', acb:'rgba(31,143,255,.13)', tx:'#F8FAFC', tx2:'#C3CDDB', mu:'#7588A3', nt:'#1C2F4D', tagtx:'#F8FAFC', ok:'#3DD68C', okb:'rgba(61,214,140,.12)', wa:'#F5B544', wab:'rgba(245,181,68,.12)', er:'#F87171', erb:'rgba(248,113,113,.12)' },
+      claro: { bg:'#F3F5F9', sf:'#FFFFFF', sf2:'#F7F9FC', ln:'#E1E6EF', ac:'#0B6FD6', acb:'rgba(11,111,214,.09)', tx:'#070A13', tx2:'#2B3648', mu:'#5A6A82', nt:'#E7F1FF', tagtx:'#0B4E99', ok:'#13824F', okb:'rgba(19,130,79,.10)', wa:'#8A5700', wab:'rgba(245,181,68,.20)', er:'#C2362F', erb:'rgba(194,54,47,.08)' }
+    };
+    const v = P[tema] || P.escuro;
+    const rootStyle = Object.keys(v).map(k => '--' + k + ':' + v[k]).join(';') + ';min-height:100vh;display:flex;flex-wrap:wrap;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased';
+
+    const SEG = { D:'Distribuidora', I:'Indústria', M:'Marca com revenda', R:'Revenda de cliente', O:'Outro' };
+    const Q = { nv:['Nominal validado','ok'], n:['Nominal','ac'], g:['Genérico','wa'], s:['Sem e-mail','er'], na:['Não avaliado','mu'] };
+    const base = [
+      ['Marcelo Antunes','Antunes Autopeças','D','Lote 1','nv',86],['Renata Vasconcelos','Sapucaí Pneus','D','Lote 3','n',78],
+      ['Jorge Bertolucci','Bertolucci Peças Pesadas','D','Lote 2','nv',83],['Edson Prado','Prado Rolamentos','D','Lote 1','nv',81],
+      ['Patrícia Rezende','Rezende Auto Center','D','Lote 2','n',76],['Fábio Lemos','Lemos Freios','D','Lote 1','nv',79],
+      ['Sílvia Campos','Campos Baterias','D','Lote 3','n',73],['Henrique Dutra','Dutra Autopeças','D','Lote 1','nv',88],
+      ['Lucas Pereira','Pereira Distribuidora de Peças','D','Lote 2','n',80],['Mariana Toledo','Toledo Pneus','D','Lote 3','nv',74],
+      ['Rogério Tavares','Tavares Filtros','D','Lote 3','n',71],['Débora Siqueira','Siqueira Lubrificantes','D','Lote 1','nv',85],
+      ['Paulo Furlan','Furlan Distribuidora Automotiva','D','Lote 2','n',77],['Vanessa Ribeiro','Ribeiro Pneus','D','Lote 2','nv',72],
+      ['Gustavo Moretti','Moretti Peças','D','Lote 1','n',70],['Tatiane Brandão','Brandão Freios e Embreagens','D','Lote 3','nv',82],
+      ['Ricardo Godoy','Godoy Baterias','D','Lote 2','n',75],['Juliana Paiva','Paiva Rolamentos','D','Lote 1','nv',87],
+      ['Anderson Lima','Lima Autopeças','D','Lote 3','n',71],['Cláudio Menezes','Menezes Pneus e Rodas','D','Lote 3','g',76],
+      ['Aline Faria','Faria Lubrificantes','D','Lote 2','n',68],['Distribuidora Mogiana','contato@distribuidoramogiana.com.br','D','Lote 1','g',74],
+      ['Sérgio Bastos','Bastos Móveis','I','Lote 4','nv',80],['Helena Costa','Costa Colchões','I','Lote 4','n',77],
+      ['Camila Amorim','Dra Cherie','M','','nv',90],['Otávio Reis','Reis Embalagens','O','','n',60],
+      ['Bruno Salles','Salles Distribuidora','D','Lote 2','na',79],['Fernanda Moura','Moura Ferragens','R','','n',72]
+    ];
+    const segs = st.segs || ['D'];
+    const lotes = st.lotes || [];
+    const quals = st.quals || ['nv','n'];
+    const score = st.score !== undefined ? st.score : 70;
+    const adds = st.adds || [19, 26];
+    const outs = st.outs || [10];
+    const mudou = () => ({ salvoAgora: true });
+    const tog = (arr, x) => arr.indexOf(x) >= 0 ? arr.filter(y => y !== x) : arr.concat([x]);
+
+    const bate = (r) => segs.indexOf(r[2]) >= 0 && (lotes.length === 0 || lotes.indexOf(r[3]) >= 0) && quals.indexOf(r[4]) >= 0 && r[5] >= score;
+    const porFiltroIdx = base.map((r, i) => i).filter(i => bate(base[i]) && outs.indexOf(i) < 0);
+    const manuaisIdx = adds.filter(i => porFiltroIdx.indexOf(i) < 0);
+    const origem = st.origem || 'todos';
+    let idx = porFiltroIdx.map(i => [i, 'Filtro']).concat(manuaisIdx.map(i => [i, 'Manual']));
+    const total = idx.length;
+    if (origem === 'filtro') idx = idx.filter(x => x[1] === 'Filtro');
+    if (origem === 'manual') idx = idx.filter(x => x[1] === 'Manual');
+    idx.sort((a, b) => base[b[0]][5] - base[a[0]][5]);
+    const badge = (c) => 'display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--' + c + ');background:var(--' + c + 'b)';
+    const linhas = idx.slice(0, 10).map(([i, o]) => { const r = base[i]; return {
+      nome: r[0], empresa: r[1], segmento: SEG[r[2]], qRotulo: Q[r[4]][0], qStyle: badge(Q[r[4]][1]), score: r[5], origem: o,
+      oStyle: 'display:inline-flex;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;' + (o === 'Manual' ? 'color:var(--tagtx);background:var(--nt)' : 'color:var(--mu);border:1px solid var(--ln)')
+    }; });
+
+    const chip = (on) => 'height:34px;padding:0 12px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;' + (on ? 'border:1px solid var(--ac);background:var(--nt);color:var(--tagtx)' : 'border:1px solid var(--ln);background:transparent;color:var(--tx2)');
+    const grupo = (titulo, chaves, rotulos, sel, key) => ({ titulo, opcoes: chaves.map((k, j) => { const on = sel.indexOf(k) >= 0; return {
+      rotulo: rotulos[j], aria: on ? 'true' : 'false', style: chip(on),
+      alternar: () => this.setState(Object.assign({ [key]: tog(sel, k) }, mudou()))
+    }; }) });
+    const grupos = [
+      grupo('Segmento', ['D','I','M','R','O'], ['Distribuidora','Indústria','Marca com revenda','Revenda de cliente','Outro'], segs, 'segs'),
+      grupo('Lote', ['Lote 1','Lote 2','Lote 3','Lote 4'], ['Lote 1','Lote 2','Lote 3','Lote 4'], lotes, 'lotes'),
+      grupo('Qualidade do e-mail', ['nv','n','g','s','na'], ['Nominal validado','Nominal','Genérico','Sem e-mail','Não avaliado'], quals, 'quals')
+    ];
+    const sugestoes = [20, 5].map(i => { const ja = adds.indexOf(i) >= 0 || porFiltroIdx.indexOf(i) >= 0; return {
+      nome: base[i][0], empresa: base[i][1], ja, rotulo: ja ? 'Na lista' : 'Adicionar',
+      style: 'height:32px;padding:0 10px;border-radius:9px;font:600 12.5px Inter,system-ui,sans-serif;' + (ja ? 'border:1px solid var(--ln);background:transparent;color:var(--mu);cursor:default' : 'border:1px solid var(--ac);background:var(--acb);color:var(--ac);cursor:pointer'),
+      add: () => this.setState(Object.assign({ adds: adds.concat([i]) }, mudou()))
+    }; });
+    const adicionados = adds.map(i => ({ nome: base[i][0], empresa: base[i][1], tirar: () => this.setState(Object.assign({ adds: adds.filter(x => x !== i) }, mudou())) }));
+    const tirados = outs.map(i => ({ nome: base[i][0], empresa: base[i][1] + ' · pediu para falar só em janeiro', devolver: () => this.setState(Object.assign({ outs: outs.filter(x => x !== i) }, mudou())) }));
+    const teste = !!st.teste;
+    const pill = (on) => 'height:30px;padding:0 12px;border:0;border-radius:999px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;' + (on ? 'background:var(--nt);color:var(--tagtx)' : 'background:transparent;color:var(--mu)');
+    const origens = [['todos','Todos'],['filtro','Pelo filtro'],['manual','À mão']].map(([k, rotulo]) => ({ rotulo, aria: origem === k ? 'true' : 'false', style: pill(origem === k), pick: () => this.setState({ origem: k }) }));
+    return {
+      tema, rootStyle, grupos, sugestoes, adicionados, tirados, linhas, origens,
+      nome: 'Segmento B · Piloto',
+      salvo: st.salvoAgora ? 'Salvo agora' : 'Salvo às 10h12',
+      score, total, porFiltro: porFiltroIdx.length, manuais: manuaisIdx.length,
+      semContatos: linhas.length === 0,
+      paginacao: linhas.length ? '1 a ' + linhas.length + ' de ' + idx.length : 'Nenhum contato',
+      testeAria: teste ? 'true' : 'false',
+      switchStyle: 'flex:none;width:44px;height:26px;padding:3px;border:0;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:' + (teste ? 'flex-end' : 'flex-start') + ';background:' + (teste ? 'var(--ac)' : 'var(--ln)'),
+      switchKnob: 'width:20px;height:20px;border-radius:50%;background:#FFFFFF',
+      alternarTeste: () => this.setState(Object.assign({ teste: !teste }, mudou())),
+      mudarScore: (e) => this.setState(Object.assign({ score: Number(e.target.value) }, mudou()))
+    };
+  }
+}
+</script>
+</body>
+</html>

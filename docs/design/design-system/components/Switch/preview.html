@@ -1,0 +1,14 @@
+<!-- @dsCard group="Formulários" height=100 subtitle="Chave liga e desliga" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Switch</title></head>
+<body>
+<div id="root" class="ob-previa ob-pilha"></div>
+<script>
+  var O = window.Orbita, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(O.Switch, { ligadoInicial: true, texto: 'Só dias úteis' }),
+    h(O.Switch, { ligadoInicial: false, texto: 'Seguir na mesma conversa' })));
+</script>
+</body>
+</html>

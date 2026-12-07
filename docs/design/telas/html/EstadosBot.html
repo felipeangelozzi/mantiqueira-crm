@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>EstadosBot</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"><style>body{margin:0}</style><script type="text/javascript">
+window.renderDC = function (name, extraProps) {
+  const P = window.__files[name];
+  class DCLogic { constructor(p){ this.props = p; this.state = null; } setState(s){ this.state = Object.assign({}, this.state, s); } forceUpdate(){} }
+  const Component = new Function('DCLogic', P.script + '; return Component;')(DCLogic);
+  const defs = JSON.parse(P.props.replace(/&amp;/g,'&').replace(/&#39;/g,"'"));
+  const props = {};
+  for (const k in defs) if (k[0] !== '$' && defs[k] && 'default' in defs[k]) props[k] = defs[k].default;
+  Object.assign(props, extraProps || {});
+  const c = new Component(props);
+  const vals = c.renderVals();
+  const t = document.createElement('template');
+  t.innerHTML = P.tpl;
+  const out = document.createDocumentFragment();
+  function look(p, scope) {
+    p = p.trim();
+    if (p === 'true') return true; if (p === 'false') return false;
+    const segs = p.split('.');
+    let v = (segs[0] in scope) ? scope[segs[0]] : vals[segs[0]];
+    for (let i = 1; i < segs.length; i++) v = v == null ? v : v[segs[i]];
+    return v;
+  }
+  function interp(s, scope) { return s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(p, scope); return v == null ? '' : (typeof v === 'function' ? '' : String(v)); }); }
+  function proc(node, scope, parent) {
+    if (node.nodeType === 3) { parent.appendChild(document.createTextNode(interp(node.textContent, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'helmet') { for (const ch of node.childNodes) if (ch.tagName && ch.tagName.toLowerCase() === 'style') document.head.appendChild(ch.cloneNode(true)); return; }
+    if (tag === 'sc-for') {
+      const list = look(/\{\{(.+)\}\}/.exec(node.getAttribute('list'))[1], scope) || [];
+      const as = node.getAttribute('as');
+      list.forEach((item, i) => { const sc = Object.assign({}, scope, { [as]: item, $index: i }); for (const ch of node.childNodes) proc(ch, sc, parent); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      const v = look(/\{\{(.+)\}\}/.exec(node.getAttribute('value'))[1], scope);
+      if (v) for (const ch of node.childNodes) proc(ch, scope, parent);
+      return;
+    }
+    if (tag === 'dc-import') {
+      const name = node.getAttribute('name'); const ep = {};
+      for (const a of node.attributes) if (a.name !== 'name' && !a.name.startsWith('hint-')) ep[a.name] = interp(a.value, scope);
+      parent.appendChild(window.renderDC(name, ep));
+      return;
+    }
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag === 'svg' || parent.namespaceURI === NS) ? document.createElementNS(NS, node.tagName) : document.createElement(tag);
+    for (const a of node.attributes) {
+      if (a.name.startsWith('on')) continue;
+      let v = interp(a.value, scope);
+      if (a.name === 'src' && window.__blobs[v]) v = window.__blobs[v];
+      if (a.name === 'checked') { if (v === 'true') el.setAttribute('checked', ''); continue; }
+      if (tag === 'textarea' && a.name === 'value') { el.textContent = v; continue; }
+      el.setAttribute(a.name, v);
+    }
+    const kids = node.content ? node.content.childNodes : node.childNodes;
+    for (const ch of kids) proc(ch, scope, el);
+    parent.appendChild(el);
+  }
+  for (const ch of t.content.childNodes) proc(ch, {}, out);
+  const wrap = document.createElement('div'); wrap.style.display = 'contents'; wrap.appendChild(out);
+  return wrap;
+};</script><style>
+body{margin:0}
+</style></head><body><div style="display: contents;">
+
+<div style="--bg:#070A13; --sf:#0B111E; --sf2:#111A2B; --ln:#20283C; --ac:#1F8FFF; --acb:rgba(31,143,255,.13); --tx:#F8FAFC; --tx2:#C3CDDB; --mu:#7588A3; --ok:#3DD68C; --okb:rgba(61,214,140,.12); --wa:#F5B544; --wab:rgba(245,181,68,.12); --er:#F87171; --erb:rgba(248,113,113,.12); width: 1440px; height: 1320px; box-sizing: border-box; padding: 48px 56px; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; gap: 28px">
+  <header style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu)">Bot de sequências</div>
+    <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Estados de cada tela</h1>
+    <div style="font-size: 14px; color: var(--tx2)">Carregando, vazio, erro e sucesso. A mensagem de erro diz o problema e o que fazer.</div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 180px repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch">
+    <div></div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Carregando</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Vazio</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Erro</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Sucesso</div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">Fila do dia</div>
+        <div style="font-size: 12.5px; color: var(--mu)">Tela Hoje</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">Montando a fila do dia</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">Nada para enviar hoje</div>
+        <div style="font-size: 13px; color: var(--tx2)">Ative uma sequência para uma lista.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">Ver sequências</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          Não conseguimos acessar o Gmail.
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Reconecte a conta em Configurações. A fila fica guardada.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">Reconectar Gmail</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          Liberada às 8h12
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">23 enviados, 4 na janela. Desfazer só enquanto nada saiu.</div>
+      </div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">Listas</div>
+        <div style="font-size: 12.5px; color: var(--mu)">Consulta e editor</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">Contando os contatos</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">Nenhuma lista ainda</div>
+        <div style="font-size: 13px; color: var(--tx2)">Comece por uma lista de teste com os seus e-mails.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">Nova lista</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          Não foi possível salvar a lista.
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Suas mudanças continuam na tela. Tente de novo em instantes.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">Tentar de novo</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          Salvo agora
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">20 contatos nesta lista. Quem passar a bater nos filtros entra sozinho.</div>
+      </div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">Sequências</div>
+        <div style="font-size: 12.5px; color: var(--mu)">Consulta e editor</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">Abrindo as etapas</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">Nenhuma sequência ainda</div>
+        <div style="font-size: 13px; color: var(--tx2)">Monte as etapas e ative para uma lista.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">Nova sequência</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          A etapa 3 está sem assunto.
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Escreva um assunto para poder ativar a sequência.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">Ir para a etapa 3</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          Sequência ativada
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">20 contatos na etapa 1. Nada sai antes de você liberar a fila.</div>
+      </div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">Inscrições</div>
+        <div style="font-size: 12.5px; color: var(--mu)">Por sequência</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">Buscando as inscrições</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">Ninguém inscrito ainda</div>
+        <div style="font-size: 13px; color: var(--tx2)">Ative a sequência para uma lista.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">Abrir a sequência</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          Não foi possível pausar 1 inscrição.
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Henrique Dutra já tinha saído da sequência. As outras 2 foram pausadas.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">Ver inscrição</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          3 inscrições pausadas
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Ficam paradas até você retomar. O tempo de espera recomeça ao retomar.</div>
+      </div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+        <div style="font-size: 16px; font-weight: 600">Exportar Excel</div>
+        <div style="font-size: 12.5px; color: var(--mu)">Todas as consultas</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; box-sizing: border-box">
+        <span style="width: 60%; height: 12px; border-radius: 6px; background: var(--ln)"></span>
+        <span style="width: 90%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 80%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <span style="width: 85%; height: 10px; border-radius: 5px; background: var(--ln); opacity: .7"></span>
+        <div style="margin-top: auto; font-size: 12px; color: var(--mu)">Gerando a planilha</div>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="font-weight: 600">Nada para exportar</div>
+        <div style="font-size: 13px; color: var(--tx2)">Os filtros não trouxeram nenhuma linha.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; background: linear-gradient(135deg, #1F8FFF, #0099E6); color: #070A13; font-size: 13px; font-weight: 600">Limpar filtros</span>
+      </div>
+      <div style="background: var(--erb); border: 1px solid var(--er); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tx)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--er)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          A planilha não foi gerada.
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">Tente de novo. Se continuar, exporte com menos filtros.</div>
+        <span style="margin-top: auto; align-self: flex-start; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 600">Tentar de novo</span>
+      </div>
+      <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; box-sizing: border-box">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--okb); color: var(--ok); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          Planilha pronta
+        </div>
+        <div style="font-size: 13px; color: var(--tx2)">listas-2026-10-14.xlsx · 6 linhas, com os filtros aplicados.</div>
+      </div>
+    
+  </div>
+</div>
+</div></body></html>

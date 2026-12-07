@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa · Sistema Órbita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#F8FAFC}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 56px 80px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(ellipse 60% 45% at 50% -8%, rgba(255,255,255,0.12), rgba(255,255,255,0) 70%), linear-gradient(148deg, #1B1E27 0%, #0E1119 49.8%, #090C15 50%, #070A13 100%); color: #F8FAFC; font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: #7588A3">
+    <span>Sistema Órbita · CRM interno</span>
+    <span>2026</span>
+  </header>
+
+  <div style="display: flex; flex-direction: column; gap: 28px; max-width: 900px">
+    <img src="/_blob/4aa5cca9e2aae9127b099fc50f1466bb" alt="Órbita Solutions" style="width: 220px; height: auto; display: block">
+    <span style="align-self: flex-start; height: 32px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid #1F8FFF; border-radius: 999px; background: #1C2F4D; font-size: 14px; font-weight: 600">Fase 1 · Telas do produto</span>
+    <h1 style="margin: 0; font-size: 104px; line-height: 0.98; font-weight: 700; letter-spacing: -0.035em">Sistema <span style="color: #1F8FFF">Órbita</span></h1>
+    <p style="margin: 0; max-width: 680px; font-size: 22px; line-height: 1.45; font-weight: 300; color: #C3CDDB">CRM próprio da Órbita Solutions. Sequências de e-mail 1:1 do molPay, enviadas pela caixa do Gmail, que param sozinhas quando a pessoa responde.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 24px">
+    <nav aria-label="Páginas deste canvas" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{paginas}}" as="p" hint-placeholder-count="10">
+        <a href="{{p.href}}" style="display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 18px; border: 1px solid #20283C; border-radius: 14px; background: rgba(11, 17, 30, 0.72); text-decoration: none; color: #F8FAFC">
+          <span style="font-size: 13px; font-weight: 600; color: #1F8FFF; font-variant-numeric: tabular-nums">{{p.n}}</span>
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 15px; font-weight: 600">{{p.nome}}</span>
+            <span style="display: block; font-size: 12px; color: #7588A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.desc}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </nav>
+    <footer style="display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid #20283C; font-size: 13px; color: #7588A3">
+      <span>Versão 2 · Bot de sequências · 14 de outubro de 2026 · Felipe Angelozzi</span>
+      <span style="color: #F8FAFC; font-weight: 600">orbitasolutions.com.br</span>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const paginas = [
+      ['01', 'Hoje', 'Fila do dia e liberar envios', 'Main.dc.html'],
+      ['02', 'Empresas', 'Lista com filtros e detalhe', 'Empresas.dc.html'],
+      ['03', 'Contatos', 'Lista, detalhe e inscrição', 'Contatos.dc.html'],
+      ['04', 'Listas', 'Consulta e editor com prévia', 'Listas.dc.html'],
+      ['05', 'Sequências', 'Funil de etapas e inscrições', 'Sequencias.dc.html'],
+      ['06', 'Formulários', 'Envios do site com UTMs', 'Formularios.dc.html'],
+      ['07', 'Descadastros', 'Lista global com busca', 'Descadastros.dc.html'],
+      ['08', 'Descadastro público', 'Página do link do e-mail', 'DescadastroPublico.dc.html'],
+      ['09', 'Configurações', 'Contas de envio e membros', 'Configuracoes.dc.html'],
+      ['10', 'Estados e componentes', 'Vazio, erro, sucesso e tokens', 'EstadosBot.dc.html']
+    ].map(([n, nome, desc, href]) => ({ n, nome, desc, href }));
+    return { paginas };
+  }
+}
+</script>
+</body>
+</html>
