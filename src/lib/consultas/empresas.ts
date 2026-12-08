@@ -60,7 +60,7 @@ export async function listarEmpresas(
     }
 
     if (f.lote.length) consulta = consulta.in("lote_grupo", f.lote);
-    if (f.segmento.length) consulta = consulta.in("segmento", f.segmento);
+    if (f.segmento.length) consulta = consulta.overlaps("segmentos", f.segmento);
     if (f.estagio.length) consulta = consulta.in("estagio", f.estagio);
     if (f.uf.length) consulta = consulta.in("uf", f.uf);
     if (f.faixa.length) consulta = consulta.in("faixa_faturamento", f.faixa);
@@ -240,7 +240,7 @@ export async function empresasParaExportar(
     }
 
     if (f.lote.length) consulta = consulta.in("lote_grupo", f.lote);
-    if (f.segmento.length) consulta = consulta.in("segmento", f.segmento);
+    if (f.segmento.length) consulta = consulta.overlaps("segmentos", f.segmento);
     if (f.estagio.length) consulta = consulta.in("estagio", f.estagio);
     if (f.uf.length) consulta = consulta.in("uf", f.uf);
     if (f.faixa.length) consulta = consulta.in("faixa_faturamento", f.faixa);

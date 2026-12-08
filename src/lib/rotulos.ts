@@ -727,3 +727,21 @@ export function nomeCompleto(
   if (!contato) return "";
   return [contato.nome, contato.sobrenome].filter(Boolean).join(" ").trim();
 }
+
+/**
+ * Os segmentos da clínica (pode ser mais de um, 08/12/2026). Linha antiga, de
+ * antes da coluna segmentos, cai no segmento único.
+ */
+export function segmentosDaEmpresa(e: { segmentos?: string[] | null; segmento?: string | null }): string[] {
+  if (e.segmentos && e.segmentos.length) return e.segmentos;
+  return e.segmento ? [e.segmento] : [];
+}
+
+/** "Clínica de estética, Spa", ou o vazio pedido quando não há nenhum. */
+export function textoDosSegmentos(
+  e: { segmentos?: string[] | null; segmento?: string | null },
+  vazio = "—",
+): string {
+  const lista = segmentosDaEmpresa(e);
+  return lista.length ? lista.map((s) => rotuloDe(SEGMENTO_EMPRESA, s)).join(", ") : vazio;
+}

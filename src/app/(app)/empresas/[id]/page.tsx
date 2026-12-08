@@ -28,6 +28,8 @@ import { FormularioNegocio } from "../../negocios/FormularioNegocio";
 import {
   PAPEL_CONTATO,
   SEGMENTO_EMPRESA,
+  segmentosDaEmpresa,
+  textoDosSegmentos,
   nomeCompleto,
   rotuloDe,
   type QualidadeEmail,
@@ -119,9 +121,9 @@ export default async function PaginaEmpresa({
             </div>
             <div className="flex flex-wrap gap-2">
               {empresa.lote ? <Tag>{empresa.lote}</Tag> : null}
-              {empresa.segmento ? (
-                <Tag>{rotuloDe(SEGMENTO_EMPRESA, empresa.segmento)}</Tag>
-              ) : null}
+              {segmentosDaEmpresa(empresa).map((s) => (
+                <Tag key={s}>{rotuloDe(SEGMENTO_EMPRESA, s)}</Tag>
+              ))}
               {cidadeUf ? <Tag variante="contorno">{cidadeUf}</Tag> : null}
             </div>
             {empresa.descricao ? (
@@ -156,6 +158,7 @@ export default async function PaginaEmpresa({
                 cidade: empresa.cidade ?? "",
                 uf: empresa.uf ?? "",
                 segmento: empresa.segmento ?? "",
+                segmentos: segmentosDaEmpresa(empresa),
                 lote: empresa.lote ?? "",
                 faixaFaturamento: empresa.faixa_faturamento ?? "",
                 estagio: empresa.estagio,
@@ -174,8 +177,8 @@ export default async function PaginaEmpresa({
                 <span className="tabular-nums">{empresa.cnpj ?? "—"}</span>
               </Campo>
               <Campo rotulo="Razão social">{empresa.razao_social ?? "—"}</Campo>
-              <Campo rotulo="Segmento">
-                {rotuloDe(SEGMENTO_EMPRESA, empresa.segmento, "—")}
+              <Campo rotulo="Segmentos">
+                {textoDosSegmentos(empresa)}
               </Campo>
               <Campo rotulo="Faturamento">{empresa.faixa_faturamento ?? "—"}</Campo>
               <Campo rotulo="Cidade">{cidadeUf || "—"}</Campo>

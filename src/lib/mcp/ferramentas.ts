@@ -34,7 +34,7 @@ import {
   type GrupoDeAtencao,
 } from "@/lib/consultas/painelHoje";
 import { resumoDaVersao, versaoAtual } from "@/lib/versao";
-import { nomeCompleto } from "@/lib/rotulos";
+import { nomeCompleto, textoDosSegmentos } from "@/lib/rotulos";
 import { resumoDaCobranca } from "@/lib/produto";
 import { buscarEmpresa, listarEmpresas } from "@/lib/consultas/empresas";
 import { buscarContato, listarContatos } from "@/lib/consultas/contatos";
@@ -282,7 +282,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
             site: e.site,
             cidade: e.cidade,
             uf: e.uf,
-            segmento: rotulo.segmento(e.segmento),
+            segmentos: textoDosSegmentos(e, "") || undefined,
             estagio: rotulo.estagio(e.estagio),
             score: e.score_total,
             logoUrl: logo(e.logo_path),
@@ -323,7 +323,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
           site: empresa.site,
           cidade: empresa.cidade,
           uf: empresa.uf,
-          segmento: rotulo.segmento(empresa.segmento),
+          segmentos: textoDosSegmentos(empresa, "") || undefined,
           estagio: rotulo.estagio(empresa.estagio),
           faixaFaturamento: empresa.faixa_faturamento,
           score: empresa.score_total,
@@ -428,7 +428,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
                 nome: empresa.nome,
                 cidade: empresa.cidade,
                 uf: empresa.uf,
-                segmento: rotulo.segmento(empresa.segmento),
+                segmentos: textoDosSegmentos(empresa, "") || undefined,
               })
             : null,
           sequencias: inscricoes.map((i) =>

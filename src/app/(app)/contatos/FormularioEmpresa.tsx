@@ -121,7 +121,9 @@ function Dialogo({
   const [site, setSite] = useState(iniciais?.site ?? "");
   const [cidade, setCidade] = useState(iniciais?.cidade ?? "");
   const [uf, setUf] = useState(iniciais?.uf ?? "");
-  const [segmento, setSegmento] = useState(iniciais?.segmento ?? "");
+  const [segmentos, setSegmentos] = useState<string[]>(
+    iniciais?.segmentos ?? (iniciais?.segmento ? [iniciais.segmento] : []),
+  );
   const [lote, setLote] = useState(iniciais?.lote ?? "");
   const [faixa, setFaixa] = useState(iniciais?.faixaFaturamento ?? "");
   const [estagio, setEstagio] = useState(iniciais?.estagio ?? "lead");
@@ -170,7 +172,8 @@ function Dialogo({
       site,
       cidade,
       uf,
-      segmento,
+      segmento: segmentos[0] ?? "",
+      segmentos,
       lote,
       faixaFaturamento: faixa,
       estagio,
@@ -300,36 +303,53 @@ function Dialogo({
             }}
           />
 
-          <div className="grid gap-3 md:grid-cols-2">
-            <Campo rotulo="Segmento">
-              <select
-                value={segmento}
-                onChange={(e) => setSegmento(e.target.value)}
-                className={ENTRADA}
-              >
-                <option value="">Sem segmento</option>
-                {SEGMENTOS.map((s) => (
-                  <option key={s} value={s}>
+          {/* Mais de um segmento: a clínica costuma fazer várias coisas. O
+              primeiro marcado é o principal. */}
+          <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
+            <legend className="mb-1.5 text-[12.5px] text-texto-suave">
+              Segmentos <span className="text-texto-suave">(pode marcar mais de um)</span>
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {SEGMENTOS.map((s) => {
+                const marcado = segmentos.includes(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={marcado}
+                    onClick={() =>
+                      setSegmentos((atual) =>
+                        atual.includes(s) ? atual.filter((x) => x !== s) : [...atual, s],
+                      )
+                    }
+                    className={
+                      "inline-flex h-[32px] cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium focus-visible:outline-2 focus-visible:outline-acento focus-visible:outline-offset-2 " +
+                      (marcado
+                        ? "border-acento bg-tag-fundo text-tag-texto"
+                        : "border-linha bg-fundo text-texto-2")
+                    }
+                  >
+                    {marcado ? <Icone nome="check" tamanho={12} /> : null}
                     {rotuloDe(SEGMENTO_EMPRESA, s)}
-                  </option>
-                ))}
-              </select>
-            </Campo>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
-            <Campo rotulo="Estágio">
-              <select
-                value={estagio}
-                onChange={(e) => setEstagio(e.target.value)}
-                className={ENTRADA}
-              >
-                {ESTAGIOS.map((e) => (
-                  <option key={e} value={e}>
-                    {rotuloDe(ESTAGIO_EMPRESA, e)}
-                  </option>
-                ))}
-              </select>
-            </Campo>
-          </div>
+          <Campo rotulo="Estágio">
+            <select
+              value={estagio}
+              onChange={(e) => setEstagio(e.target.value)}
+              className={ENTRADA}
+            >
+              {ESTAGIOS.map((e) => (
+                <option key={e} value={e}>
+                  {rotuloDe(ESTAGIO_EMPRESA, e)}
+                </option>
+              ))}
+            </select>
+          </Campo>
 
           <div className="grid gap-3 md:grid-cols-2">
             {/* Texto livre com sugestões: o lote do banco não é lista fixa. */}

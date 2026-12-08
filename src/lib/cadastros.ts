@@ -9,6 +9,7 @@
 // Com a extensão, o mesmo import serve ao Next e ao `node --test`.
 import { normalizarCnpj } from "./filtros.ts";
 import { cidadeDaCarteira } from "./seletorCidades.ts";
+import { SEGMENTO_EMPRESA } from "./rotulos.ts";
 
 /* ----------------------------------------------------------- Duplicados */
 
@@ -155,6 +156,8 @@ export interface EmpresaDigitada {
   cidade: string;
   uf: string;
   segmento: string;
+  /** Todos os segmentos marcados. Quando vem, o primeiro vira o segmento. */
+  segmentos?: string[];
   lote: string;
   faixaFaturamento: string;
   estagio: string;
@@ -174,6 +177,7 @@ export interface EmpresaParaGravar {
   cidade: string | null;
   uf: string | null;
   segmento: string | null;
+  segmentos?: string[];
   lote: string | null;
   faixa_faturamento: string | null;
   estagio: string;
@@ -200,7 +204,7 @@ export function dadosDaEmpresa(digitada: EmpresaDigitada): EmpresaParaGravar {
     cidade: daCarteira?.nome ?? (digitada.cidade.trim() || null),
     // UF em maiúscula: o filtro de UF compara com o que está no banco.
     uf: daCarteira?.uf ?? (digitada.uf.trim().toUpperCase() || null),
-    segmento: digitada.segmento || null,
+    ...segmentosParaGravar(digitada),
     lote: digitada.lote.trim() || null,
     faixa_faturamento: digitada.faixaFaturamento.trim() || null,
     estagio: digitada.estagio || "lead",
@@ -216,4 +220,15 @@ export function dadosDaEmpresa(digitada: EmpresaDigitada): EmpresaParaGravar {
       ? { descricao: digitada.descricao.trim() || null }
       : {}),
   };
+}
+
+/**
+ * Segmento e segmentos andam juntos: o primeiro marcado é o principal. Sem a
+ * lista (conector antigo), só o segmento vai, e o banco acerta a lista.
+ * Valor fora do catálogo é descartado, porque o banco o recusaria.
+ */
+function segmentosParaGravar(d: EmpresaDigitada): { segmento: string | null; segmentos?: string[] } {
+  if (d.segmentos === undefined) return { segmento: d.segmento || null };
+  const validos = [...new Set(d.segmentos)].filter((s) => s in SEGMENTO_EMPRESA);
+  return { segmento: validos[0] ?? null, segmentos: validos };
 }
