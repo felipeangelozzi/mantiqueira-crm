@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui";
 import { CONSULTAS_MAXIMAS, LIMITE_MAXIMO_POR_CONSULTA, TERMOS_SUGERIDOS, montarConsultas } from "@/lib/raspagem";
 import { novaRaspagem } from "./acoes";
+import { SeletorDeCidades } from "./SeletorDeCidades";
 
-export function FormularioRaspagem({ desativado }: { desativado: boolean }) {
+export function FormularioRaspagem({ desativado, jaRaspadas }: { desativado: boolean; jaRaspadas: string[] }) {
   const router = useRouter();
+  const [daCarteira, setDaCarteira] = useState<string[]>([]);
   const [cidades, setCidades] = useState("");
   const [termos, setTermos] = useState<string[]>(TERMOS_SUGERIDOS.slice(0, 3));
   const [extra, setExtra] = useState("");
@@ -15,7 +17,7 @@ export function FormularioRaspagem({ desativado }: { desativado: boolean }) {
   const [erro, setErro] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
-  const listaCidades = cidades.split("\n").map((c) => c.trim()).filter(Boolean);
+  const listaCidades = [...daCarteira, ...cidades.split("\n").map((c) => c.trim()).filter(Boolean)];
   const todosTermos = [...termos, ...extra.split(",").map((t) => t.trim()).filter(Boolean)];
   const consultas = montarConsultas(todosTermos, listaCidades);
   const lugares = consultas.length * limite;
@@ -35,13 +37,15 @@ export function FormularioRaspagem({ desativado }: { desativado: boolean }) {
 
   return (
     <div className="flex flex-col gap-4 text-sm">
+      <SeletorDeCidades selecionadas={daCarteira} aoMudar={setDaCarteira} jaRaspadas={jaRaspadas} />
+
       <label className="flex flex-col gap-1.5 text-[12.5px] text-texto-suave">
-        Cidades, uma por linha
+        Outras cidades, fora da carteira (uma por linha)
         <textarea
           value={cidades}
           onChange={(e) => setCidades(e.target.value)}
-          rows={4}
-          placeholder={"Pouso Alegre, MG\nPoços de Caldas, MG"}
+          rows={2}
+          placeholder={"Cidade, UF"}
           className="rounded-controle border border-linha bg-fundo px-3 py-2 text-sm text-texto outline-none placeholder:text-texto-suave focus-visible:outline-2 focus-visible:outline-acento"
         />
       </label>
@@ -77,7 +81,9 @@ export function FormularioRaspagem({ desativado }: { desativado: boolean }) {
       <p className="text-xs text-texto-suave">
         {consultas.length} consulta{consultas.length === 1 ? "" : "s"} · até {lugares.toLocaleString("pt-BR")} lugares.
         O Outscraper dá 500 lugares grátis por mês; depois cobra cerca de US$ 3 por mil.
-        {consultas.length > CONSULTAS_MAXIMAS ? ` O máximo é ${CONSULTAS_MAXIMAS} consultas por vez.` : ""}
+        {consultas.length > CONSULTAS_MAXIMAS
+          ? ` O máximo é ${CONSULTAS_MAXIMAS} consultas por vez (cada cidade conta uma vez por termo): marque menos cidades ou menos termos.`
+          : ""}
       </p>
 
       {erro ? <p className="text-xs text-erro">{erro}</p> : null}

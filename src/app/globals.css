@@ -47,3 +47,11 @@ body {
 [data-theme="escuro"] .so-claro {
   display: none;
 }
+
+/* Mapa da Região: o OpenStreetMap não tem versão escura, então o tema escuro inverte as cores do fundo. */
+.mapa-base-claro {
+  filter: saturate(0.55) brightness(1.03);
+}
+.mapa-base-escuro {
+  filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.85) contrast(0.9);
+}
