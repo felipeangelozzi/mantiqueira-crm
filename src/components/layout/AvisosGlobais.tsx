@@ -20,6 +20,8 @@ export interface AvisosGlobaisProps {
  * só aparecem para quem alcança Sequências. Antes, "Gmail desconectado"
  * aparecia no topo de todas as telas de todo membro, inclusive de quem não
  * abre a área e não tem o que fazer a respeito.
+ *
+ * "Gmail ainda não conectado" aparece só dentro de Configurações (08/12/2026).
  */
 export function AvisosGlobais({
   envio,
@@ -57,23 +59,11 @@ export function AvisosGlobais({
     );
   }
 
+  // Faltar conectar o Gmail não é erro: o aviso fica só em Configurações,
+  // onde a pessoa conecta. Fora dali ele ocupava o topo de quase toda tela.
   if (envio.situacao === "sem_conta") {
-    return (
-      <Banner
-        tom="atencao"
-        titulo="Você ainda não conectou seu Gmail."
-        texto={
-          dentroDeConfiguracoes
-            ? undefined
-            : "Conecte para que suas sequências enviem pela sua caixa."
-        }
-        acao={
-          dentroDeConfiguracoes ? undefined : (
-            <Button href="/configuracoes">Conectar Gmail</Button>
-          )
-        }
-      />
-    );
+    if (!dentroDeConfiguracoes) return null;
+    return <Banner tom="atencao" titulo="Você ainda não conectou seu Gmail." />;
   }
 
   if (envio.situacao === "desativado") {

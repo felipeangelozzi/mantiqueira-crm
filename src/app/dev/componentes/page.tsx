@@ -269,7 +269,7 @@ export default async function PaginaComponentes({
 
       <Secao titulo="Faixas globais, por situação do envio">
         <div className="flex flex-col gap-3">
-          <AvisosGlobais envio={envioVazio("sem_conta")} />
+          <AvisosGlobais envio={envioVazio("sem_conta")} dentroDeConfiguracoes />
           <AvisosGlobais envio={envioVazio("desconectado")} />
           <AvisosGlobais envio={envioVazio("desativado")} />
           <AvisosGlobais
