@@ -6,14 +6,13 @@ import type { LayerGroup, Map as MapaLeaflet } from "leaflet";
 import type { Tema } from "@/lib/tema";
 import { COR_DO_GRUPO, linkDoInstagram, type PontoDaRegiao } from "@/lib/regiao";
 
-/** Mapa-base da CARTO, que é gratuito com atribuição e tem versão clara e escura. */
-function urlDoMapaBase(tema: Tema) {
-  const estilo = tema === "claro" ? "light_all" : "dark_all";
-  return `https://{s}.basemaps.cartocdn.com/${estilo}/{z}/{x}/{y}{r}.png`;
-}
+/**
+ * Mapa-base do OpenStreetMap: sem chave, só com atribuição (a CARTO passou a pedir chave).
+ * No tema escuro o mesmo mapa é invertido por CSS (classe mapa-base-escuro em globals.css).
+ */
+const URL_DO_MAPA_BASE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
-const ATRIBUICAO =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const ATRIBUICAO = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 function escapar(texto: string) {
   return texto.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -54,7 +53,11 @@ export function MapaDaRegiao({
       if (cancelado || !elemento.current || mapa.current) return;
       leaflet.current = L;
       const m = L.map(elemento.current, { zoomControl: true, preferCanvas: true }).setView([-22.4, -46.5], 7);
-      L.tileLayer(urlDoMapaBase(tema), { attribution: ATRIBUICAO, maxZoom: 19, subdomains: "abcd" }).addTo(m);
+      L.tileLayer(URL_DO_MAPA_BASE, {
+        attribution: ATRIBUICAO,
+        maxZoom: 19,
+        className: tema === "claro" ? "mapa-base-claro" : "mapa-base-escuro",
+      }).addTo(m);
       camada.current = L.layerGroup().addTo(m);
       mapa.current = m;
       desenhar();

@@ -7,6 +7,7 @@ import { podeEditar, somenteLeitura } from "@/lib/permissoes";
 import { itensDaRaspagem, listarRaspagens } from "@/lib/consultas/raspagem";
 import { outscraperConfigurado } from "@/lib/outscraper";
 import { cn } from "@/lib/cn";
+import { cidadesJaRaspadas } from "@/lib/seletorCidades";
 import { FormularioRaspagem } from "./FormularioRaspagem";
 import { AcompanharRaspagem } from "./AcompanharRaspagem";
 import { TabelaDeItens } from "./TabelaDeItens";
@@ -43,6 +44,7 @@ export default async function PaginaRaspagem({
   const edita = podeEditar(permissoes, "empresas");
   const pedida = typeof params.id === "string" ? params.id : undefined;
   const atual = raspagens?.find((r) => r.id === pedida) ?? raspagens?.[0];
+  const jaRaspadas = [...cidadesJaRaspadas((raspagens ?? []).filter((r) => r.situacao !== "erro").flatMap((r) => r.consultas))];
   const itens = atual && atual.situacao !== "pendente" ? await itensDaRaspagem(atual.id) : [];
 
   return (
@@ -69,7 +71,7 @@ export default async function PaginaRaspagem({
         <div className="flex flex-col gap-4">
           {edita ? (
             <Card titulo="Nova raspagem" destaque>
-              <FormularioRaspagem desativado={!outscraperConfigurado()} />
+              <FormularioRaspagem desativado={!outscraperConfigurado()} jaRaspadas={jaRaspadas} />
             </Card>
           ) : null}
 
