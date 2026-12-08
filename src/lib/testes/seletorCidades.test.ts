@@ -64,3 +64,24 @@ test("região, cidade e grupo vão e voltam pela URL", () => {
   assert.equal(contarFiltrosNegocios(lido), 4);
   assert.deepEqual(lerFiltrosNegocios(new URLSearchParams("grupo=Z,B")).grupo, ["B"]);
 });
+
+import { cidadeDaCarteira } from "../seletorCidades.ts";
+import { dadosDaEmpresa } from "../cadastros.ts";
+
+test("cidade digitada sem acento vira a da carteira, com a UF certa", () => {
+  assert.equal(cidadeDaCarteira("pocos de caldas")?.nome, "Poços de Caldas");
+  assert.equal(cidadeDaCarteira("Limeira", "MG"), null);
+  assert.equal(cidadeDaCarteira("", "SP"), null);
+  const d = dadosDaEmpresa({
+    nome: "Clínica Teste", cnpj: "", site: "", cidade: " sao jose dos campos ", uf: "",
+    segmento: "", lote: "", faixaFaturamento: "", estagio: "lead",
+  });
+  assert.equal(d.cidade, "São José dos Campos");
+  assert.equal(d.uf, "SP");
+  const fora = dadosDaEmpresa({
+    nome: "X", cnpj: "", site: "", cidade: "Curitiba", uf: "pr",
+    segmento: "", lote: "", faixaFaturamento: "", estagio: "lead",
+  });
+  assert.equal(fora.cidade, "Curitiba");
+  assert.equal(fora.uf, "PR");
+});

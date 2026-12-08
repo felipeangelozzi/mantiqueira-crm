@@ -21,6 +21,7 @@ import {
   salvarEmpresa,
 } from "./acoes";
 import { CampoLogo, type LogoEscolhido } from "./CampoLogo";
+import { CampoCidade } from "./CampoCidade";
 
 const ENTRADA =
   "h-[38px] w-full rounded-controle border border-linha bg-fundo px-3 text-sm text-texto outline-none focus-visible:outline-2 focus-visible:outline-acento focus-visible:outline-offset-2";
@@ -236,28 +237,26 @@ function Dialogo({
         </header>
 
         <div className="flex flex-col gap-4 px-5 py-4">
-          <div className="flex items-start gap-4">
-            <CampoLogo
-              nome={nome}
-              logoPath={iniciais?.logoPath}
-              escolhido={logo}
-              aoEscolher={setLogo}
-              removido={logoRemovido}
-              aoRemover={setLogoRemovido}
-              desabilitado={pendente}
-              enviando={enviandoLogo}
-            />
-            <div className="min-w-0 flex-1">
-              <TextField
-                rotulo="Nome"
-                value={nome}
-                onChange={(e) => setNome(e.target.value)}
-                placeholder="Rede Alfa Distribuidora"
-                maxLength={160}
-                autoFocus
-              />
-            </div>
-          </div>
+          {/* Nome sozinho na linha: ao lado do logo ele ficava espremido. */}
+          <TextField
+            rotulo="Nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Clínica Bella Estética"
+            maxLength={160}
+            autoFocus
+          />
+
+          <CampoLogo
+            nome={nome}
+            logoPath={iniciais?.logoPath}
+            escolhido={logo}
+            aoEscolher={setLogo}
+            removido={logoRemovido}
+            aoRemover={setLogoRemovido}
+            desabilitado={pendente}
+            enviando={enviandoLogo}
+          />
 
           <div className="grid gap-3 md:grid-cols-2">
             <TextField
@@ -272,7 +271,7 @@ function Dialogo({
               rotulo="Site"
               value={site}
               onChange={(e) => setSite(e.target.value)}
-              placeholder="alfa.com.br"
+              placeholder="clinicabella.com.br"
             />
           </div>
 
@@ -291,20 +290,15 @@ function Dialogo({
             </p>
           ) : null}
 
-          <div className="grid gap-3 md:grid-cols-[1fr_90px]">
-            <TextField
-              rotulo="Cidade"
-              value={cidade}
-              onChange={(e) => setCidade(e.target.value)}
-            />
-            <TextField
-              rotulo="UF"
-              value={uf}
-              onChange={(e) => setUf(e.target.value.toUpperCase().slice(0, 2))}
-              placeholder="SP"
-              maxLength={2}
-            />
-          </div>
+          <CampoCidade
+            cidade={cidade}
+            uf={uf}
+            classeEntrada={ENTRADA}
+            aoMudar={(c, u) => {
+              setCidade(c);
+              setUf(u);
+            }}
+          />
 
           <div className="grid gap-3 md:grid-cols-2">
             <Campo rotulo="Segmento">
@@ -344,7 +338,7 @@ function Dialogo({
                 list="lotes-existentes"
                 value={lote}
                 onChange={(e) => setLote(e.target.value)}
-                placeholder="Lote 2 - 138-170km de SJBV"
+                placeholder="piloto-instagram-2026-12"
                 className={ENTRADA}
               />
               <datalist id="lotes-existentes">
@@ -359,7 +353,7 @@ function Dialogo({
                 list="faixas-existentes"
                 value={faixa}
                 onChange={(e) => setFaixa(e.target.value)}
-                placeholder="R$ 4,8 mi a R$ 78 mi"
+                placeholder="Até R$ 360 mil"
                 className={ENTRADA}
               />
               <datalist id="faixas-existentes">

@@ -88,3 +88,18 @@ export function locaisDasRegioes(regioes: readonly string[]): string[] {
 export function locaisDoFiltro(regioes: readonly string[], cidades: readonly string[]): string[] {
   return [...new Set([...cidades, ...locaisDasRegioes(regioes)])];
 }
+
+/**
+ * A cidade da carteira que bate com o que foi digitado, sem olhar acento nem
+ * maiúscula. Sem UF, vale o nome sozinho (os nomes da carteira não repetem).
+ */
+export function cidadeDaCarteira(cidade: string | null | undefined, uf?: string | null): CidadeDaCarteira | null {
+  const nome = normalizar(cidade ?? "").replace(/\s+/g, " ");
+  if (!nome) return null;
+  const estado = (uf ?? "").trim().toUpperCase();
+  return (
+    CIDADES_DA_CARTEIRA.find(
+      (c) => normalizar(c.nome) === nome && (!estado || c.uf === estado),
+    ) ?? null
+  );
+}

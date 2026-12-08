@@ -8,6 +8,7 @@
  */
 // Com a extensão, o mesmo import serve ao Next e ao `node --test`.
 import { normalizarCnpj } from "./filtros.ts";
+import { cidadeDaCarteira } from "./seletorCidades.ts";
 
 /* ----------------------------------------------------------- Duplicados */
 
@@ -189,13 +190,16 @@ export function formatarCnpj(bruto: string | null | undefined): string | null {
 }
 
 export function dadosDaEmpresa(digitada: EmpresaDigitada): EmpresaParaGravar {
+  // Cidade da carteira sai sempre escrita igual (nome e UF do IBGE), porque o
+  // filtro regional de Negócios compara o texto exato.
+  const daCarteira = cidadeDaCarteira(digitada.cidade, digitada.uf);
   return {
     nome: digitada.nome.trim(),
     cnpj: formatarCnpj(digitada.cnpj),
     site: digitada.site.trim() || null,
-    cidade: digitada.cidade.trim() || null,
+    cidade: daCarteira?.nome ?? (digitada.cidade.trim() || null),
     // UF em maiúscula: o filtro de UF compara com o que está no banco.
-    uf: digitada.uf.trim().toUpperCase() || null,
+    uf: daCarteira?.uf ?? (digitada.uf.trim().toUpperCase() || null),
     segmento: digitada.segmento || null,
     lote: digitada.lote.trim() || null,
     faixa_faturamento: digitada.faixaFaturamento.trim() || null,
