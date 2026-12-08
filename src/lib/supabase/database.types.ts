@@ -3091,6 +3091,10 @@ export type Database = {
       }
       vw_negocios_lista: {
         Row: {
+          empresa_grupo: string | null
+          empresa_instagram: string | null
+          empresa_score: number | null
+          empresa_whatsapp: string | null
           aberto: boolean | null
           atualizado_em: string | null
           contato_email: string | null

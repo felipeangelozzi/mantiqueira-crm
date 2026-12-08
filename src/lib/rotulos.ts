@@ -117,7 +117,7 @@ export type OrigemConsentimento =
 
 export const ORIGEM_CONSENTIMENTO: Record<OrigemConsentimento, string> = {
   formulario: "Formulário do site",
-  cliente_molpay: "Cliente molPay",
+  cliente_molpay: "Cliente",
   evento: "Evento",
   resposta_1a1: "Resposta 1:1",
   prospeccao_b2b: "Prospecção B2B",
@@ -125,17 +125,24 @@ export const ORIGEM_CONSENTIMENTO: Record<OrigemConsentimento, string> = {
 
 /* empresas.segmento */
 export type SegmentoEmpresa =
-  | "industria"
-  | "distribuidora"
-  | "marca_com_revenda"
-  | "revenda_cliente"
+  | "clinica_estetica"
+  | "harmonizacao"
+  | "depilacao_laser"
+  | "estetica_corporal"
+  | "micropigmentacao"
+  | "dermatologia"
+  | "spa"
   | "outro";
 
+/** Tipos de clínica. A trava do banco é `empresas_segmento_check`. */
 export const SEGMENTO_EMPRESA: Record<SegmentoEmpresa, string> = {
-  industria: "Indústria",
-  distribuidora: "Distribuidora",
-  marca_com_revenda: "Marca com revenda",
-  revenda_cliente: "Revenda de cliente",
+  clinica_estetica: "Clínica de estética",
+  harmonizacao: "Harmonização facial",
+  depilacao_laser: "Depilação a laser",
+  estetica_corporal: "Estética corporal",
+  micropigmentacao: "Micropigmentação",
+  dermatologia: "Dermatologia",
+  spa: "Spa",
   outro: "Outro",
 };
 
@@ -331,17 +338,17 @@ export const ROTULO_VALOR = {
   unico: "Único",
   mensal: "Mensal",
   anual: "Anual",
-  rap: "Receita anual potencial",
-  rapCliente: "RAP cliente",
-  rapAdquirente: "RAP adquirente",
+  rap: "Valor potencial",
+  rapCliente: "Valor potencial",
+  rapAdquirente: "Comissão",
 } as const;
 
 /** Em espaço curto (coluna de tabela, cartão) o indicador vira sigla. */
-export const SIGLA_RAP = "RAP";
+export const SIGLA_RAP = "Potencial";
 
 /** Dica que acompanha a sigla, para ninguém precisar decorar a conta. */
 export const DICA_RAP =
-  "Receita anual potencial: o que a Órbita recebe do cliente e do adquirente em 12 meses";
+  "Valor potencial: a soma dos equipamentos do negócio, pelo preço do catálogo";
 
 /**
  * O texto longo da RAP, que era um parágrafo solto no detalhe do negócio e
@@ -351,9 +358,7 @@ export const DICA_RAP =
  */
 export const EXPLICACAO_RAP = {
   padrao:
-    "A receita anual potencial soma o que entra uma vez, doze mensalidades e o anual. Os valores vêm das cobranças dos produtos, e o número é interno: não aparece na proposta do cliente.",
-  molpay:
-    "A receita anual potencial projeta 12 meses pela política comercial molPay: piloto isento, mensalidades por faixa, devolução do setup e comissão do adquirente, com adesão gradual da carteira. O número é interno e não aparece na proposta do cliente.",
+    "O valor potencial soma os equipamentos do negócio pelo preço do catálogo, com o desconto que você der em cada um. É um número interno: não vai para a clínica.",
 } as const;
 
 /* --------------------------------------------- Cobranças dos produtos */
@@ -427,7 +432,7 @@ export type CalculoLinha = (typeof CALCULOS_LINHA)[number];
 
 export const CALCULO_LINHA: Record<CalculoLinha, string> = {
   padrao: "Padrão",
-  molpay: "Política molPay",
+  molpay: "Política antiga",
 };
 
 export function ehCalculoLinha(

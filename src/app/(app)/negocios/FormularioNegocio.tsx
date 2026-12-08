@@ -364,7 +364,7 @@ function Dialogo({
             rotulo="Título"
             value={titulo}
             onChange={(e) => setTitulo(e.target.value)}
-            placeholder="molPay para a Rede Alfa"
+            placeholder="Laser para a Clínica Bela"
             autoFocus
           />
 

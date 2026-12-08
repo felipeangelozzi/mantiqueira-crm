@@ -251,7 +251,7 @@ export function EditorSequencia(props: EditorSequenciaProps) {
             <input
               value={nome}
               aria-label="Nome da sequência"
-              placeholder="molPay · Distribuidoras"
+              placeholder="Clínicas grupo A · Sul de Minas"
               onChange={(e) => setNome(e.target.value)}
               className="h-controle min-w-[240px] flex-1 rounded-controle border border-linha bg-fundo px-3 text-[15px] font-semibold text-texto outline-none focus-visible:outline-2 focus-visible:outline-acento"
             />

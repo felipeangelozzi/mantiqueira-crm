@@ -24,7 +24,7 @@ export async function GET(requisicao: Request) {
       "Faturamento",
       "Lote",
       "Estágio",
-      "Score molPay",
+      "Score",
       "Contatos",
       "Última atividade",
     ],

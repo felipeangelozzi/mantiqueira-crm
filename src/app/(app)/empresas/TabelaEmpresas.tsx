@@ -79,7 +79,7 @@ export async function TabelaEmpresas({ filtros }: { filtros: FiltrosEmpresas }) 
             <div>Faturamento</div>
             <div>Lote</div>
             <div>Estágio</div>
-            <div>Score molPay</div>
+            <div>Score</div>
             <div>Contatos</div>
             <div>Última atividade</div>
           </div>

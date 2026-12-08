@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { COR_DO_GRUPO, linkDoInstagram } from "@/lib/regiao";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import {
@@ -372,10 +373,30 @@ function Cartao({
         <span className="truncate">
           {negocio.empresa_nome ?? negocio.contato_nome ?? "Sem empresa"}
         </span>
+        {negocio.empresa_grupo ? (
+          <span
+            className="ml-auto flex-none rounded-full px-1.5 text-[10.5px] font-semibold"
+            style={{ color: "#12192B", background: COR_DO_GRUPO[negocio.empresa_grupo as "A" | "B" | "C"] ?? COR_DO_GRUPO.sem }}
+            title={negocio.empresa_score !== null ? `Score ${negocio.empresa_score}` : undefined}
+          >
+            {negocio.empresa_grupo}
+          </span>
+        ) : null}
       </p>
+      {linkDoInstagram(negocio.empresa_instagram) ? (
+        <a
+          href={linkDoInstagram(negocio.empresa_instagram)!}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block truncate text-[11.5px] text-acento underline-offset-4 hover:underline"
+        >
+          {negocio.empresa_instagram}
+        </a>
+      ) : null}
 
-      {/* A Receita Anual Potencial é o valor principal do negócio
-          (ADM-39). No cartão ela cabe como sigla, com a explicação na dica. */}
+      {/* O valor potencial (a soma dos equipamentos) é o valor principal do
+          negócio. Na prospecção ele ainda é zero: só aparece quando há equipamento. */}
+      {(negocio.rap ?? 0) > 0 ? (
       <div className="mt-2 flex flex-col gap-0.5">
         <span
           className="flex items-baseline gap-1.5 text-[14px] font-semibold tabular-nums text-texto"
@@ -391,6 +412,7 @@ function Cartao({
           <span>{formatarMoeda(negocio.valor_mensal)}/mês</span>
         </div>
       </div>
+      ) : null}
 
       <div className="mt-2 flex flex-col gap-1 text-[11.5px] text-texto-suave">
         {/* Tarefa vencida é alerta, não próximo passo (critério 20). */}

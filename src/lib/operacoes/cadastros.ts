@@ -196,7 +196,7 @@ export function conferirEmpresa(dados: EmpresaDigitada): string | null {
       dados.score < 0 ||
       dados.score > 100)
   ) {
-    return "O score molPay vai de 0 a 100.";
+    return "O score vai de 0 a 100.";
   }
   return null;
 }

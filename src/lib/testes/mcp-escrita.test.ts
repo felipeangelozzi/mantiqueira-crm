@@ -359,13 +359,13 @@ test("criar_empresa exige nome e abre em lead", () => {
 });
 
 test("criar_empresa só aceita segmento e estágio da lista do banco", () => {
-  assert.equal(criarEmpresaParams.safeParse({ nome: "x", segmento: "industria" }).success, true);
+  assert.equal(criarEmpresaParams.safeParse({ nome: "x", segmento: "harmonizacao" }).success, true);
   assert.equal(criarEmpresaParams.safeParse({ nome: "x", segmento: "fabrica" }).success, false);
   assert.equal(criarEmpresaParams.safeParse({ nome: "x", estagio: "cliente" }).success, true);
   assert.equal(criarEmpresaParams.safeParse({ nome: "x", estagio: "quente" }).success, false);
 });
 
-test("o score molPay vai de 0 a 100, e é inteiro", () => {
+test("o score vai de 0 a 100, e é inteiro", () => {
   for (const score of [0, 50, 100]) {
     assert.equal(criarEmpresaParams.safeParse({ nome: "x", score: score }).success, true);
   }

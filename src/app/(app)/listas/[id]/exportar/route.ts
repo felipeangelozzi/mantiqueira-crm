@@ -26,7 +26,7 @@ export async function GET(
       "Segmento",
       "Lote",
       "Qualidade do e-mail",
-      "Score molPay",
+      "Score",
       "Origem",
     ],
     linhas: resultado.dados.map((c) => [

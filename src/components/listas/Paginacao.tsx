@@ -73,7 +73,7 @@ export function EsqueletoDeLista({
   );
 }
 
-/** Barra de progresso fina do score molPay. */
+/** Barra de progresso fina do score. */
 export function BarraScore({ score }: { score: number | null }) {
   const valor = Math.max(0, Math.min(100, score ?? 0));
 
@@ -82,7 +82,7 @@ export function BarraScore({ score }: { score: number | null }) {
       <span className="w-[26px] font-semibold tabular-nums">{score ?? "—"}</span>
       <span
         role="progressbar"
-        aria-label="Score molPay"
+        aria-label="Score"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={valor}
