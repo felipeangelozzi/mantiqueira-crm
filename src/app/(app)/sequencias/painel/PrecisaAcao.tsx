@@ -18,7 +18,6 @@ export interface DadosDoNegocioNoHoje {
   produtos: Produto[];
   produtosSemCobranca: string[];
   /** Linhas que calculam pela política molPay (30/10/2026). */
-  linhasMolpay: string[];
   motivos: MotivoPerda[];
   responsaveis: { id: string; nome: string }[];
   meuId: string | null;
@@ -130,7 +129,6 @@ function Linha({
               etapas={negocio.etapas}
               produtos={negocio.produtos}
               produtosSemCobranca={negocio.produtosSemCobranca}
-              linhasMolpay={negocio.linhasMolpay}
               motivos={negocio.motivos}
               responsaveis={negocio.responsaveis}
               meuId={negocio.meuId}

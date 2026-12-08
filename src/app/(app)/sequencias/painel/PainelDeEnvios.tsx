@@ -230,7 +230,6 @@ export async function PainelDeEnvios({
           etapas: opcoes.etapas,
           produtos: opcoes.produtos,
           produtosSemCobranca: opcoes.produtosSemCobranca,
-          linhasMolpay: opcoes.linhasMolpay,
           motivos,
           responsaveis: opcoes.responsaveis,
           meuId,

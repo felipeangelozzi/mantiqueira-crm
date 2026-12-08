@@ -20,7 +20,6 @@ import {
   nivelNaArea,
   nivelOrdem,
   paginasPermitidas,
-  podeAprovarPropostas,
   podeEditar,
   podeVer,
   resumoDaMatriz,
@@ -120,39 +119,15 @@ test("Super Admin edita tudo, qualquer que seja o perfil", () => {
 
 test("sem permissão nenhuma é o estado de quem ainda não tem perfil", () => {
   for (const area of AREAS) assert.equal(podeVer(SEM_PERMISSAO, area), false, area);
-  assert.equal(podeAprovarPropostas(SEM_PERMISSAO), false);
 });
 
 test("a permissão total é só do modo de demonstração", () => {
   for (const area of AREAS) assert.equal(podeEditar(PERMISSAO_TOTAL, area), true, area);
 });
 
-/* --------------------------------------------------- Aprovar propostas */
-
-test("aprovar proposta exige a permissão à parte E enxergar a área", () => {
-  const semArea: Permissoes = { ...comPerfil({}), aprovarPropostas: true };
-  assert.equal(podeAprovarPropostas(semArea), false);
-
-  const comArea: Permissoes = {
-    ...comPerfil({ propostas: "visualiza" }),
-    aprovarPropostas: true,
-  };
-  assert.equal(podeAprovarPropostas(comArea), true);
-});
-
-test("editar propostas sem a permissão à parte não aprova", () => {
-  const p = comPerfil({ propostas: "edita" });
-  assert.equal(podeAprovarPropostas(p), false);
-});
-
-test("Super Admin aprova sempre", () => {
-  const p: Permissoes = { ...comPerfil({}), superAdmin: true };
-  assert.equal(podeAprovarPropostas(p), true);
-});
-
 /* ------------------------------------------- Leitura do que o banco deu */
 
-test("lerPermissoes monta as onze áreas a partir do json do banco", () => {
+test("lerPermissoes monta as dez áreas a partir do json do banco", () => {
   const p = lerPermissoes({
     super_admin: false,
     perfil: { id: "abc", nome: "Comercial" },
@@ -262,7 +237,12 @@ test("os grupos da matriz seguem o menu, na ordem do menu", () => {
   const doMenu = GRUPOS.map((grupo) => ({
     titulo: grupo.titulo ?? "Início",
     // A Demo molPay não é área: ela não entra na matriz.
-    areas: grupo.itens.map((i) => areaDaRota(i.href)).filter((a) => a !== null),
+    // Raspagem e Região moram em /empresas: a área já está em Cadastros.
+    areas: grupo.itens
+      .map((i) => areaDaRota(i.href))
+      .filter((a) => a !== null)
+      .filter((a, i, todas) => todas.indexOf(a) === i)
+      .filter((a) => grupo.titulo === "Cadastros" || a !== "empresas"),
   }));
 
   assert.deepEqual(

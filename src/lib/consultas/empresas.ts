@@ -28,7 +28,7 @@ export interface PaginaDeEmpresas {
 
 /** Coluna da view por nome de ordenação da URL. */
 const COLUNA_DE_ORDEM = {
-  score: "score_molpay",
+  score: "score_total",
   nome: "nome",
   atividade: "ultima_atividade_em",
   contatos: "qtd_contatos",
@@ -64,8 +64,8 @@ export async function listarEmpresas(
     if (f.estagio.length) consulta = consulta.in("estagio", f.estagio);
     if (f.uf.length) consulta = consulta.in("uf", f.uf);
     if (f.faixa.length) consulta = consulta.in("faixa_faturamento", f.faixa);
-    if (f.scoreMin != null) consulta = consulta.gte("score_molpay", f.scoreMin);
-    if (f.scoreMax != null) consulta = consulta.lte("score_molpay", f.scoreMax);
+    if (f.scoreMin != null) consulta = consulta.gte("score_total", f.scoreMin);
+    if (f.scoreMax != null) consulta = consulta.lte("score_total", f.scoreMax);
 
     // Nulos por último, e o nome como desempate estável.
     consulta = consulta.order(COLUNA_DE_ORDEM[f.ordem], {
@@ -244,8 +244,8 @@ export async function empresasParaExportar(
     if (f.estagio.length) consulta = consulta.in("estagio", f.estagio);
     if (f.uf.length) consulta = consulta.in("uf", f.uf);
     if (f.faixa.length) consulta = consulta.in("faixa_faturamento", f.faixa);
-    if (f.scoreMin != null) consulta = consulta.gte("score_molpay", f.scoreMin);
-    if (f.scoreMax != null) consulta = consulta.lte("score_molpay", f.scoreMax);
+    if (f.scoreMin != null) consulta = consulta.gte("score_total", f.scoreMin);
+    if (f.scoreMax != null) consulta = consulta.lte("score_total", f.scoreMax);
 
     const { data, error } = await consulta
       .order(COLUNA_DE_ORDEM[f.ordem], {

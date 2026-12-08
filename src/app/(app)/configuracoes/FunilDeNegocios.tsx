@@ -18,7 +18,7 @@ import {
   resumoDaCobrancaDaEtapa,
   SEM_PRAZO,
 } from "@/lib/funilEtapas";
-import { CALCULO_LINHA, NATUREZA_ETAPA, rotuloDe, tomDaNatureza } from "@/lib/rotulos";
+import { NATUREZA_ETAPA, rotuloDe, tomDaNatureza } from "@/lib/rotulos";
 import type {
   CampoDeEtapa,
   CobrancaDoCatalogo,
@@ -27,11 +27,9 @@ import type {
   Funil,
   LinhaDeNegocio,
   MotivoPerda,
-  PoliticaDaLinha,
   Produto,
 } from "@/lib/consultas/negocios";
 import { CamposDaEtapa } from "./CamposDaEtapa";
-import { PoliticaComercial, TrocarCalculo } from "./PoliticaComercial";
 import {
   ativarEtapa,
   ativarFunil,
@@ -103,9 +101,7 @@ export function FunilDeNegocios({
       />
       <LinhasDeNegocio
         linhas={dados.linhas}
-        politicas={dados.politicas}
         podeEditar={podeEditar}
-        superAdmin={superAdmin}
       />
       <Produtos
         produtos={dados.produtos}
@@ -817,16 +813,10 @@ function LinhaEtapa({
  */
 function LinhasDeNegocio({
   linhas,
-  politicas,
   podeEditar,
-  superAdmin,
 }: {
   linhas: LinhaDeNegocio[];
-  /** A política comercial de cada linha molPay, por id da linha. */
-  politicas: Record<string, PoliticaDaLinha>;
   podeEditar: boolean;
-  /** Trocar como a linha calcula é só do Super Admin (30/10/2026). */
-  superAdmin: boolean;
 }) {
   const { pendente, erro, rodar } = useAcao();
   const [criando, setCriando] = useState(false);
@@ -892,9 +882,7 @@ function LinhasDeNegocio({
             <LinhaDaLinha
               key={linha.id}
               linha={linha}
-              politica={politicas[linha.id] ?? null}
               podeEditar={podeEditar}
-              superAdmin={superAdmin}
               podeSubir={i > 0}
               podeDescer={i < ativas.length - 1}
               aoSubir={() => rodar(() => trocarOrdemLinhas(linha, ativas[i - 1]))}
@@ -935,18 +923,14 @@ function LinhasDeNegocio({
 
 function LinhaDaLinha({
   linha,
-  politica,
   podeEditar,
-  superAdmin,
   podeSubir,
   podeDescer,
   aoSubir,
   aoDescer,
 }: {
   linha: LinhaDeNegocio;
-  politica: PoliticaDaLinha | null;
   podeEditar: boolean;
-  superAdmin: boolean;
   podeSubir: boolean;
   podeDescer: boolean;
   aoSubir: () => void;
@@ -954,26 +938,12 @@ function LinhaDaLinha({
 }) {
   const { pendente, erro, rodar } = useAcao();
   const [editando, setEditando] = useState(false);
-  const [politicaAberta, setPoliticaAberta] = useState(false);
   const [nome, setNome] = useState(linha.nome);
-
-  const molpay = linha.calculo === "molpay";
 
   return (
     <li className="rounded-card border border-linha px-3 py-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="min-w-0 flex-1 truncate text-[13px]">{linha.nome}</span>
-
-        {/* Como a linha calcula fica à vista de todo mundo, inclusive de quem
-            não edita: é o que explica por que o valor do negócio é o que é
-            (heuristica 1, visibilidade do estado do sistema). */}
-        {molpay ? <Tag variante="contorno">{CALCULO_LINHA.molpay}</Tag> : null}
-
-        {molpay ? (
-          <Button disabled={pendente} onClick={() => setPoliticaAberta((v) => !v)}>
-            {politicaAberta ? "Fechar política" : "Política comercial"}
-          </Button>
-        ) : null}
 
         {podeEditar ? (
           <div className="flex items-center gap-1">
@@ -1032,19 +1002,9 @@ function LinhaDaLinha({
             </div>
           </div>
 
-          {superAdmin ? <TrocarCalculo linha={linha} /> : null}
         </div>
       ) : null}
 
-      {politicaAberta && molpay ? (
-        <div className="mt-2 border-t border-linha pt-3">
-          <PoliticaComercial
-            linhaId={linha.id}
-            politica={politica}
-            podeEditar={podeEditar}
-          />
-        </div>
-      ) : null}
     </li>
   );
 }

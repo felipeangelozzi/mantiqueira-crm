@@ -7,7 +7,6 @@ import {
   Button,
   Card,
   RodapeAcoes,
-  Switch,
   TextField,
 } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -179,7 +178,7 @@ export function EditorPerfil({
 }: EditorPerfilProps) {
   const [estado, acao] = useActionState<EstadoPerfil, FormData>(salvarPerfil, {});
   const [matriz, setMatriz] = useState<MatrizDePerfil>(comMinimos(matrizInicial));
-  const [aprovar, setAprovar] = useState(aprovarInicial);
+  const aprovar = aprovarInicial;
   const [confirmando, setConfirmando] = useState(false);
 
   function mudar(area: Area, nivel: NivelAcesso) {
@@ -271,21 +270,6 @@ export function EditorPerfil({
             </Card>
           ))}
 
-          <Card
-            titulo="Propostas"
-            subtitulo="Permissão à parte da matriz."
-          >
-            <Switch
-              ligado={aprovar}
-              onChange={setAprovar}
-              texto="Pode aprovar propostas"
-            />
-            <p className="m-0 mt-2 text-xs text-texto-suave">
-              Quem aprova destrava a proposta que está parada. Exige pelo menos
-              visualizar a área Propostas: aprovar o que não se pode abrir seria
-              assinar no escuro.
-            </p>
-          </Card>
         </div>
 
         <div className="lg:sticky lg:top-6 lg:self-start">

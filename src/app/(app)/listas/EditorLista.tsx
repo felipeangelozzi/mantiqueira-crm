@@ -272,7 +272,7 @@ export function EditorLista({ id, inicial, manuais, usos, lotes }: EditorListaPr
           />
           <fieldset disabled={dados.teste} className="max-w-[220px] disabled:opacity-50">
             <TextField
-              rotulo="Score molPay mínimo"
+              rotulo="Score mínimo"
               type="number"
               min={0}
               max={100}

@@ -121,15 +121,6 @@ export function somenteLeitura(permissoes: Permissoes, area: Area): boolean {
   return nivelNaArea(permissoes, area) === "visualiza";
 }
 
-/**
- * Aprovar proposta é permissão à parte, e não o topo da área de propostas:
- * quem monta a proposta não é necessariamente quem aprova. Exige enxergar a
- * área, senão a pessoa aprovaria um documento que não pode abrir.
- */
-export function podeAprovarPropostas(permissoes: Permissoes): boolean {
-  if (permissoes.superAdmin) return true;
-  return permissoes.aprovarPropostas && podeVer(permissoes, "propostas");
-}
 
 /* ------------------------------------------------- Leitura do que o banco deu */
 
@@ -269,7 +260,7 @@ export function funisPermitidos<T extends { id: string }>(
 export const GRUPOS_DE_AREAS: { titulo: string; areas: Area[] }[] = [
   { titulo: "Início", areas: ["hoje"] },
   { titulo: "Cadastros", areas: ["empresas", "contatos"] },
-  { titulo: "Comercial", areas: ["negocios", "tarefas", "propostas"] },
+  { titulo: "Comercial", areas: ["negocios", "tarefas"] },
   {
     titulo: "Prospecção",
     areas: ["sequencias", "listas", "formularios", "descadastros"],

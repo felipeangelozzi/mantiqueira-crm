@@ -40,9 +40,10 @@ test("cada grupo tem os itens certos, na ordem certa", () => {
   assert.deepEqual(porGrupo["Comercial"], [
     "Negócios",
     "Tarefas",
-    "Propostas",
   ]);
   assert.deepEqual(porGrupo["Prospecção"], [
+    "Raspagem",
+    "Região",
     "Sequências",
     "Listas",
     "Formulários",
@@ -279,4 +280,11 @@ test("agrupar junta na ordem em que os resultados chegaram", () => {
 test("a lista de recentes vira item de novo pelo endereço", () => {
   assert.equal(paginaDoHref("/negocios")?.rotulo, "Negócios");
   assert.equal(paginaDoHref("/rota-que-nao-existe"), undefined);
+});
+
+test("Região e Raspagem marcam só a si mesmas, não Empresas", async () => {
+  const { ehRotaAtiva } = await import("../navegacao.ts");
+  assert.equal(ehRotaAtiva("/empresas/regiao", "/empresas/regiao"), true);
+  assert.equal(ehRotaAtiva("/empresas", "/empresas/regiao"), false);
+  assert.equal(ehRotaAtiva("/empresas", "/empresas/123"), true);
 });

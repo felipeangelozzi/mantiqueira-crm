@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkDoInstagram } from "@/lib/regiao";
 import {
   Button,
   Card,
@@ -130,8 +131,11 @@ export default async function PaginaEmpresa({
 
           <div className="flex flex-wrap items-end gap-6">
             <div className="flex min-w-[180px] flex-col gap-1.5">
-              <span className="t-rotulo text-texto-suave">Score molPay</span>
-              <BarraScore score={empresa.score_molpay} />
+              <span className="t-rotulo text-texto-suave">
+                Score{empresa.grupo ? ` · grupo ${empresa.grupo}` : ""}
+                {empresa.grupo && empresa.grupo_provisorio ? " (provisório)" : ""}
+              </span>
+              <BarraScore score={empresa.score_total} />
             </div>
             <SeletorEstagio empresaId={empresa.id} estagio={empresa.estagio} />
           </div>
@@ -186,6 +190,54 @@ export default async function PaginaEmpresa({
                     {empresa.site.replace(/^https?:\/\//, "")}
                     <Icone nome="externo" tamanho={13} />
                   </a>
+                ) : (
+                  "—"
+                )}
+              </Campo>
+              <Campo rotulo="Instagram">
+                {linkDoInstagram(empresa.instagram) ? (
+                  <a
+                    href={linkDoInstagram(empresa.instagram)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-acento underline-offset-4 hover:underline"
+                  >
+                    {empresa.instagram}
+                    <Icone nome="externo" tamanho={13} />
+                  </a>
+                ) : (
+                  empresa.instagram ?? "—"
+                )}
+              </Campo>
+              <Campo rotulo="WhatsApp">
+                {empresa.whatsapp ? (
+                  <a
+                    href={`https://wa.me/${empresa.whatsapp.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-acento underline-offset-4 hover:underline"
+                  >
+                    {empresa.whatsapp}
+                    <Icone nome="externo" tamanho={13} />
+                  </a>
+                ) : (
+                  empresa.telefone ?? "—"
+                )}
+              </Campo>
+              <Campo rotulo="Bairro">{empresa.bairro ?? "—"}</Campo>
+              <Campo rotulo="Google">
+                {empresa.nota_google !== null
+                  ? `${empresa.nota_google} · ${empresa.avaliacoes_google ?? 0} avaliações`
+                  : "—"}
+              </Campo>
+              <Campo rotulo="Score">
+                {empresa.score_total !== null ? (
+                  <span className="tabular-nums">
+                    {empresa.score_total} = capacidade {empresa.score_capacidade ?? "?"} + demanda{" "}
+                    {empresa.score_demanda ?? 0} + bairro {empresa.score_bairro ?? 0} + contato{" "}
+                    {empresa.score_contato ?? 0}
+                    {empresa.divida_ativa ? " · dívida ativa" : ""}
+                  </span>
                 ) : (
                   "—"
                 )}
@@ -261,7 +313,6 @@ export default async function PaginaEmpresa({
                 etapas={opcoes.etapas}
                 produtos={opcoes.produtos}
                 produtosSemCobranca={opcoes.produtosSemCobranca}
-                linhasMolpay={opcoes.linhasMolpay}
                 motivos={motivos}
                 responsaveis={opcoes.responsaveis}
                 meuId={membro?.userId ?? null}

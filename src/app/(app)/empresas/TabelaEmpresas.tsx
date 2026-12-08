@@ -79,7 +79,7 @@ export async function TabelaEmpresas({ filtros }: { filtros: FiltrosEmpresas }) 
             <div>Faturamento</div>
             <div>Lote</div>
             <div>Estágio</div>
-            <div>Score molPay</div>
+            <div>Score</div>
             <div>Contatos</div>
             <div>Última atividade</div>
           </div>
@@ -115,7 +115,7 @@ export async function TabelaEmpresas({ filtros }: { filtros: FiltrosEmpresas }) 
                 </StatusBadge>
               </div>
               <div>
-                <BarraScore score={e.score_molpay} />
+                <BarraScore score={e.score_total} />
               </div>
               <div className="text-texto-2 tabular-nums">{e.qtd_contatos ?? 0}</div>
               <div className="truncate text-[12.5px] text-texto-suave">
@@ -137,7 +137,7 @@ export async function TabelaEmpresas({ filtros }: { filtros: FiltrosEmpresas }) 
               <div className="flex items-start justify-between gap-3">
                 <span className="font-semibold text-texto">{e.nome}</span>
                 <span className="flex-none text-sm font-semibold tabular-nums text-texto-2">
-                  {e.score_molpay ?? "—"}
+                  {e.score_total ?? "—"}
                 </span>
               </div>
               <span className="text-[12.5px] text-texto-suave">

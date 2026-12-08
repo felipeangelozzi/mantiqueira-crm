@@ -13,7 +13,6 @@ import {
   valorEmTexto,
 } from "@/lib/produto";
 import { DICA_RAP, ROTULO_VALOR } from "@/lib/rotulos";
-import type { PoliticaDaLinha } from "@/lib/molpay";
 import type { CobrancaDoItem, ItemComProduto } from "@/lib/consultas/negocios";
 import {
   removerCobrancaDoNegocio,
@@ -50,11 +49,6 @@ export interface BlocoProdutosProps {
   /** Receita anual potencial que o banco gravou, para comparar com a
    * prévia da tela. No banco a coluna é `rap`. */
   rapGravada: number;
-  /**
-   * A política comercial da linha molPay, quando o negócio tem uma. É de
-   * onde sai o marco da Escala; null em negócio de cálculo padrão.
-   */
-  politica?: PoliticaDaLinha | null;
 }
 
 /**
@@ -71,7 +65,6 @@ export function BlocoProdutos({
   itens,
   valoresDoCatalogo,
   rapGravada,
-  politica,
 }: BlocoProdutosProps) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
@@ -216,7 +209,6 @@ export function BlocoProdutos({
                             : undefined
                         }
                         pendenteDeAcao={pendente}
-                        politica={politica}
                         aoMudar={(campo, valor) => mudar(cobranca, campo, valor)}
                         aoTirar={() => tirar(cobranca)}
                       />
@@ -273,7 +265,6 @@ function LinhaCobranca({
   digitado,
   valorDeCatalogo,
   pendenteDeAcao,
-  politica,
   aoMudar,
   aoTirar,
 }: {
@@ -282,7 +273,6 @@ function LinhaCobranca({
   digitado: Digitado;
   valorDeCatalogo?: number;
   pendenteDeAcao: boolean;
-  politica?: PoliticaDaLinha | null;
   aoMudar: (campo: keyof Digitado, valor: string) => void;
   aoTirar: () => void;
 }) {
@@ -392,12 +382,7 @@ function LinhaCobranca({
 
       {ehEscala ? (
         <p className="m-0 text-[12px] text-texto-suave">
-          Calculado pela {ROTULO_VALOR.rap.toLowerCase()} a partir das premissas
-          de TPV, só nos meses em que o negócio está na faixa Escala
-          {politica
-            ? ` (acima de ${formatarMoeda(politica.escala_tpv_mensal)} de TPV por mês)`
-            : ""}
-          .
+          Calculado pelo banco, só nos meses em que o negócio está na faixa Escala.
         </p>
       ) : pendente ? (
         <p className="m-0 text-[12px] font-semibold text-atencao">

@@ -146,7 +146,7 @@ export function FiltrosEmpresas({
   if (filtros.scoreMin != null || filtros.scoreMax != null) {
     etiquetas.push({
       chave: "score",
-      texto: `Score molPay ${filtros.scoreMin ?? 0} a ${filtros.scoreMax ?? 100}`,
+      texto: `Score ${filtros.scoreMin ?? 0} a ${filtros.scoreMax ?? 100}`,
       remover: () => ir({ scoreMin: null, scoreMax: null }),
     });
   }
@@ -186,7 +186,7 @@ export function FiltrosEmpresas({
         aoTrocar={(faixa) => ir({ faixa })}
       />
       <Seletor
-        rotulo="Score molPay"
+        rotulo="Score"
         opcoes={FAIXAS_SCORE.map((f) => f.rotulo)}
         valores={
           filtros.scoreMin != null

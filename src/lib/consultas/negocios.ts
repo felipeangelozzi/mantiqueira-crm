@@ -7,7 +7,6 @@ import {
   type FiltrosNegocios,
 } from "@/lib/filtros";
 import type { Tabela, Visao } from "@/lib/supabase/tipos";
-import type { MesSimulado } from "@/lib/molpay";
 
 export type NegocioDaLista = Visao<"vw_negocios_lista">;
 export type Negocio = Tabela<"negocios">;
@@ -22,9 +21,6 @@ export type ItemDeNegocio = Tabela<"negocio_produtos">;
 export type HistoricoDeEtapa = Tabela<"negocio_historico">;
 export type CampoDeEtapa = Tabela<"etapa_campos">;
 /** Parâmetros da política comercial de uma linha molPay (30/10/2026). */
-export type PoliticaDaLinha = Tabela<"linha_politica">;
-/** Premissas de TPV de um negócio, base do depreciador da RAP. */
-export type PremissasDoNegocio = Tabela<"negocio_premissas">;
 
 export type Resultado<T> = { situacao: "erro" } | { situacao: "ok"; dados: T };
 
@@ -328,12 +324,6 @@ export interface OpcoesDeNegocios {
    * sem ninguém entender por quê (ADM-39).
    */
   produtosSemCobranca: string[];
-  /**
-   * Ids das linhas de negócio que calculam pela política molPay. O seletor
-   * de produtos usa isto para saber quando a composição tem regra
-   * (30/10/2026).
-   */
-  linhasMolpay: string[];
   responsaveis: { id: string; nome: string }[];
 }
 
@@ -348,14 +338,13 @@ export async function opcoesDeNegocios(fonte?: FonteDoCliente): Promise<OpcoesDe
     etapas: [],
     produtos: [],
     produtosSemCobranca: [],
-    linhasMolpay: [],
     responsaveis: [],
   };
 
   try {
     const supabase = await resolverCliente(fonte);
 
-    const [funis, etapas, produtos, cobrancas, membros, linhas] = await Promise.all([
+    const [funis, etapas, produtos, cobrancas, membros] = await Promise.all([
       supabase.from("funis").select("*").eq("ativo", true).order("ordem"),
       supabase
         .from("funil_etapas")
@@ -365,7 +354,6 @@ export async function opcoesDeNegocios(fonte?: FonteDoCliente): Promise<OpcoesDe
       supabase.from("produtos").select("*").eq("ativo", true).order("ordem"),
       supabase.from("produto_cobrancas").select("produto_id").eq("ativo", true),
       supabase.from("membros").select("user_id, nome, email"),
-      supabase.from("linhas_negocio").select("id").eq("calculo", "molpay"),
     ]);
 
     if (funis.error) registrarFalha("funis.select (opcoes)", funis.error);
@@ -384,7 +372,6 @@ export async function opcoesDeNegocios(fonte?: FonteDoCliente): Promise<OpcoesDe
       produtosSemCobranca: (produtos.data ?? [])
         .filter((p) => !comCobranca.has(p.id))
         .map((p) => p.id),
-      linhasMolpay: (linhas.data ?? []).map((l) => l.id),
       responsaveis: (membros.data ?? [])
         .map((m) => ({ id: m.user_id, nome: m.nome?.trim() || m.email }))
         .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
@@ -428,17 +415,6 @@ export interface DetalheDoNegocio {
    * o desconto aparece (ADM-39).
    */
   valoresDoCatalogo: Record<string, number>;
-  /**
-   * Premissas de TPV gravadas, ou null quando ninguém informou ainda. É a
-   * base do depreciador da RAP molPay (30/10/2026).
-   */
-  premissas: PremissasDoNegocio | null;
-  /**
-   * A política comercial da linha molPay do negócio, quando ele tem produto
-   * de uma. null quer dizer negócio de cálculo padrão: sem piloto, sem
-   * faixas e sem comissão de adquirente.
-   */
-  politica: PoliticaDaLinha | null;
 }
 
 /** null quando o negócio não existe, ou a regra de linha não deixa ver. */
@@ -461,7 +437,7 @@ export async function buscarNegocio(
     }
     if (!negocio) return { situacao: "ok", dados: null };
 
-    const [itens, historico, etapas, premissas] = await Promise.all([
+    const [itens, historico, etapas] = await Promise.all([
       supabase
         .from("negocio_produtos")
         .select("*, produtos(nome, papel, linha_negocio_id), negocio_cobrancas(*)")
@@ -477,7 +453,6 @@ export async function buscarNegocio(
         .select("*")
         .eq("funil_id", negocio.funil_id ?? "")
         .order("ordem", { ascending: true }),
-      supabase.from("negocio_premissas").select("*").eq("negocio_id", id).maybeSingle(),
     ]);
 
     if (itens.error) registrarFalha("negocio_produtos.select", itens.error);
@@ -553,40 +528,12 @@ export async function buscarNegocio(
       for (const c of doCatalogo ?? []) valoresDoCatalogo[c.id] = c.valor;
     }
 
-    /*
-      A política comercial da linha molPay do negócio. A busca vai pela linha
-      dos produtos que ele já tem: `linha_politica` só existe para linha com
-      `calculo = 'molpay'`, então achar uma é a mesma pergunta que "este
-      negócio calcula pela política molPay?" que o banco faz em
-      `recalcular_valores_negocio`.
-    */
-    const linhasDosItens = [
-      ...new Set(
-        itensComNome.map((i) => i.produto_linha_id).filter((v): v is string => !!v),
-      ),
-    ];
-
-    let politica: PoliticaDaLinha | null = null;
-    if (linhasDosItens.length) {
-      const { data: achada, error: erroPolitica } = await supabase
-        .from("linha_politica")
-        .select("*")
-        .in("linha_negocio_id", linhasDosItens)
-        .limit(1)
-        .maybeSingle();
-
-      if (erroPolitica) registrarFalha("linha_politica.select (negócio)", erroPolitica);
-      politica = achada ?? null;
-    }
-
     return {
       situacao: "ok",
       dados: {
         negocio,
         itens: itensComNome,
         valoresDoCatalogo,
-        premissas: premissas.data ?? null,
-        politica,
         historico: (historico.data ?? []).map((h) => ({
           ...h,
           de: h.etapa_de ? (nomeDaEtapa.get(h.etapa_de) ?? "Etapa removida") : null,
@@ -674,12 +621,6 @@ export interface Configuracao {
   campos: CampoDeEtapa[];
   /** Quantos negócios cada etapa tem: etapa com negócio não pode inativar. */
   negociosPorEtapa: Record<string, number>;
-  /**
-   * A política comercial de cada linha que calcula pela molPay, por
-   * `linha_negocio_id`. Linha padrão não tem política e não entra aqui
-   * (30/10/2026).
-   */
-  politicas: Record<string, PoliticaDaLinha>;
 }
 
 /** Tudo da aba "Funil de negócios", inativos inclusive. */
@@ -702,11 +643,6 @@ export async function lerConfiguracao(fonte?: FonteDoCliente): Promise<Resultado
         supabase.from("etapa_campos").select("*").order("ordem").order("criado_em"),
         supabase.from("negocios").select("etapa_id"),
       ]);
-
-    const politicas = await supabase.from("linha_politica").select("*");
-    if (politicas.error) {
-      registrarFalha("linha_politica.select (configuração)", politicas.error);
-    }
 
     if (campos.error) registrarFalha("etapa_campos.select (configuração)", campos.error);
     if (linhas.error) registrarFalha("linhas_negocio.select (configuração)", linhas.error);
@@ -744,52 +680,12 @@ export async function lerConfiguracao(fonte?: FonteDoCliente): Promise<Resultado
         motivos: motivos.data ?? [],
         campos: campos.data ?? [],
         negociosPorEtapa,
-        politicas: Object.fromEntries(
-          (politicas.data ?? []).map((p) => [p.linha_negocio_id, p]),
-        ),
       },
     };
   } catch (erro) {
     if (ehSinalDoNext(erro)) throw erro;
     registrarFalha("lerConfiguracao", erro);
     return { situacao: "erro" };
-  }
-}
-
-/* ------------------------------------------------- Simulação da RAP */
-
-/**
- * Os 12 meses da Receita Anual Potencial molPay, direto de `simular_rap`.
- *
- * `premissas` sobrescreve o que está gravado SEM gravar nada: é o que o
- * popup "Como chegamos na RAP" usa para simular enquanto a pessoa digita.
- * Manda só o que foi preenchido; o banco completa o resto com o valor
- * gravado e, na falta dele, com o padrão da linha.
- *
- * Negócio sem produto molPay devolve lista vazia, que é o que a função do
- * banco faz: não há política para aplicar.
- */
-export async function simularRap(
-  negocioId: string,
-  premissas?: Record<string, number> | null,
-  fonte?: FonteDoCliente,
-): Promise<MesSimulado[]> {
-  try {
-    const supabase = await resolverCliente(fonte);
-    const { data, error } = await supabase.rpc("simular_rap", {
-      p_negocio: negocioId,
-      p_premissas: premissas && Object.keys(premissas).length ? premissas : undefined,
-    });
-
-    if (error) {
-      registrarFalha("simular_rap", error);
-      return [];
-    }
-    return (data ?? []) as MesSimulado[];
-  } catch (erro) {
-    if (ehSinalDoNext(erro)) throw erro;
-    registrarFalha("simularRap", erro);
-    return [];
   }
 }
 

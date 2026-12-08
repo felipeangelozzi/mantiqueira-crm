@@ -5,7 +5,6 @@ import {
   FILTROS_EMPRESAS_PADRAO,
   FILTROS_INSCRICOES_PADRAO,
   FILTROS_NEGOCIOS_PADRAO,
-  FILTROS_PROPOSTAS_PADRAO,
   FILTROS_LISTAS_PADRAO,
   FILTROS_PREVIA_PADRAO,
   FILTROS_SEQUENCIAS_PADRAO,
@@ -13,7 +12,7 @@ import {
   POR_PAGINA,
 } from "@/lib/filtros";
 import { buscarPermissoes } from "@/lib/acesso";
-import { podeAprovarPropostas, podeVer, type Permissoes } from "@/lib/permissoes";
+import { podeVer, type Permissoes } from "@/lib/permissoes";
 import {
   AREA,
   AREAS,
@@ -44,10 +43,7 @@ import {
   negociosDaEmpresa,
   negociosDoContato,
   opcoesDeNegocios,
-  simularRap,
 } from "@/lib/consultas/negocios";
-import { contaDaComissao, totaisDaSimulacao } from "@/lib/molpay";
-import { premissasDoPedido } from "./premissas";
 import { valoresDoNegocio, valoresExibidos } from "@/lib/consultas/campos";
 import { listarTarefas, tarefasDeHoje, tarefasDoNegocio } from "@/lib/consultas/tarefas";
 import { getTiposTarefa } from "@/lib/consultas/tiposTarefa";
@@ -67,12 +63,6 @@ import {
 } from "@/lib/googleTarefas";
 import { ordenarTiposDeTarefa } from "@/lib/tiposTarefa";
 import { dadosDeHoje, resumirFila } from "@/lib/consultas/hoje";
-import {
-  buscarProposta,
-  listarPropostas,
-  propostasAguardandoAprovacao,
-  propostasDoNegocio,
-} from "@/lib/consultas/propostas";
 import { buscarSequencia, listarInscricoes, listarSequencias } from "@/lib/consultas/sequencias";
 import { contasParaSeletor } from "@/lib/consultas/contasEnvio";
 import { situacaoDaConta, type SituacaoDaConta } from "@/lib/contasEnvio";
@@ -125,15 +115,9 @@ import * as p from "./parametros";
  * arquivos anexados e qualquer URL assinada de Storage.
  */
 
-/** Dica que vai junto da RAP, para ela não vazar para material de cliente. */
+/** Dica que vai junto do valor potencial, para ele não vazar para material de cliente. */
 const AVISO_RAP =
-  "Receita Anual Potencial. Número interno de gestão. Nunca escreva este valor em proposta, e-mail ou qualquer material que vá para o cliente.";
-
-/*
- * O campo `fap` continua saindo ao lado de `rap`, com o mesmo número, só
- * nesta versão: skills que já leem `fap` não quebram no dia do rename
- * (30/10/2026). Quem escrever código novo lê `rap`.
- */
+  "valor potencial do negócio, a soma dos equipamentos. Número interno de gestão: nunca escreva este valor em mensagem para a clínica.";
 
 type Pagina<T> = { linhas: T[]; total: number };
 type Resultado<T> = { situacao: "erro" } | { situacao: "ok"; dados: T };
@@ -187,7 +171,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     {
       title: "Minhas permissões",
       description:
-        "O que você alcança no CRM Mantiqueira: se é Super Admin, qual é o seu perfil, o nível de cada área (Sem acesso, Visualiza ou Edita), se pode aprovar propostas e quais funis de negócios você alcança, com o nível em cada um. Consulte antes de concluir que algo não existe: uma lista vazia pode ser falta de acesso, não falta de dado.",
+        "O que você alcança no CRM Mantiqueira: se é Super Admin, qual é o seu perfil, o nível de cada área (Sem acesso, Visualiza ou Edita), e quais funis de negócios você alcança, com o nível em cada um. Consulte antes de concluir que algo não existe: uma lista vazia pode ser falta de acesso, não falta de dado.",
       annotations: { readOnlyHint: true },
     },
     async () => {
@@ -197,7 +181,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
         limpar({
           superAdmin: simNao(permissoes.superAdmin),
           perfil: permissoes.perfil?.nome ?? "Sem perfil",
-          podeAprovarPropostas: simNao(podeAprovarPropostas(permissoes)),
           areas: Object.fromEntries(
             AREAS.map((area) => [
               AREA[area],
@@ -273,7 +256,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     {
       title: "Buscar empresas",
       description:
-        "Procura empresas pelo nome ou pelo CNPJ. Traz logoUrl quando a empresa tem logo. Sem texto, traz as de maior score molPay primeiro, como a tela de Empresas.",
+        "Procura empresas pelo nome ou pelo CNPJ. Traz logoUrl quando a empresa tem logo. Sem texto, traz as de maior score (grupo A primeiro), como a tela de Empresas.",
       inputSchema: p.buscarEmpresasParams,
       annotations: { readOnlyHint: true },
     },
@@ -300,7 +283,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
             uf: e.uf,
             segmento: rotulo.segmento(e.segmento),
             estagio: rotulo.estagio(e.estagio),
-            scoreMolpay: e.score_molpay,
+            score: e.score_total,
             logoUrl: logo(e.logo_path),
             contatos: e.qtd_contatos,
             ultimaAtividade: dataHora(e.ultima_atividade_em),
@@ -342,7 +325,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
           segmento: rotulo.segmento(empresa.segmento),
           estagio: rotulo.estagio(empresa.estagio),
           faixaFaturamento: empresa.faixa_faturamento,
-          scoreMolpay: empresa.score_molpay,
+          score: empresa.score_total,
           logoUrl: logo(empresa.logo_path),
           lote: empresa.lote,
           descricao: empresa.descricao,
@@ -478,7 +461,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     "listar_negocios",
     {
       title: "Listar negócios",
-      description: `Os negócios do funil, na ordem das etapas. Sem situação, traz só os abertos, como a tela de Negócios. O campo rap é a ${AVISO_RAP} O campo fap repete a rap e está obsoleto.`,
+      description: `Os negócios do funil, na ordem das etapas. Sem situação, traz só os abertos, como a tela de Negócios. O campo valorPotencial é o ${AVISO_RAP}`,
       inputSchema: p.listarNegociosParams,
       annotations: { readOnlyHint: true },
     },
@@ -513,7 +496,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     "ver_negocio",
     {
       title: "Ver negócio",
-      description: `Um negócio inteiro: produtos e cobranças, valores, contato, tarefas em aberto, propostas, campos da etapa, anexos (só o nome e o tipo) e por onde ele passou no funil. O campo rap é a ${AVISO_RAP} O campo fap repete a rap e está obsoleto.`,
+      description: `Um negócio inteiro: equipamentos e cobranças, valores, contato, tarefas em aberto, campos da etapa, anexos (só o nome e o tipo) e por onde ele passou no funil. O campo valorPotencial é o ${AVISO_RAP}`,
       inputSchema: p.verNegocioParams,
       annotations: { readOnlyHint: true },
     },
@@ -522,16 +505,14 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
       if (detalhe.situacao === "erro") return responderErro(ERRO_CONSULTA);
       if (!detalhe.dados) return naoEncontrado("Negócio");
 
-      const { negocio, itens, historico, valoresDoCatalogo, premissas, politica } =
-        detalhe.dados;
+      const { negocio, itens, historico, valoresDoCatalogo } = detalhe.dados;
 
-      const [tarefas, campos, arquivos, propostas] = await Promise.all([
+      const [tarefas, campos, arquivos] = await Promise.all([
         tarefasDoNegocio(id, supabase),
         valoresExibidos(id, supabase),
         // Sem campos para preencher: aqui só interessam os anexos, que a
         // consulta traz do negócio inteiro, não de um campo só.
         valoresDoNegocio(id, [], supabase),
-        propostasDoNegocio(id, supabase),
       ]);
 
       return responder(
@@ -563,42 +544,8 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
             unico: dinheiro(negocio.valor_setup),
             mensal: dinheiro(negocio.valor_mensal),
             anual: dinheiro(negocio.valor_anual),
-            rap: dinheiro(negocio.rap),
-            // A quebra só existe na linha molPay; fora dela o cliente é tudo.
-            rapCliente: politica ? dinheiro(negocio.rap_cliente) : null,
-            rapAdquirente: politica ? dinheiro(negocio.rap_adquirente) : null,
-            calculo: politica ? "Política comercial molPay" : "Padrão",
-            fap: dinheiro(negocio.rap),
+            valorPotencial: dinheiro(negocio.rap),
           }),
-          /*
-            As premissas de TPV, base do depreciador da RAP molPay. Só
-            aparecem no negócio que calcula pela política: fora dela não há
-            TPV nem adquirente (30/10/2026).
-          */
-          premissas: politica
-            ? limpar({
-                revendasCarteira: premissas?.revendas_carteira ?? null,
-                ticketMedioMensal: dinheiro(premissas?.ticket_medio_mensal),
-                // Sem número informado vale o padrão da linha: dizer qual é
-                // evita o Claude ler o vazio como zero.
-                pctSplitado: premissas?.pct_splitado ?? null,
-                pctSplitadoPadrao:
-                  premissas?.pct_splitado == null ? politica.pct_splitado_padrao : null,
-                pctAdesao: premissas?.pct_adesao ?? null,
-                pctAdesaoPadraoDaLinha:
-                  premissas?.pct_adesao == null ? politica.adesao_padrao_pct : null,
-                mesesRampa: premissas?.meses_rampa ?? null,
-                mesesRampaPadraoDaLinha:
-                  premissas?.meses_rampa == null ? politica.rampa_padrao_meses : null,
-                origem: rotulo.origemDaPremissa(premissas?.origem),
-                observacao: premissas?.observacao ?? null,
-              })
-            : null,
-          /*
-            Os avisos da política, como o banco os escreveu. Não bloqueiam
-            nada: o que eles exigem é a aprovação da proposta, que já existe.
-          */
-          avisosDaPolitica: negocio.rap_alertas ?? [],
           produtos: itens.map((item) =>
             limpar({
               id: item.id,
@@ -619,15 +566,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
             }),
           ),
           tarefasAbertas: tarefas.abertas.map((t) => resumoDeTarefa(t)),
-          propostas: propostas.map((pr) =>
-            limpar({
-              id: pr.id,
-              numero: pr.numero_versao ?? pr.numero,
-              titulo: pr.titulo,
-              status: rotulo.statusProposta(pr.status),
-              criadoEm: dataHora(pr.criado_em),
-            }),
-          ),
           camposDaEtapa: campos
             .filter((c) => c.campo_ativo !== false)
             .map((c) =>
@@ -820,7 +758,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     },
     async ({ apenasMinhas, pessoa }) => {
       const permissoes = await buscarPermissoes(supabase);
-      const aprova = podeAprovarPropostas(permissoes);
       const veTarefas = podeVer(permissoes, "tarefas");
       const veNegocios = podeVer(permissoes, "negocios");
       const veSequencias = podeVer(permissoes, "sequencias");
@@ -834,7 +771,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
       const visao = lerVisaoDoDia(pessoa, permissoes.superAdmin);
       const responsavel = responsavelDaVisao(visao, userId);
 
-      const [recados, tarefas, atencao, aguardando, respostas] = await Promise.all([
+      const [recados, tarefas, atencao, respostas] = await Promise.all([
         recadosVigentes(supabase),
         veTarefas
           ? tarefasDeHoje(
@@ -846,9 +783,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
         veNegocios
           ? negociosQuePedemAtencao(responsavel, supabase)
           : Promise.resolve(null),
-        // O aviso de propostas é de quem pode aprovar (ADM-36, seção 8, e
-        // ADM-64). O MCP repete a regra da tela, não a contorna.
-        aprova ? propostasAguardandoAprovacao(supabase) : Promise.resolve(0),
         veSequencias ? contarRespostasPendentes(supabase) : Promise.resolve(0),
       ]);
 
@@ -914,7 +848,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
             : null,
           esperandoEmOutrasAreas: limpar({
             contatosQueResponderam: veSequencias ? respostas || null : null,
-            propostasParaAprovar: aprova ? aguardando || null : null,
           }),
           // Por último, como na tela: é informação de apoio, não o que
           // decide o próximo passo de hoje.
@@ -1011,208 +944,6 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
               quando: dataHora(r.ocorrido_em),
             }),
           ),
-        }),
-      );
-    },
-  );
-
-  /* --------------------------------------------------------- Propostas */
-
-  server.registerTool(
-    "listar_propostas",
-    {
-      title: "Listar propostas",
-      description:
-        "As propostas, da mais recente para a mais antiga, só a versão atual de cada número.",
-      inputSchema: p.listarPropostasParams,
-      annotations: { readOnlyHint: true },
-    },
-    async ({ status, limite }) => {
-      const pagina = await paginar(
-        (n) =>
-          listarPropostas(
-            { ...FILTROS_PROPOSTAS_PADRAO, status: status ?? [], pagina: n },
-            userId,
-            supabase,
-          ),
-        limite,
-      );
-      if (!pagina) return responderErro(ERRO_CONSULTA);
-
-      return responder({
-        ...resumoDaLista(pagina, pagina.linhas.length),
-        propostas: pagina.linhas.map((pr) =>
-          limpar({
-            id: pr.id,
-            numero: pr.numero_versao ?? pr.numero,
-            titulo: pr.titulo,
-            cliente: pr.cliente_nome,
-            negocioId: pr.negocio_id,
-            status: rotulo.statusProposta(pr.status),
-            formato: rotulo.formatoProposta(pr.formato),
-            totalUnico: dinheiro(pr.total_unico),
-            totalMensal: dinheiro(pr.total_mensal),
-            validade: data(pr.validade),
-            vencida: simNao(pr.vencida),
-            criadoEm: dataHora(pr.criado_em),
-            criadoPor: pr.criado_por_nome,
-          }),
-        ),
-      });
-    },
-  );
-
-  /* ----------------------------------------------- Simulação da RAP */
-
-  /*
-    Os doze meses da Receita Anual Potencial molPay, SEM gravar nada.
-
-    É a mesma função que o popup "Como chegamos na RAP" chama, e quem calcula
-    é o banco. As premissas que vierem aqui valem só para esta resposta: o
-    que não vier usa o que está gravado no negócio e, na falta, o padrão da
-    linha.
-  */
-  server.registerTool(
-    "simular_rap",
-    {
-      title: "Simular a RAP do negócio",
-      description: `Os doze meses da Receita Anual Potencial de um negócio molPay, mês a mês: revendas aderidas, TPV, faixa (Piloto, Ativo ou Escala), único, mensalidade, abatimento do setup, receita do cliente e comissão do adquirente. NÃO grava nada: para gravar, use atualizar_premissas_negocio. Negócio que não é molPay devolve lista vazia. A RAP e a comissão do adquirente são a ${AVISO_RAP}`,
-      inputSchema: p.simularRapParams,
-      annotations: { readOnlyHint: true },
-    },
-    async (entrada) => {
-      const detalhe = await buscarNegocio(entrada.negocio, supabase);
-      if (detalhe.situacao === "erro") return responderErro(ERRO_CONSULTA);
-      if (!detalhe.dados) return naoEncontrado("Negócio");
-
-      const { politica } = detalhe.dados;
-      if (!politica) {
-        return responder({
-          molpay: "nao",
-          meses: [],
-          resumo:
-            "Este negócio não tem produto de linha molPay, então não há política comercial para simular.",
-        });
-      }
-
-      const meses = await simularRap(
-        entrada.negocio,
-        premissasDoPedido(entrada),
-        supabase,
-      );
-      const totais = totaisDaSimulacao(meses);
-
-      return responder({
-        molpay: "sim",
-        meses: meses.map((m) =>
-          limpar({
-            mes: m.mes,
-            revendasAderidas: m.revendas_aderidas,
-            tpvTotal: dinheiro(m.tpv_total),
-            tpvSplitado: dinheiro(m.tpv_splitado),
-            faixa: rotulo.faixaDoMes(m.faixa),
-            unico: dinheiro(m.unico),
-            anual: dinheiro(m.anual),
-            mensalidade: dinheiro(m.mensalidade),
-            abatimentoDoSetup: dinheiro(m.abatimento),
-            receitaDoCliente: dinheiro(m.receita_cliente),
-            comissaoDoAdquirente: dinheiro(m.comissao_adquirente),
-            totalDoMes: dinheiro(m.total_mes),
-          }),
-        ),
-        totais: {
-          cliente: dinheiro(totais.cliente),
-          adquirente: dinheiro(totais.adquirente),
-          rap: dinheiro(totais.rap),
-        },
-        /*
-          Os padrões da política que entraram nesta simulação, para o Claude
-          não ler premissa vazia como zero. Só aparecem quando o campo não
-          veio no pedido nem está gravado no negócio.
-        */
-        padroesDaPolitica: limpar({
-          pctSplitadoPadrao:
-            entrada.pctSplitado == null && detalhe.dados.premissas?.pct_splitado == null
-              ? politica.pct_splitado_padrao
-              : null,
-          pctAdesaoPadrao:
-            entrada.pctAdesao == null && detalhe.dados.premissas?.pct_adesao == null
-              ? politica.adesao_padrao_pct
-              : null,
-          mesesRampaPadrao:
-            entrada.mesesRampa == null && detalhe.dados.premissas?.meses_rampa == null
-              ? politica.rampa_padrao_meses
-              : null,
-        }),
-        conta: contaDaComissao(politica),
-      });
-    },
-  );
-
-  server.registerTool(
-    "ver_proposta",
-    {
-      title: "Ver proposta",
-      description:
-        "Uma proposta com os itens, as cobranças e as condições. Devolve os dados, nunca o arquivo PDF. Em avisosDaPolitica vêm os avisos da política comercial gravados no envio para aprovação. A RAP e a comissão do adquirente não saem aqui: são internas e não entram em material de cliente.",
-      inputSchema: p.verPropostaParams,
-      annotations: { readOnlyHint: true },
-    },
-    async ({ id }) => {
-      const detalhe = await buscarProposta(id, supabase);
-      if (detalhe.situacao === "erro") return responderErro(ERRO_CONSULTA);
-      if (!detalhe.dados) return naoEncontrado("Proposta");
-
-      const { proposta, textos, itens, alertasDaProposta } = detalhe.dados;
-
-      return responder(
-        limpar({
-          id: proposta.id,
-          numero: proposta.numero_versao ?? proposta.numero,
-          versao: proposta.versao,
-          versaoAtual: simNao(proposta.versao_atual),
-          titulo: proposta.titulo,
-          status: rotulo.statusProposta(proposta.status),
-          formato: rotulo.formatoProposta(proposta.formato),
-          cliente: proposta.cliente_nome,
-          contato: proposta.contato_nome,
-          contatoEmail: textos.contato_email,
-          negocio: proposta.negocio_id
-            ? { id: proposta.negocio_id, titulo: proposta.negocio_titulo }
-            : null,
-          validade: data(proposta.validade),
-          vencida: simNao(proposta.vencida),
-          criadoEm: dataHora(proposta.criado_em),
-          criadoPor: proposta.criado_por_nome,
-          enviadoEm: dataHora(proposta.enviado_em),
-          totais: {
-            unico: dinheiro(proposta.total_unico),
-            mensal: dinheiro(proposta.total_mensal),
-            // A cobrança de faixa Escala fica FORA do mensal: ela só passa a
-            // valer quando o cliente chega à Escala (30/10/2026).
-            anual: dinheiro(proposta.total_anual),
-          },
-          /*
-            O retrato dos avisos de política, gravado quando a proposta foi
-            para aprovação. É o que quem aprova leu, e não muda se o negócio
-            mudar depois.
-          */
-          avisosDaPolitica: alertasDaProposta,
-          itens: itens.map((item) =>
-            limpar({
-              nome: item.nome,
-              linha: item.linha_nome,
-              quantidade: item.quantidade,
-              texto: item.texto_proposta,
-              incluso: item.incluso,
-              condicoes: item.condicoes,
-              cobrancas: item.cobrancas.map((c) =>
-                limpar({ resumo: resumoDaCobranca(c), valor: dinheiro(c.valor) }),
-              ),
-            }),
-          ),
-          condicoesGerais: textos.condicoes_gerais,
-          observacoesInternas: textos.observacoes,
         }),
       );
     },
@@ -1480,8 +1211,7 @@ function resumoDeNegocio(n: LinhaDeNegocio) {
     produtos: n.produtos,
     unico: dinheiro(n.valor_setup),
     mensal: dinheiro(n.valor_mensal),
-    rap: dinheiro(n.rap),
-    fap: dinheiro(n.rap),
+    valorPotencial: dinheiro(n.rap),
     previsaoFechamento: data(n.previsao_fechamento),
     proximaTarefa: n.proxima_tarefa_titulo,
     proximaTarefaEm: dataHora(n.proxima_tarefa_em),
@@ -1550,7 +1280,7 @@ function criteriosEmTexto(lista: {
   if ((lista.lotes ?? []).length) partes.push(`lote ${lista.lotes.join(" ou ")}`);
   const qualidades = (lista.qualidades ?? []).map((v) => rotulo.qualidadeEmail(v));
   if (qualidades.length) partes.push(`e-mail ${qualidades.join(" ou ")}`);
-  if (lista.score_minimo != null) partes.push(`score molPay ${lista.score_minimo} ou mais`);
+  if (lista.score_minimo != null) partes.push(`score ${lista.score_minimo} ou mais`);
 
   return `Entra quem bate em todos: ${partes.join("; ")}.`;
 }

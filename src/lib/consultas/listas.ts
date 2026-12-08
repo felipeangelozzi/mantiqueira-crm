@@ -49,7 +49,7 @@ export interface ContatoDaLista {
   segmento: string | null;
   lote: string | null;
   qualidade_email: string;
-  score_molpay: number | null;
+  score_total: number | null;
   origem: "filtro" | "manual";
 }
 
@@ -317,7 +317,7 @@ async function contatosDaLista(
   const { data, error: erroContatos } = await supabase
     .from("contatos")
     .select(
-      "id, nome, sobrenome, email, cargo, qualidade_email, empresas(nome, segmento, lote, score_molpay)",
+      "id, nome, sobrenome, email, cargo, qualidade_email, empresas(nome, segmento, lote, score_total)",
     )
     .in("id", ids);
 
@@ -337,7 +337,7 @@ async function contatosDaLista(
       nome: string;
       segmento: string | null;
       lote: string | null;
-      score_molpay: number | null;
+      score_total: number | null;
     } | null;
   };
 
@@ -350,7 +350,7 @@ async function contatosDaLista(
     segmento: c.empresas?.segmento ?? null,
     lote: grupoDoLote(c.empresas?.lote),
     qualidade_email: c.qualidade_email,
-    score_molpay: c.empresas?.score_molpay ?? null,
+    score_total: c.empresas?.score_total ?? null,
     origem: origens.get(c.id) ?? "filtro",
   }));
 }
@@ -376,8 +376,8 @@ function aplicarFiltrosDaPrevia(
   filtradas.sort((a, b) => {
     if (f.ordem === "score") {
       // Sem score vai para o fim nos dois sentidos.
-      const x = a.score_molpay ?? -1;
-      const y = b.score_molpay ?? -1;
+      const x = a.score_total ?? -1;
+      const y = b.score_total ?? -1;
       if (x !== y) return sinal * (x - y);
       return a.nome.localeCompare(b.nome, "pt-BR");
     }
@@ -542,7 +542,7 @@ export async function buscarContatosParaLista(
       segmento: null,
       lote: null,
       qualidade_email: c.qualidade_email ?? "nao_avaliado",
-      score_molpay: null,
+      score_total: null,
       origem: "manual" as const,
     }));
   } catch (erro) {

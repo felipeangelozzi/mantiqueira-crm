@@ -6,7 +6,6 @@ import {
   buscarEmpresasParams,
   hojeParams,
   listarNegociosParams,
-  listarPropostasParams,
   listarTarefasParams,
   verNegocioParams,
 } from "../mcp/parametros.ts";
@@ -116,11 +115,6 @@ test("listar_tarefas aceita as chaves cadastradas em tarefa_tipos", () => {
   // Desde 19/11/2026 a lista mora no banco: o MCP não fecha a lista no código.
   assert.equal(listarTarefasParams.safeParse({ tipo: ["ligacao", "visita"] }).success, true);
   assert.equal(listarTarefasParams.safeParse({ tipo: [""] }).success, false);
-});
-
-test("listar_propostas só aceita status do fluxo da proposta", () => {
-  assert.equal(listarPropostasParams.safeParse({ status: ["aceita"] }).success, true);
-  assert.equal(listarPropostasParams.safeParse({ status: ["pendente"] }).success, false);
 });
 
 test("hoje abre em 'só as minhas', como a tela Hoje", () => {

@@ -130,7 +130,7 @@ export async function PreviaDaLista({
                       <EmailQualityBadge qualidade={c.qualidade_email as QualidadeEmail} />
                     </div>
                     <div>
-                      <BarraScore score={c.score_molpay} />
+                      <BarraScore score={c.score_total} />
                     </div>
                     <div>
                       <Tag variante={c.origem === "manual" ? "padrao" : "contorno"}>
@@ -156,7 +156,7 @@ export async function PreviaDaLista({
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-semibold">{c.nome}</span>
                     <span className="flex-none text-sm font-semibold tabular-nums text-texto-2">
-                      {c.score_molpay ?? "—"}
+                      {c.score_total ?? "—"}
                     </span>
                   </div>
                   <span className="text-[12.5px] text-texto-suave">

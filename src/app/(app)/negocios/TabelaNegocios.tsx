@@ -28,13 +28,12 @@ import {
 } from "@/lib/rotulos";
 
 /**
- * Mesmas colunas do artboard de consulta, adaptadas ao negócio. Desde a
- * ADM-39 entram Anual e a Receita Anual Potencial (RAP), que é o valor
- * principal. Desde 30/10/2026 a RAP vem quebrada em cliente e adquirente.
- * Na tabela o indicador cabe como sigla, com a explicação na dica.
+ * Mesmas colunas do artboard de consulta, adaptadas ao negócio. O valor
+ * principal é o valor potencial (coluna `rap` no banco), a soma dos
+ * equipamentos; a explicação fica na dica.
  */
 const COLUNAS =
-  "grid-cols-[1.8fr_1fr_120px_1.2fr_1fr_140px_120px_120px_110px_110px_110px_105px_80px_1.1fr] gap-4";
+  "grid-cols-[1.8fr_1fr_120px_1.2fr_1fr_140px_110px_110px_110px_105px_80px_1.1fr] gap-4";
 
 export async function TabelaNegocios({
   filtros,
@@ -150,11 +149,6 @@ export async function TabelaNegocios({
                 <p className="m-0">{EXPLICACAO_RAP.padrao}</p>
               </Explicacao>
             </div>
-            {/* A quebra da RAP sai sempre, inclusive na linha padrão, onde
-                cliente é a RAP inteira e adquirente é zero: coluna que some
-                quebra ordenação, link e leitura de planilha. */}
-            <div>{ROTULO_VALOR.rapCliente}</div>
-            <div>{ROTULO_VALOR.rapAdquirente}</div>
             <div>
               <ColunaOrdenavel
                 chave="setup"
@@ -236,12 +230,6 @@ export async function TabelaNegocios({
               <div className="truncate text-texto-2">{n.responsavel_nome ?? "—"}</div>
               <div className="whitespace-nowrap font-semibold tabular-nums text-texto">
                 {formatarMoeda(n.rap)}
-              </div>
-              <div className="whitespace-nowrap tabular-nums text-texto-2">
-                {formatarMoeda(n.rap_cliente)}
-              </div>
-              <div className="whitespace-nowrap tabular-nums text-texto-2">
-                {formatarMoeda(n.rap_adquirente)}
               </div>
               <div className="whitespace-nowrap tabular-nums text-texto-2">
                 {formatarMoeda(n.valor_setup)}

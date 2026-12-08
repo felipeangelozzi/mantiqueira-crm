@@ -102,7 +102,7 @@ export const FILTROS_EMPRESAS_PADRAO: FiltrosEmpresas = {
   scoreMin: null,
   scoreMax: null,
   pagina: 1,
-  // Padrão: score molPay decrescente, nulos por último, depois nome.
+  // Padrão: score decrescente, nulos por último, depois nome.
   ordem: "score",
   decrescente: true,
 };

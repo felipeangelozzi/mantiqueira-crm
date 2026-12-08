@@ -18,7 +18,6 @@ import { formatarMoeda } from "@/lib/dinheiro";
 import {
   SITUACAO_TAREFA,
   DICA_RAP,
-  SIGLA_RAP,
   situacaoDaTarefa,
 } from "@/lib/rotulos";
 import {
@@ -652,7 +651,7 @@ export function ItemDeTarefa({
           {/* O valor que aparece é o mesmo que manda na ordem da lista. */}
           {comNegocio ? (
             <span title={DICA_RAP}>
-              {` · ${formatarMoeda(tarefa.rap)} de ${SIGLA_RAP}`}
+              {` · ${formatarMoeda(tarefa.rap)} potencial`}
             </span>
           ) : null}
         </span>

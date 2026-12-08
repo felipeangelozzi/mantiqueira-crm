@@ -7,7 +7,6 @@ import { cn } from "@/lib/cn";
 import { lerMoeda } from "@/lib/dinheiro";
 import { problemasDosCampos, type CampoDaEtapa } from "@/lib/campos";
 import { tomDaNatureza } from "@/lib/rotulos";
-import { produtosDaComposicao } from "@/lib/molpay";
 import type {
   Etapa,
   Funil,
@@ -67,12 +66,6 @@ export interface FormularioNegocioProps {
   produtos: Produto[];
   /** Produtos ativos ainda sem cobrança: entram com aviso, não escondidos. */
   produtosSemCobranca?: string[];
-  /**
-   * Ids das linhas que calculam pela política molPay. Dentro delas a
-   * composição tem regra: o Completo vem primeiro e os adicionais só
-   * aparecem depois do produto base (30/10/2026).
-   */
-  linhasMolpay?: string[];
   motivos: MotivoPerda[];
   responsaveis: { id: string; nome: string }[];
   meuId: string | null;
@@ -94,7 +87,6 @@ export function FormularioNegocio({
   etapas,
   produtos,
   produtosSemCobranca,
-  linhasMolpay,
   motivos,
   responsaveis,
   meuId,
@@ -121,7 +113,6 @@ export function FormularioNegocio({
           etapas={etapas}
           produtos={produtos}
           produtosSemCobranca={produtosSemCobranca}
-          linhasMolpay={linhasMolpay}
           motivos={motivos}
           responsaveis={responsaveis}
           meuId={meuId}
@@ -138,7 +129,6 @@ function Dialogo({
   etapas,
   produtos,
   produtosSemCobranca = [],
-  linhasMolpay = [],
   motivos,
   responsaveis,
   meuId,
@@ -234,29 +224,7 @@ function Dialogo({
   const motivoEscolhido = motivos.find((m) => m.id === motivoId);
 
   const semCobranca = new Set(produtosSemCobranca);
-  const molpay = new Set(linhasMolpay);
-
-  /*
-    A composição que a política molPay recomenda (30/10/2026).
-
-    O Completo vem primeiro, marcado como Recomendado, e Marketplace e
-    Contratos só aparecem depois que o negócio já tem o Programa de Mercado
-    ou o Completo: eles são adicionais dele. Esconder cedo é melhor do que
-    deixar escolher e avisar depois (heurística 5).
-
-    O aviso do banco (`alertas_negocio`) continua cobrindo o que escapar,
-    inclusive o que entrou por outro caminho.
-  */
-  const escolhidos = itens.map((i) => i.produtoId);
-  const oferecidos = produtosDaComposicao(
-    produtos.map((p) => ({
-      id: p.id,
-      nome: p.nome,
-      papel: p.papel,
-      molpay: !!p.linha_negocio_id && molpay.has(p.linha_negocio_id),
-    })),
-    escolhidos,
-  );
+  const oferecidos = produtos;
 
   function adicionarProduto() {
     const primeiro = oferecidos[0];
@@ -396,7 +364,7 @@ function Dialogo({
             rotulo="Título"
             value={titulo}
             onChange={(e) => setTitulo(e.target.value)}
-            placeholder="molPay para a Rede Alfa"
+            placeholder="Laser para a Clínica Bela"
             autoFocus
           />
 
@@ -509,7 +477,6 @@ function Dialogo({
                         {oferecidos.map((p) => (
                           <option key={p.id} value={p.id}>
                             {p.nome}
-                            {p.recomendado ? " · Recomendado" : ""}
                           </option>
                         ))}
                       </select>

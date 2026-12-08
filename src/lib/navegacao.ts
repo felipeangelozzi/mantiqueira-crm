@@ -6,11 +6,12 @@ import {
   Megaphone,
   Building2,
   CircleCheckBig,
-  FileText,
   House,
   Inbox,
   KanbanSquare,
   ListFilter,
+  Map as IconeMapa,
+  ScanSearch,
   Plug,
   Send,
   Smartphone,
@@ -109,17 +110,24 @@ export const GRUPOS: GrupoMenu[] = [
         icone: CircleCheckBig,
         sinonimos: ["follow-up", "atividades", "pendencias", "proximo passo"],
       },
-      {
-        href: "/propostas",
-        rotulo: "Propostas",
-        icone: FileText,
-        sinonimos: ["orcamento", "cotacao", "proposta comercial"],
-      },
     ],
   },
   {
     titulo: "Prospecção",
     itens: [
+      {
+        href: "/empresas/raspagem",
+        rotulo: "Raspagem",
+        icone: ScanSearch,
+        semCelular: true,
+        sinonimos: ["outscraper", "google maps", "importar", "datlo", "base", "captar"],
+      },
+      {
+        href: "/empresas/regiao",
+        rotulo: "Região",
+        icone: IconeMapa,
+        sinonimos: ["mapa", "cidades", "territorio", "atuacao", "geografia"],
+      },
       {
         href: "/sequencias",
         rotulo: "Sequências",
@@ -190,8 +198,19 @@ export const COLUNAS_BARRA_INFERIOR = MENU_CELULAR.length + 1;
 
 /** Marca o item do menu que corresponde à rota atual. */
 export function ehRotaAtiva(href: string, caminho: string) {
+  if (!casaComRota(href, caminho)) return false;
+  // Região e Raspagem moram dentro de /empresas: quando um item mais
+  // específico casa com a rota, só ele fica marcado.
+  return !TODOS_OS_HREFS.some(
+    (outro) => outro.length > href.length && casaComRota(outro, caminho),
+  );
+}
+
+function casaComRota(href: string, caminho: string) {
   return caminho === href || caminho.startsWith(`${href}/`);
 }
+
+const TODOS_OS_HREFS = [...GRUPOS.flatMap((g) => g.itens.map((i) => i.href)), CONFIGURACOES.href];
 
 /* ------------------------------------------------------ Busca de páginas */
 

@@ -176,7 +176,7 @@ export function CartaoEtapa({
                 ref={assuntoRef}
                 type="text"
                 value={etapa.assunto}
-                placeholder="quem financia a sua revenda?"
+                placeholder="já pensou em ter um laser próprio?"
                 onChange={(e) => aoMudar({ assunto: e.target.value })}
                 className="h-[38px] rounded-controle border border-linha bg-fundo px-3 text-sm font-normal text-texto outline-none placeholder:text-texto-suave focus-visible:outline-2 focus-visible:outline-acento focus-visible:outline-offset-2"
               />
