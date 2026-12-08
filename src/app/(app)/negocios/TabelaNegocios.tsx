@@ -79,7 +79,7 @@ export async function TabelaNegocios({
             titulo="Nenhum negócio com esses filtros"
             texto="Tente um termo mais curto ou tire algum filtro."
             acao={
-              <Button href={`/negocios${queryDeNegocios({ ...filtros, busca: "", etapa: [], natureza: [], responsavel: [], produto: [], previsaoDe: "", previsaoAte: "", semTarefa: false, campo: "", campoValor: "", situacao: "abertos", pagina: 1 })}`} variante="fantasma">
+              <Button href={`/negocios${queryDeNegocios({ ...filtros, busca: "", etapa: [], natureza: [], responsavel: [], produto: [], previsaoDe: "", previsaoAte: "", semTarefa: false, regiao: [], cidade: [], grupo: [], campo: "", campoValor: "", situacao: "abertos", pagina: 1 })}`} variante="fantasma">
                 Limpar filtros
               </Button>
             }

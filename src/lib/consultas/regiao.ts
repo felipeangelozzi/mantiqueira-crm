@@ -1,6 +1,6 @@
 import "server-only";
 import { resolverCliente, type FonteDoCliente } from "./cliente";
-import { registrarFalha } from "@/lib/registro";
+import { ehSinalDoNext, registrarFalha } from "@/lib/registro";
 import { coordenadaValida, ehGrupo, type PontoDaRegiao } from "@/lib/regiao";
 
 export type Resultado<T> = { situacao: "erro" } | { situacao: "ok"; dados: T };
@@ -79,6 +79,7 @@ export async function listarPontosDaRegiao(
       },
     };
   } catch (erro) {
+    if (ehSinalDoNext(erro)) throw erro;
     registrarFalha("listarPontosDaRegiao", erro);
     return { situacao: "erro" };
   }

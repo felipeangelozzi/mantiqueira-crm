@@ -84,6 +84,20 @@ export const listarNegociosParams = z.object({
     .enum(["abertos", "fechados", "todos"])
     .default("abertos")
     .describe("Abertos é o padrão, como na tela de Negócios."),
+  regiao: z
+    .array(z.string().min(1).max(80))
+    .max(20)
+    .optional()
+    .describe("Microrregiões da carteira, pelo nome (ex.: Pouso Alegre, Poços de Caldas). Viram a lista das cidades delas."),
+  cidade: z
+    .array(z.string().min(3).max(80))
+    .max(50)
+    .optional()
+    .describe('Cidades da clínica no formato "Cidade, UF" (ex.: "Limeira, SP").'),
+  grupo: z
+    .array(z.enum(["A", "B", "C", "sem"]))
+    .optional()
+    .describe("Grupo da clínica. Comece pelo A."),
   limite,
 });
 
