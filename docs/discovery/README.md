@@ -18,5 +18,6 @@ Dúvidas de regra durante o desenvolvimento: consulte o agente `product-owner`.
 | A nova tela Hoje | tela-hoje.md | ADM-66 | aprovado | 21/10/2026 |
 | Política comercial molPay e RAP | politica-molpay-rap.md | — | aprovado | 30/10/2026 |
 | Google Tarefas | google-tarefas.md | ADM-38 / ADM-76 | aprovado | 30/11/2026 |
+| Calendário de mídias | calendario-midias.md | — | aprovado | 08/12/2026 |
 
 Todo discovery novo acrescenta uma linha neste índice.

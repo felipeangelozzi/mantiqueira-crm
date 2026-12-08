@@ -14,6 +14,204 @@ export type Database = {
   }
   public: {
     Tables: {
+      midia_canais: {
+        Row: {
+          ativo: boolean
+          checklist: string[]
+          cor: string
+          criado_em: string
+          criado_por: string | null
+          id: string
+          nome: string
+          ordem: number
+          rotacao_pilares: string[]
+        }
+        Insert: {
+          ativo?: boolean
+          checklist?: string[]
+          cor?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          nome: string
+          ordem?: number
+          rotacao_pilares?: string[]
+        }
+        Update: {
+          ativo?: boolean
+          checklist?: string[]
+          cor?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          nome?: string
+          ordem?: number
+          rotacao_pilares?: string[]
+        }
+        Relationships: []
+      }
+      midia_metas: {
+        Row: {
+          ativo: boolean
+          canal_id: string
+          dias_semana: number[]
+          formato: string
+          hora: string
+          id: string
+          por_semana: number
+          segue_rotacao: boolean
+        }
+        Insert: {
+          ativo?: boolean
+          canal_id: string
+          dias_semana?: number[]
+          formato: string
+          hora?: string
+          id?: string
+          por_semana: number
+          segue_rotacao?: boolean
+        }
+        Update: {
+          ativo?: boolean
+          canal_id?: string
+          dias_semana?: number[]
+          formato?: string
+          hora?: string
+          id?: string
+          por_semana?: number
+          segue_rotacao?: boolean
+        }
+        Relationships: []
+      }
+      midia_pautas: {
+        Row: {
+          alcance: number | null
+          ativo: boolean
+          atualizado_em: string
+          atualizado_via: string
+          canal_id: string
+          checklist_feito: string[]
+          comentarios: number | null
+          compartilhamentos: number | null
+          conversas: number | null
+          criado_em: string
+          criado_por: string | null
+          criado_via: string
+          curtidas: number | null
+          etapa: string
+          formato: string
+          id: string
+          legenda: string | null
+          link_arquivos: string | null
+          link_publicado: string | null
+          metricas_em: string | null
+          pilar_id: string | null
+          publicado_em: string | null
+          publicar_em: string | null
+          responsavel_id: string | null
+          roteiro: string | null
+          salvamentos: number | null
+          seguidores: number | null
+          titulo: string
+        }
+        Insert: {
+          alcance?: number | null
+          ativo?: boolean
+          atualizado_em?: string
+          atualizado_via?: string
+          canal_id: string
+          checklist_feito?: string[]
+          comentarios?: number | null
+          compartilhamentos?: number | null
+          conversas?: number | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_via?: string
+          curtidas?: number | null
+          etapa?: string
+          formato: string
+          id?: string
+          legenda?: string | null
+          link_arquivos?: string | null
+          link_publicado?: string | null
+          metricas_em?: string | null
+          pilar_id?: string | null
+          publicado_em?: string | null
+          publicar_em?: string | null
+          responsavel_id?: string | null
+          roteiro?: string | null
+          salvamentos?: number | null
+          seguidores?: number | null
+          titulo: string
+        }
+        Update: {
+          alcance?: number | null
+          ativo?: boolean
+          atualizado_em?: string
+          atualizado_via?: string
+          canal_id?: string
+          checklist_feito?: string[]
+          comentarios?: number | null
+          compartilhamentos?: number | null
+          conversas?: number | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_via?: string
+          curtidas?: number | null
+          etapa?: string
+          formato?: string
+          id?: string
+          legenda?: string | null
+          link_arquivos?: string | null
+          link_publicado?: string | null
+          metricas_em?: string | null
+          pilar_id?: string | null
+          publicado_em?: string | null
+          publicar_em?: string | null
+          responsavel_id?: string | null
+          roteiro?: string | null
+          salvamentos?: number | null
+          seguidores?: number | null
+          titulo?: string
+        }
+        Relationships: []
+      }
+      midia_pilares: {
+        Row: {
+          ativo: boolean
+          cor: string
+          criado_em: string
+          criado_por: string | null
+          id: string
+          nome: string
+          ordem: number
+          pergunta: string | null
+          peso: number | null
+        }
+        Insert: {
+          ativo?: boolean
+          cor?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          nome: string
+          ordem?: number
+          pergunta?: string | null
+          peso?: number | null
+        }
+        Update: {
+          ativo?: boolean
+          cor?: string
+          criado_em?: string
+          criado_por?: string | null
+          id?: string
+          nome?: string
+          ordem?: number
+          pergunta?: string | null
+          peso?: number | null
+        }
+        Relationships: []
+      }
       raspagem_itens: {
         Row: {
           avaliacoes_google: number | null
@@ -2753,6 +2951,51 @@ export type Database = {
       }
     }
     Views: {
+      vw_midia_pautas: {
+        Row: {
+          alcance: number | null
+          ativo: boolean | null
+          atrasada: boolean | null
+          atualizado_em: string | null
+          atualizado_via: string | null
+          canal_cor: string | null
+          canal_id: string | null
+          canal_nome: string | null
+          checklist_feito: string[] | null
+          checklist_ok: number | null
+          checklist_total: number | null
+          comentarios: number | null
+          compartilhamentos: number | null
+          conversas: number | null
+          criado_em: string | null
+          criado_por: string | null
+          criado_via: string | null
+          curtidas: number | null
+          dia: string | null
+          etapa: string | null
+          fora_do_rodizio: boolean | null
+          formato: string | null
+          id: string | null
+          legenda: string | null
+          link_arquivos: string | null
+          link_publicado: string | null
+          metricas_em: string | null
+          pilar_anterior: string | null
+          pilar_cor: string | null
+          pilar_id: string | null
+          pilar_nome: string | null
+          publicado_em: string | null
+          publicar_em: string | null
+          responsavel_id: string | null
+          responsavel_nome: string | null
+          roteiro: string | null
+          salvamentos: number | null
+          seguidores: number | null
+          semana: string | null
+          titulo: string | null
+        }
+        Relationships: []
+      }
       vw_atividade_google: {
         Row: {
           atividade_id: string | null
@@ -3436,6 +3679,27 @@ export type Database = {
       }
     }
     Functions: {
+      midia_planejar: {
+        Args: { p_canal: string; p_fim: string; p_inicio: string; p_simular?: boolean }
+        Returns: number
+      }
+      midia_proximo_pilar: {
+        Args: { p_antes?: string | null; p_canal: string }
+        Returns: string
+      }
+      midia_ritmo: {
+        Args: { p_fim: string; p_inicio: string }
+        Returns: {
+          canal_id: string
+          canal_nome: string
+          falta: number
+          formato: string
+          meta: number
+          previstas: number
+          publicadas: number
+          semana: string
+        }[]
+      }
       importar_raspagem: {
         Args: { p_itens: string[]; p_raspagem: string }
         Returns: number

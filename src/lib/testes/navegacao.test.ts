@@ -16,10 +16,10 @@ import {
 
 /* ----------------------------------------------------- Grupos do menu */
 
-test("os grupos vêm na ordem combinada: Hoje, Cadastros, Comercial, Prospecção", () => {
+test("os grupos vêm na ordem combinada: Hoje, Cadastros, Comercial, Prospecção, Marketing", () => {
   assert.deepEqual(
     GRUPOS.map((g) => g.titulo),
-    [null, "Cadastros", "Comercial", "Prospecção"],
+    [null, "Cadastros", "Comercial", "Prospecção", "Marketing"],
   );
 });
 
@@ -273,7 +273,7 @@ test("agrupar junta na ordem em que os resultados chegaram", () => {
   const agrupado = agruparPaginas(buscarPaginas(""));
   assert.deepEqual(
     agrupado.map((g) => g.grupo),
-    ["Início", "Cadastros", "Comercial", "Prospecção", "Sistema"],
+    ["Início", "Cadastros", "Comercial", "Prospecção", "Marketing", "Sistema"],
   );
 });
 

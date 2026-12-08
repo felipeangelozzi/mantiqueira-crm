@@ -227,7 +227,7 @@ test("a busca respeita a área declarada e a marca de Super Admin", () => {
 
 /* -------------------------------------------------- Grupos e mínimos */
 
-test("os grupos da matriz cobrem as onze áreas, sem repetir", () => {
+test("os grupos da matriz cobrem todas as áreas, sem repetir", () => {
   const areas = GRUPOS_DE_AREAS.flatMap((g) => g.areas);
   assert.equal(areas.length, AREAS.length);
   assert.deepEqual([...areas].sort(), [...AREAS].sort());
