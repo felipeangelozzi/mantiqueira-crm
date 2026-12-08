@@ -10,17 +10,14 @@ import {
   ViaClaude,
 } from "@/components/ui";
 import { contextoApp } from "@/lib/contextoApp";
-import { podeEditar, podeEditarFunil } from "@/lib/permissoes";
 import {
   buscarNegocio,
   motivosAtivos,
   opcoesDeNegocios,
-  simularRap,
 } from "@/lib/consultas/negocios";
 import { feriadosProximos, tarefasDoNegocio } from "@/lib/consultas/tarefas";
 import { sincronizacaoDasTarefas } from "@/lib/consultas/googleTarefas";
 import { getTiposTarefa } from "@/lib/consultas/tiposTarefa";
-import { propostasDoNegocio } from "@/lib/consultas/propostas";
 import {
   camposDasEtapas,
   valoresDoNegocio,
@@ -32,16 +29,13 @@ import {
   EXPLICACAO_RAP,
   NATUREZA_ETAPA,
   ROTULO_VALOR,
-  SIGLA_RAP,
   rotuloDe,
   tomDaNatureza,
 } from "@/lib/rotulos";
 import { FormularioNegocio } from "../FormularioNegocio";
 import { MoverPara } from "./AcoesDoNegocio";
 import { BlocoCampos, type GrupoDeCampos } from "./BlocoCampos";
-import { BlocoPremissas } from "./BlocoPremissas";
 import { BlocoProdutos } from "./BlocoProdutos";
-import { BlocoPropostas } from "./BlocoPropostas";
 import { BlocoTarefas } from "./BlocoTarefas";
 
 export const metadata = { title: "Negócio · CRM Mantiqueira" };
@@ -68,13 +62,12 @@ export default async function PaginaNegocio({
 }) {
   const { id } = await params;
   const [
-    { envio, comErro, membro, permissoes },
+    { envio, comErro, membro },
     resultado,
     opcoes,
     motivos,
     tarefas,
     feriados,
-    propostas,
     tiposDeTarefa,
   ] = await Promise.all([
     contextoApp(),
@@ -83,7 +76,6 @@ export default async function PaginaNegocio({
     motivosAtivos(),
     tarefasDoNegocio(id),
     feriadosProximos(),
-    propostasDoNegocio(id),
     getTiposTarefa(),
   ]);
 
@@ -104,36 +96,12 @@ export default async function PaginaNegocio({
     );
   }
 
-  const { negocio, itens, historico, etapas, valoresDoCatalogo, premissas, politica } =
+  const { negocio, itens, historico, etapas, valoresDoCatalogo } =
     resultado.dados;
 
   // Estado no Google Tarefas das tarefas abertas (ADM-76), numa consulta só.
   const sincronizacao = await sincronizacaoDasTarefas(tarefas.abertas.map((t) => t.id));
 
-  /*
-    Negócio molPay: tem política comercial na linha de algum produto dele. É a
-    mesma pergunta que o banco faz em `recalcular_valores_negocio` para
-    decidir entre o cálculo padrão e o da política.
-
-    Só nele aparecem o bloco de premissas, a quebra da RAP e o popup da
-    memória de cálculo: fora da molPay não há piloto, faixa nem adquirente.
-  */
-  const ehMolpay = politica != null;
-
-  // Os doze meses como estão gravados hoje, para o popup abrir preenchido.
-  const simulacao = ehMolpay ? await simularRap(id) : [];
-
-  // Os avisos da política, do jeito que o banco escreveu. A tela nunca monta
-  // o texto de um aviso: ele muda quando a política muda (30/10/2026).
-  const avisos = negocio.rap_alertas ?? [];
-
-  /*
-    Gravar premissas é editar o negócio: vale a área Negócios cruzada com o
-    nível no funil dele (ADM-65). A trava de verdade é a policy de
-    `negocio_premissas`; isto só decide o que a tela oferece.
-  */
-  const podeEditarNegocios =
-    podeEditar(permissoes, "negocios") && podeEditarFunil(permissoes, negocio.funil_id);
 
   /*
    * Bloco Campos: as etapas por onde o negócio passou mais a atual, na ordem
@@ -213,7 +181,6 @@ export default async function PaginaNegocio({
                 etapas={opcoes.etapas}
                 produtos={opcoes.produtos}
                 produtosSemCobranca={opcoes.produtosSemCobranca}
-                linhasMolpay={opcoes.linhasMolpay}
                 motivos={motivos}
                 responsaveis={opcoes.responsaveis}
                 meuId={membro?.userId ?? null}
@@ -248,24 +215,6 @@ export default async function PaginaNegocio({
             em item ou cobrança. A tela nunca grava estes campos (ADM-39).
           */}
           {/*
-            Avisos da política comercial, antes dos números: eles explicam por
-            que o número é o que é. Não bloqueiam salvar nada; quem decide é
-            quem aprova a proposta (30/10/2026).
-          */}
-          {avisos.length ? (
-            <ul
-              className="m-0 flex list-none flex-col gap-1 rounded-card border border-atencao bg-atencao-fundo px-3.5 py-2.5 p-0"
-              aria-label="Avisos da política comercial"
-            >
-              {avisos.map((aviso) => (
-                <li key={aviso} className="text-[12.5px] text-atencao">
-                  {aviso}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          {/*
             No celular estes cinco números viravam uma pilha torta: o card da
             RAP tem borda e padding e ocupava uma linha inteira, e os outros
             quatro quebravam em 2+2 ou 1+2+1 conforme o tamanho do valor — a
@@ -284,29 +233,12 @@ export default async function PaginaNegocio({
                   explicação continua a um toque, e some de quem já sabe.
                 */}
                 <Explicacao titulo={ROTULO_VALOR.rap} largura={320}>
-                  <p className="m-0">
-                    {ehMolpay ? EXPLICACAO_RAP.molpay : EXPLICACAO_RAP.padrao}
-                  </p>
-                  {ehMolpay ? (
-                    <p className="m-0">
-                      O bloco <strong className="text-texto">Premissas de TPV</strong>,
-                      mais abaixo nesta página, mostra de onde sai o número e abre
-                      o <strong className="text-texto">Como chegamos na {SIGLA_RAP}</strong>,
-                      onde dá para simular os 12 meses.
-                    </p>
-                  ) : null}
+                  <p className="m-0">{EXPLICACAO_RAP.padrao}</p>
                 </Explicacao>
               </span>
               <span className="text-2xl font-semibold tabular-nums text-acento">
                 {formatarMoeda(negocio.rap)}
               </span>
-              {/* A quebra só existe na molPay: fora dela o cliente é tudo. */}
-              {ehMolpay ? (
-                <span className="text-[12px] tabular-nums text-acento">
-                  Cliente {formatarMoeda(negocio.rap_cliente)} · Adquirente{" "}
-                  {formatarMoeda(negocio.rap_adquirente)}
-                </span>
-              ) : null}
             </div>
             <div className="flex flex-col gap-1">
               <span className="t-rotulo text-texto-suave">
@@ -421,25 +353,6 @@ export default async function PaginaNegocio({
             itens={itens}
             valoresDoCatalogo={valoresDoCatalogo}
             rapGravada={negocio.rap ?? 0}
-            politica={politica}
-          />
-
-          {/* Premissas de TPV: só no negócio que calcula pela molPay. */}
-          {ehMolpay && politica ? (
-            <BlocoPremissas
-              negocioId={id}
-              negocioTitulo={negocio.titulo ?? "este negócio"}
-              politica={politica}
-              premissas={premissas}
-              simulacao={simulacao}
-              podeEditar={podeEditarNegocios}
-            />
-          ) : null}
-
-          <BlocoPropostas
-            negocioId={id}
-            propostas={propostas}
-            temProdutos={itens.length > 0}
           />
 
           <BlocoCampos

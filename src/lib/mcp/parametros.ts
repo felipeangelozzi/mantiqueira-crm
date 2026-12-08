@@ -4,11 +4,9 @@ import { SITUACOES_TAREFA } from "../filtros.ts";
 import {
   ESTAGIO_EMPRESA,
   ORIGEM_CONSENTIMENTO,
-  ORIGENS_PREMISSA,
   PAPEL_CONTATO,
   QUALIDADE_EMAIL,
   SEGMENTO_EMPRESA,
-  STATUS_PROPOSTAS,
 } from "../rotulos.ts";
 
 /**
@@ -163,18 +161,6 @@ export const painelSequenciasParams = z.object({
     .max(100)
     .default(20)
     .describe("Quantos itens da fila do dia detalhar. O resumo vem sempre inteiro."),
-});
-
-export const listarPropostasParams = z.object({
-  status: z
-    .array(z.enum(STATUS_PROPOSTAS))
-    .optional()
-    .describe("Sem nada, traz qualquer status."),
-  limite,
-});
-
-export const verPropostaParams = z.object({
-  id: id.describe("Id da proposta, como veio de listar_propostas."),
 });
 
 export const listarSequenciasParams = z.object({
@@ -371,7 +357,7 @@ export const criarEmpresaParams = z.object({
   site: texto(300).optional(),
   segmento: z.enum(Object.keys(SEGMENTO_EMPRESA) as [string, ...string[]]).optional(),
   lote: texto(120).optional(),
-  scoreMolpay: z.number().int().min(0).max(100).optional(),
+  score: z.number().int().min(0).max(100).optional(),
   faixaFaturamento: texto(120).optional(),
   estagio: z
     .enum(Object.keys(ESTAGIO_EMPRESA) as [string, ...string[]])
@@ -406,7 +392,7 @@ export const atualizarEmpresaParams = z.object({
   site: texto(300).optional(),
   segmento: z.enum(Object.keys(SEGMENTO_EMPRESA) as [string, ...string[]]).optional(),
   lote: texto(120).optional(),
-  scoreMolpay: z.number().int().min(0).max(100).optional(),
+  score: z.number().int().min(0).max(100).optional(),
   faixaFaturamento: texto(120).optional(),
   estagio: z.enum(Object.keys(ESTAGIO_EMPRESA) as [string, ...string[]]).optional(),
   descricao: texto(5000).optional(),
@@ -481,7 +467,7 @@ const criteriosDaLista = {
     .min(0)
     .max(100)
     .nullish()
-    .describe("Score molPay mínimo da empresa, de 0 a 100. Sem ele, não filtra por score."),
+    .describe("Score mínimo da empresa, de 0 a 100. Sem ele, não filtra por score."),
 };
 
 export const listarListasParams = z.object({
@@ -540,111 +526,3 @@ export const listaPorIdParams = z.object({
   lista: id.describe("Id da lista, como veio de listar_listas."),
 });
 
-/* ------------------------------------------- Premissas e RAP molPay */
-
-/**
- * As cinco premissas de TPV, do jeito da SIMULAÇÃO: o que não vier usa o
- * valor gravado no negócio e, na falta dele, o padrão da política da linha.
- * Mandar zero NÃO é o mesmo que não mandar.
- */
-const premissasDeTpv = {
-  revendasCarteira: z
-    .number()
-    .int()
-    .min(0)
-    .optional()
-    .describe("Quantas revendas o cliente tem na carteira."),
-  ticketMedioMensal: z
-    .number()
-    .min(0)
-    .optional()
-    .describe("Quanto cada revenda compra por mês, em reais."),
-  pctSplitado: z
-    .number()
-    .min(0)
-    .max(100)
-    .optional()
-    .describe("Quanto do volume passa pelo split, em percentual. Sem isto, vale o padrão da linha."),
-  pctAdesao: z
-    .number()
-    .min(0)
-    .max(100)
-    .optional()
-    .describe("Quanto da carteira deve aderir. Sem isto, vale o padrão da linha."),
-  mesesRampa: z
-    .number()
-    .int()
-    .min(1)
-    .max(12)
-    .optional()
-    .describe("Em quantos meses a adesão chega ao total. Sem isto, vale o padrão da linha."),
-};
-
-/**
- * As mesmas cinco, do jeito da GRAVAÇÃO: aqui `null` é diferente de ausente.
- *
- *   - ausente: mantém o que já está gravado;
- *   - null: limpa o campo, que volta a valer o padrão da política;
- *   - número: é este valor.
- *
- * Sem essa diferença, o dossiê apagaria o % splitado que alguém informou à
- * mão só por não mandá-lo (30/10/2026).
- */
-const premissasParaGravar = {
-  revendasCarteira: z
-    .number()
-    .int()
-    .min(0)
-    .nullish()
-    .describe("Quantas revendas o cliente tem na carteira. null limpa o campo."),
-  ticketMedioMensal: z
-    .number()
-    .min(0)
-    .nullish()
-    .describe("Quanto cada revenda compra por mês, em reais. null limpa o campo."),
-  pctSplitado: z
-    .number()
-    .min(0)
-    .max(100)
-    .nullish()
-    .describe(
-      "Quanto do volume passa pelo split, em percentual. Não mande para manter o que está gravado; null limpa e volta ao padrão da linha.",
-    ),
-  pctAdesao: z
-    .number()
-    .min(0)
-    .max(100)
-    .nullish()
-    .describe(
-      "Quanto da carteira deve aderir. Não mande para manter o que está gravado; null limpa e volta ao padrão da linha.",
-    ),
-  mesesRampa: z
-    .number()
-    .int()
-    .min(1)
-    .max(12)
-    .nullish()
-    .describe(
-      "Em quantos meses a adesão chega ao total. Não mande para manter o que está gravado; null limpa e volta ao padrão da linha.",
-    ),
-};
-
-export const simularRapParams = z.object({
-  negocio: id.describe("Id do negócio."),
-  ...premissasDeTpv,
-});
-
-export const atualizarPremissasParams = z.object({
-  negocio: id.describe("Id do negócio."),
-  ...premissasParaGravar,
-  origem: z
-    .enum(ORIGENS_PREMISSA)
-    .describe(
-      "De onde veio o número: informado (o cliente disse), dossie (saiu do dossiê da empresa) ou estimado (o comercial estimou).",
-    ),
-  observacao: texto(2000)
-    .nullish()
-    .describe(
-      "O que explica o número: a conta que você fez, as fontes e a data. É aqui que o dossiê escreve de onde tirou as revendas e o faturamento.",
-    ),
-});

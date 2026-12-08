@@ -37,7 +37,7 @@ export async function GET(
       rotuloDe(SEGMENTO_EMPRESA, c.segmento),
       c.lote,
       rotuloDe(QUALIDADE_EMAIL, c.qualidade_email),
-      c.score_molpay,
+      c.score_total,
       rotuloDe(ORIGEM_NA_LISTA, c.origem),
     ]),
   });

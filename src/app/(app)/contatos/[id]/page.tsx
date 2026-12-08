@@ -183,7 +183,6 @@ export default async function PaginaContato({
               etapas={opcoes.etapas}
               produtos={opcoes.produtos}
               produtosSemCobranca={opcoes.produtosSemCobranca}
-                linhasMolpay={opcoes.linhasMolpay}
               motivos={motivos}
               responsaveis={opcoes.responsaveis}
               meuId={membro?.userId ?? null}

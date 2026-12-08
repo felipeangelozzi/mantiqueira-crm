@@ -16,7 +16,7 @@ import {
 import { empresasParecidas } from "@/lib/consultas/empresas";
 import { contatoComEmail } from "@/lib/consultas/contatos";
 import { camposDaEtapa, valoresDoNegocio } from "@/lib/consultas/campos";
-import { produtosParaAdicionar } from "@/lib/consultas/propostas";
+import { produtosParaAdicionar } from "@/lib/consultas/produtos";
 import * as negocios from "@/lib/operacoes/negocios";
 import {
   etapaEhDePerda,
@@ -488,8 +488,7 @@ export function registrarFerramentasDeEscrita(
               unico: dinheiro(depois.dados.negocio.valor_setup),
               mensal: dinheiro(depois.dados.negocio.valor_mensal),
               anual: dinheiro(depois.dados.negocio.valor_anual),
-              rap: dinheiro(depois.dados.negocio.rap),
-              fap: dinheiro(depois.dados.negocio.rap),
+              valorPotencial: dinheiro(depois.dados.negocio.rap),
             }
           : null;
 
@@ -500,88 +499,6 @@ export function registrarFerramentasDeEscrita(
           negocioId: entrada.negocio,
           valores,
           resumo: "Produto adicionado ao negócio.",
-        }),
-      );
-    },
-  );
-
-  /* ------------------------------------------------- Premissas de TPV */
-
-  /*
-    As premissas que alimentam a Receita Anual Potencial molPay.
-
-    É por aqui que o dossiê da empresa grava o TPV, com `origem = dossie`.
-    Grava e devolve a RAP já recalculada: quem recalcula é o gatilho
-    `t_negocio_premissas_recalcular`, no banco, e por isso o número só pode
-    ser lido DEPOIS de gravar.
-  */
-  server.registerTool(
-    "atualizar_premissas_negocio",
-    {
-      title: "Atualizar premissas de TPV do negócio",
-      description:
-        "Grava as premissas de TPV de um negócio molPay e devolve a Receita Anual Potencial recalculada. O dossiê manda só revendasCarteira, ticketMedioMensal, origem = dossie e observacao com a conta e as fontes. % splitado, adesão e rampa ficam no padrão da política. Campo que você NÃO mandar mantém o valor gravado; para limpar um campo, mande null nele. A RAP e a comissão do adquirente são internas e nunca devem ir para proposta, e-mail ou qualquer material que vá para o cliente.",
-      inputSchema: p.atualizarPremissasParams,
-      annotations: ESCRITA,
-    },
-    async (entrada) => {
-      const barrado = await exigirEdicao("negocios");
-      if (barrado) return barrado;
-
-      const noNegocio = await exigirEdicaoNoNegocio(entrada.negocio);
-      if (noNegocio) return noNegocio;
-
-      // Negócio sem produto molPay não tem política, e premissa ali não
-      // alimenta conta nenhuma: avisar é melhor que gravar no vazio.
-      const antes = await buscarNegocio(entrada.negocio, supabase);
-      if (antes.situacao === "erro") return responderErro(ERRO_CONSULTA);
-      if (!antes.dados) return naoEncontrado("Negócio");
-      if (!antes.dados.politica) {
-        return responderErro(
-          "Este negócio não tem produto de linha molPay, então não há política comercial para aplicar às premissas. Ponha o produto no negócio antes.",
-        );
-      }
-
-      /*
-        Repassa como veio: `undefined` mantém o gravado e `null` limpa. O
-        `?? null` que estava aqui apagava todo campo não mandado, e era
-        justamente o que quebrava o dossiê, que manda só revendas e ticket.
-      */
-      const feito = await negocios.salvarPremissas(
-        entrada.negocio,
-        {
-          revendasCarteira: entrada.revendasCarteira,
-          ticketMedioMensal: entrada.ticketMedioMensal,
-          pctSplitado: entrada.pctSplitado,
-          pctAdesao: entrada.pctAdesao,
-          mesesRampa: entrada.mesesRampa,
-          origem: entrada.origem,
-          observacao: entrada.observacao,
-        },
-        supabase,
-      );
-      if (feito.erro) return responderErro(feito.erro);
-
-      // O banco recalculou junto com a gravação: só agora dá para dizer
-      // quanto o negócio passou a valer.
-      const depois = await buscarNegocio(entrada.negocio, supabase);
-      const negocio = depois.situacao === "ok" ? depois.dados?.negocio : null;
-
-      return responder(
-        limpar({
-          gravado: "sim",
-          negocioId: entrada.negocio,
-          valores: negocio
-            ? {
-                rap: dinheiro(negocio.rap),
-                rapCliente: dinheiro(negocio.rap_cliente),
-                rapAdquirente: dinheiro(negocio.rap_adquirente),
-                fap: dinheiro(negocio.rap),
-              }
-            : null,
-          avisosDaPolitica: negocio?.rap_alertas ?? [],
-          resumo:
-            "Premissas gravadas. A Receita Anual Potencial do negócio foi recalculada pelo banco.",
         }),
       );
     },
@@ -849,7 +766,7 @@ export function registrarFerramentasDeEscrita(
           faixaFaturamento: entrada.faixaFaturamento ?? "",
           estagio: entrada.estagio,
           razaoSocial: entrada.razaoSocial ?? "",
-          scoreMolpay: entrada.scoreMolpay ?? null,
+          score: entrada.score ?? null,
           descricao: entrada.descricao ?? "",
         },
         supabase,
@@ -1213,8 +1130,7 @@ function resumoCurtoDeNegocio(n: Awaited<ReturnType<typeof negociosDaEmpresa>>[n
     titulo: n.titulo,
     etapa: n.etapa_nome,
     responsavel: n.responsavel_nome,
-    rap: dinheiro(n.rap),
-    fap: dinheiro(n.rap),
+    valorPotencial: dinheiro(n.rap),
     previsaoFechamento: data(n.previsao_fechamento),
   });
 }

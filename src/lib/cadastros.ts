@@ -162,7 +162,7 @@ export interface EmpresaDigitada {
    * Opcionais de propósito: ausente quer dizer "não mexa", e não "apague".
    */
   razaoSocial?: string;
-  scoreMolpay?: number | null;
+  score?: number | null;
   descricao?: string;
 }
 
@@ -177,7 +177,7 @@ export interface EmpresaParaGravar {
   faixa_faturamento: string | null;
   estagio: string;
   razao_social?: string | null;
-  score_molpay?: number | null;
+  score_total?: number | null;
   descricao?: string | null;
 }
 
@@ -205,8 +205,8 @@ export function dadosDaEmpresa(digitada: EmpresaDigitada): EmpresaParaGravar {
     ...(digitada.razaoSocial !== undefined
       ? { razao_social: digitada.razaoSocial.trim() || null }
       : {}),
-    ...(digitada.scoreMolpay !== undefined
-      ? { score_molpay: digitada.scoreMolpay }
+    ...(digitada.score !== undefined
+      ? { score_total: digitada.score }
       : {}),
     ...(digitada.descricao !== undefined
       ? { descricao: digitada.descricao.trim() || null }

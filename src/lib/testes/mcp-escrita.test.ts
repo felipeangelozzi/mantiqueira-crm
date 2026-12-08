@@ -367,11 +367,11 @@ test("criar_empresa só aceita segmento e estágio da lista do banco", () => {
 
 test("o score molPay vai de 0 a 100, e é inteiro", () => {
   for (const score of [0, 50, 100]) {
-    assert.equal(criarEmpresaParams.safeParse({ nome: "x", scoreMolpay: score }).success, true);
+    assert.equal(criarEmpresaParams.safeParse({ nome: "x", score: score }).success, true);
   }
   for (const score of [-1, 101, 10.5]) {
     assert.equal(
-      criarEmpresaParams.safeParse({ nome: "x", scoreMolpay: score }).success,
+      criarEmpresaParams.safeParse({ nome: "x", score: score }).success,
       false,
       String(score),
     );

@@ -60,7 +60,7 @@ test("quem não alcança nada ainda vê os blocos sem área", () => {
 });
 
 test("o João, sem prospecção, vê tarefas e negócios", () => {
-  const permite = so("hoje", "negocios", "tarefas", "propostas", "empresas", "contatos");
+  const permite = so("hoje", "negocios", "tarefas", "empresas", "contatos");
   const chaves = blocosVisiveis(permite).map((b) => b.chave);
   assert.deepEqual(chaves, ["recados", "tarefas", "negocios", "parados", "pendencias"]);
 });

@@ -40,7 +40,6 @@ test("cada grupo tem os itens certos, na ordem certa", () => {
   assert.deepEqual(porGrupo["Comercial"], [
     "Negócios",
     "Tarefas",
-    "Propostas",
   ]);
   assert.deepEqual(porGrupo["Prospecção"], [
     "Raspagem",

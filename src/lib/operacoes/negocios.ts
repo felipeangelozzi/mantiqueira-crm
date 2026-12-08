@@ -1,10 +1,7 @@
 import "server-only";
 import { registrarFalha } from "@/lib/registro";
 import { mensagemDoBanco } from "@/lib/erroBanco";
-import { ehOrigemPremissa } from "@/lib/rotulos";
-import { colunasDePremissas, type PremissasEnviadas } from "@/lib/molpay";
 
-export type { PremissasEnviadas };
 import type { TabelaUpdate } from "@/lib/supabase/tipos";
 import { abrir, type FonteDoCliente, type ResultadoOperacao } from "./comum";
 
@@ -325,68 +322,3 @@ export async function adicionarProduto(
   return { ok: true, id: data.id };
 }
 
-/* ------------------------------------------------- Premissas de TPV */
-
-/** O que dá para conferir antes de ir ao banco; as travas são as do `check`. */
-function conferirPremissas(dados: PremissasEnviadas): string | null {
-  if (!ehOrigemPremissa(dados.origem)) {
-    return "Informe de onde veio o número: informado, dossiê ou estimado.";
-  }
-  const faixas: Array<[string, number | null | undefined, number, number]> = [
-    ["O número de revendas", dados.revendasCarteira, 0, Number.MAX_SAFE_INTEGER],
-    ["O ticket médio mensal", dados.ticketMedioMensal, 0, Number.MAX_SAFE_INTEGER],
-    ["O percentual splitado", dados.pctSplitado, 0, 100],
-    ["O percentual de adesão", dados.pctAdesao, 0, 100],
-    ["Os meses até a adesão completa", dados.mesesRampa, 1, 12],
-  ];
-
-  for (const [nome, valor, minimo, maximo] of faixas) {
-    if (valor == null) continue;
-    if (!Number.isFinite(valor)) return `${nome} precisa ser um número.`;
-    if (valor < minimo || valor > maximo) {
-      return maximo === Number.MAX_SAFE_INTEGER
-        ? `${nome} não pode ser negativo.`
-        : `${nome} precisa estar entre ${minimo} e ${maximo}.`;
-    }
-  }
-
-  return null;
-}
-
-/**
- * Grava as premissas do negócio. Sempre um `upsert`: a tabela é 1:1 com o
- * negócio, e o gatilho `t_negocio_premissas_recalcular` recalcula a RAP
- * logo depois. Quem soma é o banco; esta função não devolve valor nenhum.
- */
-export async function salvarPremissas(
-  negocioId: string,
-  dados: PremissasEnviadas,
-  fonte?: FonteDoCliente,
-): Promise<ResultadoOperacao> {
-  if (!negocioId) return { erro: NAO_ENCONTRADO };
-
-  const problema = conferirPremissas(dados);
-  if (problema) return { erro: problema };
-
-  const { supabase } = await abrir(fonte);
-
-  /*
-    Upsert com só as colunas mandadas: o PostgREST monta o
-    `ON CONFLICT DO UPDATE SET` a partir das chaves do objeto, então coluna
-    de fora mantém o valor gravado. É o que separa "não mandei" de "limpa".
-  */
-  const { data, error } = await supabase
-    .from("negocio_premissas")
-    .upsert(colunasDePremissas(negocioId, dados), { onConflict: "negocio_id" })
-    .select("negocio_id");
-
-  if (error) {
-    registrarFalha("negocio_premissas.upsert", error);
-    return { erro: mensagemDoBanco(error) };
-  }
-  if (!data?.length) {
-    return { erro: "O negócio não foi encontrado, ou você não pode editá-lo." };
-  }
-
-  return { ok: true, id: negocioId };
-}

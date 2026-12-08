@@ -617,7 +617,6 @@ export type Database = {
           nome: string
           origem: string
           razao_social: string | null
-          score_molpay: number | null
           segmento: string | null
           site: string | null
           uf: string | null
@@ -660,7 +659,6 @@ export type Database = {
           nome: string
           origem?: string
           razao_social?: string | null
-          score_molpay?: number | null
           segmento?: string | null
           site?: string | null
           uf?: string | null
@@ -703,7 +701,6 @@ export type Database = {
           nome?: string
           origem?: string
           razao_social?: string | null
-          score_molpay?: number | null
           segmento?: string | null
           site?: string | null
           uf?: string | null
@@ -2833,7 +2830,10 @@ export type Database = {
           lote_grupo: string | null
           nome: string | null
           qtd_contatos: number | null
-          score_molpay: number | null
+          grupo: string | null
+          instagram: string | null
+          score_total: number | null
+          whatsapp: string | null
           segmento: string | null
           site: string | null
           uf: string | null
@@ -2853,7 +2853,10 @@ export type Database = {
           lote_grupo?: never
           nome?: string | null
           qtd_contatos?: never
-          score_molpay?: number | null
+          grupo?: string | null
+          instagram?: string | null
+          score_total?: number | null
+          whatsapp?: string | null
           segmento?: string | null
           site?: string | null
           uf?: string | null
@@ -2873,7 +2876,10 @@ export type Database = {
           lote_grupo?: never
           nome?: string | null
           qtd_contatos?: never
-          score_molpay?: number | null
+          grupo?: string | null
+          instagram?: string | null
+          score_total?: number | null
+          whatsapp?: string | null
           segmento?: string | null
           site?: string | null
           uf?: string | null

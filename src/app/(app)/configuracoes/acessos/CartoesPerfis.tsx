@@ -54,9 +54,6 @@ export async function CartoesPerfis() {
               {perfil.ativo ? null : (
                 <StatusBadge tom="neutro">Fora de circulação</StatusBadge>
               )}
-              {perfil.aprovarPropostas ? (
-                <StatusBadge tom="acento">Aprova propostas</StatusBadge>
-              ) : null}
             </div>
 
             {perfil.descricao ? (

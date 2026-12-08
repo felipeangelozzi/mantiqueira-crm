@@ -3,7 +3,7 @@ import { AvisosGlobais } from "@/components/layout/AvisosGlobais";
 import { CabecalhoPagina } from "@/components/layout/CabecalhoPagina";
 import { EsqueletoCartao } from "@/components/layout/EsqueletoPagina";
 import { contextoApp } from "@/lib/contextoApp";
-import { podeAprovarPropostas, podeVer } from "@/lib/permissoes";
+import { podeVer } from "@/lib/permissoes";
 import {
   lerVisaoDoDia,
   mostraDeQuem,
@@ -11,7 +11,6 @@ import {
   temBloco,
 } from "@/lib/blocosHoje";
 import { opcoesDeNegocios } from "@/lib/consultas/negocios";
-import { propostasAguardandoAprovacao } from "@/lib/consultas/propostas";
 import { feriadosProximos } from "@/lib/consultas/tarefas";
 import {
   contarRespostasPendentes,
@@ -63,8 +62,6 @@ export default async function PaginaHoje({
   const veTarefas = temBloco("tarefas", permite);
   const veNegocios = temBloco("negocios", permite);
   const veSequencias = podeVer(permissoes, "sequencias");
-  const aprovaPropostas = podeAprovarPropostas(permissoes);
-
   /*
     As contagens do bloco de pendências só são pedidas a quem pode vê-las.
     Perguntar e jogar fora funcionaria, mas gastaria uma ida ao banco por
@@ -75,11 +72,10 @@ export default async function PaginaHoje({
     Super Admin, como ficou na primeira versão da ADM-66, deixava esse
     seletor vazio para todo mundo que não fosse um.
   */
-  const [recados, opcoes, respostas, propostas, feriados] = await Promise.all([
+  const [recados, opcoes, respostas, feriados] = await Promise.all([
     recadosVigentes(),
     veTarefas ? opcoesDeNegocios() : Promise.resolve(null),
     veSequencias ? contarRespostasPendentes() : Promise.resolve(0),
-    aprovaPropostas ? propostasAguardandoAprovacao() : Promise.resolve(0),
     // A data que o formulário da próxima tarefa sugere pula feriado e fim de
     // semana. Antes da ADM-66 a lista vinha junto da fila de envios; agora
     // ela é pedida à parte, porque a fila mudou de tela.
@@ -93,13 +89,6 @@ export default async function PaginaHoje({
       texto: respostas === 1 ? "contato respondeu" : "contatos responderam",
       href: "/sequencias",
       rotuloDoLink: "Ver em Sequências",
-    },
-    {
-      chave: "propostas",
-      quantos: aprovaPropostas ? propostas : 0,
-      texto: propostas === 1 ? "proposta para aprovar" : "propostas para aprovar",
-      href: "/propostas?status=aguardando_aprovacao",
-      rotuloDoLink: "Ver propostas",
     },
   ];
 

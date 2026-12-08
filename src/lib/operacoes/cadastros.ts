@@ -191,10 +191,10 @@ export function conferirEmpresa(dados: EmpresaDigitada): string | null {
     return "A UF tem duas letras.";
   }
   if (
-    dados.scoreMolpay != null &&
-    (!Number.isFinite(dados.scoreMolpay) ||
-      dados.scoreMolpay < 0 ||
-      dados.scoreMolpay > 100)
+    dados.score != null &&
+    (!Number.isFinite(dados.score) ||
+      dados.score < 0 ||
+      dados.score > 100)
   ) {
     return "O score molPay vai de 0 a 100.";
   }
@@ -448,7 +448,7 @@ export async function atualizarEmpresa(
     estagio: mudancas.estagio ?? atual.estagio,
     // Os opcionais só entram quando vieram: ausente quer dizer "não mexa".
     ...(mudancas.razaoSocial !== undefined ? { razaoSocial: mudancas.razaoSocial } : {}),
-    ...(mudancas.scoreMolpay !== undefined ? { scoreMolpay: mudancas.scoreMolpay } : {}),
+    ...(mudancas.score !== undefined ? { score: mudancas.score } : {}),
     ...(mudancas.descricao !== undefined ? { descricao: mudancas.descricao } : {}),
   };
 

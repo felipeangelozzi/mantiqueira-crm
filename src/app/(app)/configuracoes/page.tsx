@@ -5,7 +5,6 @@ import { Abas, Banner, Button, SeloSomenteLeitura } from "@/components/ui";
 import { EsqueletoCartao } from "@/components/layout/EsqueletoPagina";
 import { contextoApp } from "@/lib/contextoApp";
 import { lerConfiguracao } from "@/lib/consultas/negocios";
-import { configuracoesDePropostas } from "@/lib/consultas/propostas";
 import { podeEditar, podeVer, somenteLeitura } from "@/lib/permissoes";
 import {
   mensagemDeSucessoDoGmail,
@@ -18,7 +17,6 @@ import { EsqueletoDispositivos, ListaDispositivos } from "./ListaDispositivos";
 import { EsqueletoConexoes, ListaConexoes } from "./ListaConexoes";
 import { AlterarSenha } from "./AlterarSenha";
 import { FunilDeNegocios } from "./FunilDeNegocios";
-import { ConfiguracoesPropostas } from "./ConfiguracoesPropostas";
 import { TiposDeTarefa } from "./TiposDeTarefa";
 import { getTiposTarefa } from "@/lib/consultas/tiposTarefa";
 
@@ -38,7 +36,7 @@ export const metadata = { title: "Configurações · CRM Mantiqueira" };
  * Acessos não é aba: é página própria, exclusiva do Super Admin. Ver
  * `acessos/page.tsx` para o porquê.
  */
-const ABAS_DE_ADMINISTRACAO = ["funil", "tarefas", "propostas"];
+const ABAS_DE_ADMINISTRACAO = ["funil", "tarefas"];
 
 export default async function PaginaConfiguracoes({
   searchParams,
@@ -94,7 +92,6 @@ export default async function PaginaConfiguracoes({
       ? [
           { valor: "funil", rotulo: "Funil de negócios" },
           { valor: "tarefas", rotulo: "Tipos de tarefa" },
-          { valor: "propostas", rotulo: "Propostas" },
         ]
       : []),
   ];
@@ -235,10 +232,6 @@ export default async function PaginaConfiguracoes({
         <Suspense fallback={<EsqueletoCartao altura={320} />}>
           <AbaDeTiposDeTarefa podeEditar={editaConfiguracao} />
         </Suspense>
-      ) : aba === "propostas" ? (
-        <Suspense fallback={<EsqueletoCartao altura={320} />}>
-          <AbaDePropostas podeEditar={editaConfiguracao} />
-        </Suspense>
       ) : (
         <Suspense fallback={<EsqueletoCartao altura={320} />}>
           <AbaDoFunil
@@ -286,29 +279,4 @@ async function AbaDoFunil({
 async function AbaDeTiposDeTarefa({ podeEditar: pode }: { podeEditar: boolean }) {
   const tipos = await getTiposTarefa();
   return <TiposDeTarefa tipos={tipos} podeEditar={pode} />;
-}
-
-async function AbaDePropostas({ podeEditar: pode }: { podeEditar: boolean }) {
-  const [configuracoes, funil] = await Promise.all([
-    configuracoesDePropostas(),
-    lerConfiguracao(),
-  ]);
-
-  if (funil.situacao === "erro") {
-    return (
-      <Banner
-        tom="erro"
-        titulo="Não foi possível carregar as linhas de negócio."
-        texto="Tente de novo em instantes. Se continuar assim, avise quem administra o sistema."
-      />
-    );
-  }
-
-  return (
-    <ConfiguracoesPropostas
-      configuracoes={configuracoes}
-      linhas={funil.dados.linhas}
-      podeEditar={pode}
-    />
-  );
 }
