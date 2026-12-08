@@ -658,6 +658,7 @@ export const AREAS = [
   "sequencias",
   "formularios",
   "descadastros",
+  "midias",
   "configuracoes",
 ] as const;
 
@@ -673,6 +674,7 @@ export const AREA: Record<Area, string> = {
   sequencias: "Sequências",
   formularios: "Formulários",
   descadastros: "Descadastros",
+  midias: "Mídias",
   configuracoes: "Configurações",
 };
 
@@ -744,4 +746,36 @@ export function textoDosSegmentos(
 ): string {
   const lista = segmentosDaEmpresa(e);
   return lista.length ? lista.map((s) => rotuloDe(SEGMENTO_EMPRESA, s)).join(", ") : vazio;
+}
+
+/* ------------------------------------------------ Calendário de mídias */
+
+/** midia_pautas.formato (08/12/2026, discovery calendario-midias). */
+export const FORMATOS_MIDIA = ["carrossel", "story", "post", "reels", "video"] as const;
+export type FormatoMidia = (typeof FORMATOS_MIDIA)[number];
+export const FORMATO_MIDIA: Record<FormatoMidia, string> = {
+  carrossel: "Carrossel",
+  story: "Story",
+  post: "Post",
+  reels: "Reels",
+  video: "Vídeo",
+};
+
+/** midia_pautas.etapa: as colunas do kanban de produção, nesta ordem. */
+export const ETAPAS_MIDIA = ["ideia", "roteiro", "design", "revisao", "agendado", "publicado"] as const;
+export type EtapaMidia = (typeof ETAPAS_MIDIA)[number];
+export const ETAPA_MIDIA: Record<EtapaMidia, string> = {
+  ideia: "Ideia",
+  roteiro: "Roteiro",
+  design: "Design",
+  revisao: "Revisão",
+  agendado: "Agendado",
+  publicado: "Publicado",
+};
+
+export function ehFormatoMidia(v: string | null | undefined): v is FormatoMidia {
+  return !!v && (FORMATOS_MIDIA as readonly string[]).includes(v);
+}
+export function ehEtapaMidia(v: string | null | undefined): v is EtapaMidia {
+  return !!v && (ETAPAS_MIDIA as readonly string[]).includes(v);
 }

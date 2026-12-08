@@ -3,6 +3,7 @@ import { normalizar } from "./texto.ts";
 import type { Area } from "./rotulos.ts";
 import {
   Ban,
+  CalendarDays,
   Megaphone,
   Building2,
   CircleCheckBig,
@@ -151,6 +152,28 @@ export const GRUPOS: GrupoMenu[] = [
         rotulo: "Descadastros",
         icone: Ban,
         sinonimos: ["LGPD", "saida", "opt-out", "bloqueados"],
+      },
+    ],
+  },
+  {
+    titulo: "Marketing",
+    itens: [
+      {
+        href: "/midias",
+        rotulo: "Mídias",
+        icone: CalendarDays,
+        sinonimos: [
+          "calendario",
+          "calendario de midias",
+          "instagram",
+          "posts",
+          "conteudo",
+          "pautas",
+          "kanban de producao",
+          "carrossel",
+          "stories",
+          "redes sociais",
+        ],
       },
     ],
   },

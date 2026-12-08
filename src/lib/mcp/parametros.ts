@@ -540,3 +540,86 @@ export const listaPorIdParams = z.object({
   lista: id.describe("Id da lista, como veio de listar_listas."),
 });
 
+
+/* ------------------------------------------- Calendário de mídias (08/12/2026) */
+
+const formatoMidia = z.enum(["carrossel", "story", "post", "reels", "video"]);
+const etapaMidia = z
+  .enum(["ideia", "roteiro", "design", "revisao", "agendado", "publicado"])
+  .describe("Etapa do kanban de produção: ideia, roteiro, design, revisao, agendado ou publicado.");
+const diaMidia = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use o formato 2027-01-31.");
+const inteiroOuNulo = z.number().int().min(0).nullable().optional();
+
+export const listarPautasParams = z.object({
+  inicio: diaMidia.optional().describe("Primeiro dia (São Paulo). Sem período, traz todas."),
+  fim: diaMidia.optional().describe("Último dia, inclusivo."),
+  canal: id.optional().describe("Id do canal, de listar_canais_e_pilares."),
+  pilar: id.optional(),
+  formato: formatoMidia.optional(),
+  etapa: etapaMidia.optional(),
+  inativas: z.boolean().default(false).describe("true inclui as pautas inativadas."),
+  limite,
+});
+
+export const verPautaParams = z.object({ pauta: id.describe("Id da pauta, de listar_pautas.") });
+
+export const criarPautaParams = z.object({
+  titulo: z.string().trim().min(1, "Dê um título à pauta.").max(200),
+  canal: id.describe("Id do canal, de listar_canais_e_pilares."),
+  formato: formatoMidia,
+  pilar: id
+    .optional()
+    .describe("Id do pilar. Sem pilar em formato que segue rodízio, entra o pilar da vez."),
+  etapa: etapaMidia.default("ideia"),
+  publicarEm: dataHora.optional().describe("Quando publicar, no horário de São Paulo."),
+  responsavel: id.optional().describe("Padrão: você."),
+  roteiro: texto(10000).optional(),
+  legenda: texto(5000).optional(),
+  linkArquivos: texto(500).optional(),
+});
+
+export const atualizarPautaParams = z.object({
+  pauta: id.describe("Id da pauta."),
+  titulo: z.string().trim().min(1).max(200).optional(),
+  formato: formatoMidia.optional(),
+  pilar: id.nullable().optional().describe("null tira o pilar."),
+  etapa: etapaMidia.optional().describe("Agendado e Publicado exigem data de publicação."),
+  publicarEm: dataHora.nullable().optional().describe("null tira a data."),
+  responsavel: id.nullable().optional(),
+  roteiro: texto(10000).nullable().optional(),
+  legenda: texto(5000).nullable().optional(),
+  linkArquivos: texto(500).nullable().optional(),
+  linkPublicado: texto(500).nullable().optional(),
+  checklistFeito: z
+    .array(z.string().trim().max(300))
+    .max(40)
+    .optional()
+    .describe("Itens do checklist do canal já feitos, com o texto exato que ver_pauta devolve. Substitui a lista."),
+  alcance: inteiroOuNulo,
+  salvamentos: inteiroOuNulo,
+  compartilhamentos: inteiroOuNulo,
+  comentarios: inteiroOuNulo,
+  curtidas: inteiroOuNulo,
+  conversas: inteiroOuNulo.describe("Conversas iniciadas no direct a partir do post."),
+  seguidores: inteiroOuNulo.describe("Seguidores ganhos."),
+});
+
+export const planejarMidiasParams = z.object({
+  canal: id.describe("Id do canal."),
+  inicio: diaMidia,
+  fim: diaMidia.describe("Último dia, inclusivo. No máximo 3 meses depois do início."),
+  confirmar: z
+    .boolean()
+    .default(false)
+    .describe(
+      "false (padrão) só conta quantas pautas nasceriam. Mostre o número à pessoa e chame de novo com true quando ela confirmar.",
+    ),
+});
+
+export const ritmoMidiasParams = z.object({
+  inicio: diaMidia,
+  fim: diaMidia,
+});

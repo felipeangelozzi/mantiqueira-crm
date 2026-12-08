@@ -265,6 +265,7 @@ export const GRUPOS_DE_AREAS: { titulo: string; areas: Area[] }[] = [
     titulo: "Prospecção",
     areas: ["sequencias", "listas", "formularios", "descadastros"],
   },
+  { titulo: "Marketing", areas: ["midias"] },
   { titulo: "Sistema", areas: ["configuracoes"] },
 ];
 

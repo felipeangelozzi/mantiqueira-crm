@@ -103,6 +103,7 @@ import {
   simNao,
 } from "./formato";
 import { registrarFerramentasDeEscrita } from "./ferramentasEscrita";
+import { registrarFerramentasDeMidias } from "./ferramentasMidias";
 import * as p from "./parametros";
 
 /**
@@ -1189,6 +1190,9 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
   // As de escrita moram em outro arquivo: são doze, e num arquivo só
   // isto passaria de mil linhas (ADM-52, etapa 3).
   registrarFerramentasDeEscrita(server, conexao);
+
+  // Calendário de mídias (08/12/2026).
+  registrarFerramentasDeMidias(server, conexao);
 }
 
 /* ----------------------------------------------------------- Pedaços */

@@ -12,7 +12,7 @@ CRM próprio da Órbita Solutions. Nasceu para executar a estratégia de e-mail 
 - Só quem está na tabela `membros` acessa o sistema (RLS em todas as tabelas).
 - **Super Admin**: vê e edita tudo, sempre. É o único que gerencia membros, perfis e a visibilidade de funil. Pode haver mais de um, e o banco impede o sistema de ficar com zero.
 - **Perfil**: todo membro tem um, e é ele que diz o que a pessoa alcança. Um perfil serve a quantas pessoas precisar; mudar o perfil muda o acesso de todas.
-- **Matriz por área**, com três níveis: sem acesso, visualiza e edita. Não existe "exclui", porque nada é excluído, só inativado. As onze áreas são Hoje, Negócios, Tarefas, Propostas, Empresas, Contatos, Listas, Sequências, Formulários, Descadastros e Configurações.
+- **Matriz por área**, com três níveis: sem acesso, visualiza e edita. Não existe "exclui", porque nada é excluído, só inativado. As doze áreas são Hoje, Negócios, Tarefas, Propostas, Empresas, Contatos, Listas, Sequências, Formulários, Descadastros, Mídias e Configurações.
 - **Aprovar propostas** é permissão à parte da matriz, sim ou não. Exige pelo menos visualizar a área Propostas.
 - Área em sem acesso some do menu, da busca e do celular, e a URL direta leva a "Você não tem acesso a esta área.". Área em visualiza abre a página sem botões de criar e editar, com o selo "Somente leitura". A área Hoje nunca fica em sem acesso: é a tela de entrada.
 - Configurações continua no menu de todo membro, porque lá moram a senha, os aparelhos aprovados e a revogação do acesso do Claude. A área Configurações governa as abas de administração; Acessos é exclusiva do Super Admin.
@@ -67,7 +67,10 @@ Os rótulos de tela estão em `docs/design/HANDOFF.md`.
 - funil_acessos.nivel: visualiza, edita (ADM-65).
 - membros.papel: admin, comercial. Coluna **histórica** desde 21/10/2026: o acesso passou a vir de `membros.perfil_id` e `membros.super_admin`, e nenhum código novo lê `papel`.
 - perfil_permissoes.nivel: sem_acesso, visualiza, edita (ADM-64).
-- perfil_permissoes.area: hoje, negocios, tarefas, propostas, empresas, contatos, listas, sequencias, formularios, descadastros, configuracoes (ADM-64).
+- perfil_permissoes.area: hoje, negocios, tarefas, propostas, empresas, contatos, listas, sequencias, formularios, descadastros, configuracoes (ADM-64), midias (08/12/2026).
+- midia_pautas.formato: carrossel, story, post, reels, video (08/12/2026).
+- midia_pautas.etapa: ideia, roteiro, design, revisao, agendado, publicado (08/12/2026).
+- midia_pautas.criado_via e atualizado_via: app, claude (08/12/2026).
 - sequencias.status: rascunho, ativa, pausada (proposto no discovery ADM-29).
 - sequencia_passos.tipo_envio: novo, resposta (proposto no discovery ADM-29).
 - funil_etapas.natureza: novo, andamento, finalizado, cancelado, congelado, ganho, perdido (proposto no discovery ADM-33).
@@ -263,3 +266,5 @@ Os rótulos de tela estão em `docs/design/HANDOFF.md`.
 | 30/11/2026 | Integrações | Integrações com o Google de um usuário reaproveitam a conta Google de `contas_envio` por enquanto. Quando houver mais de uma integração por pessoa, a conta de agenda e tarefas vira separada da conta de envio | O usuário pode enviar por um e-mail e sincronizar com outro (decisão do Felipe) |
 | 30/11/2026 | Tarefas | Toda conclusão de tarefa guarda por onde aconteceu (`atividades.concluida_via`: app, claude ou google_tarefas), e o histórico mostra a marca "via Claude" ou "via Google Tarefas" | Quem fez continua sendo a pessoa; a marca só diz por onde veio, como já era com o Claude |
 | 30/11/2026 | Integrações | Sincronização com sistema externo segue o padrão fila + gatilho no banco + Edge Function agendada (`google_tarefas_fila`, `t_google_tarefas_enfileirar`, `google-tarefas-sync`: ida imediata pelo gatilho, volta a cada 2 min; o motor tem trava para não rodar duas vezes ao mesmo tempo). Do Google Tarefas volta só o concluído | A regra fica no banco, e tela, funil e MCP chegam pelo mesmo caminho; trazer edição de volta amarraria negócio a evento sem mudar a meta |
+| 08/12/2026 | Calendário de mídias | Área nova Mídias (grupo Marketing): pautas com canal, formato, pilar, data e etapa; calendário de mês e semana, kanban de produção e lista com Excel. Canais, pilares e ritmo configurados dentro da própria área, por quem edita Mídias, como exceção à regra de Configurações. Regra no banco: `midia_pauta_preparar`, `midia_ritmo`, `midia_proximo_pilar`, `midia_planejar`. Nada se exclui, nem o ritmo | O Manual de Publicação do Instagram pede ritmo e rodízio de pilares, e o aquecimento das clínicas depende do perfil passar autoridade |
+| 08/12/2026 | MCP | Criação em lote pelo Claude (planejar_midias) sempre passa por prévia com o número e pela confirmação da pessoa. Inativar pauta e configurar canais, pilares e ritmo ficam fora do MCP | Criar dezenas de registros de uma vez é o tipo de erro que ninguém desfaz à mão |
