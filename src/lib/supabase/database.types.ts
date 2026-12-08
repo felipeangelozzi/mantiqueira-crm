@@ -14,6 +14,141 @@ export type Database = {
   }
   public: {
     Tables: {
+      raspagem_itens: {
+        Row: {
+          avaliacoes_google: number | null
+          bairro: string | null
+          categoria_google: string | null
+          cep: string | null
+          cidade: string | null
+          empresa_id: string | null
+          endereco: string | null
+          google_maps_url: string | null
+          google_place_id: string
+          grupo: string | null
+          id: string
+          instagram: string | null
+          latitude: number | null
+          longitude: number | null
+          nome: string
+          nota_google: number | null
+          raspagem_id: string
+          score_bairro: number
+          score_contato: number
+          score_demanda: number
+          score_parcial: number
+          segmento: string | null
+          site: string | null
+          situacao: string
+          telefone: string | null
+          uf: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          avaliacoes_google?: number | null
+          bairro?: string | null
+          categoria_google?: string | null
+          cep?: string | null
+          cidade?: string | null
+          empresa_id?: string | null
+          endereco?: string | null
+          google_maps_url?: string | null
+          google_place_id: string
+          grupo?: string | null
+          id?: string
+          instagram?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          nome: string
+          nota_google?: number | null
+          raspagem_id: string
+          score_bairro?: number
+          score_contato?: number
+          score_demanda?: number
+          score_parcial?: number
+          segmento?: string | null
+          site?: string | null
+          situacao?: string
+          telefone?: string | null
+          uf?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          avaliacoes_google?: number | null
+          bairro?: string | null
+          categoria_google?: string | null
+          cep?: string | null
+          cidade?: string | null
+          empresa_id?: string | null
+          endereco?: string | null
+          google_maps_url?: string | null
+          google_place_id?: string
+          grupo?: string | null
+          id?: string
+          instagram?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          nome?: string
+          nota_google?: number | null
+          raspagem_id?: string
+          score_bairro?: number
+          score_contato?: number
+          score_demanda?: number
+          score_parcial?: number
+          segmento?: string | null
+          site?: string | null
+          situacao?: string
+          telefone?: string | null
+          uf?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      raspagens: {
+        Row: {
+          atualizado_em: string
+          consultas: string[]
+          criado_em: string
+          criado_por: string | null
+          erro: string | null
+          id: string
+          importados: number
+          limite_por_consulta: number
+          novos: number
+          outscraper_id: string | null
+          situacao: string
+          total: number
+        }
+        Insert: {
+          atualizado_em?: string
+          consultas: string[]
+          criado_em?: string
+          criado_por?: string | null
+          erro?: string | null
+          id?: string
+          importados?: number
+          limite_por_consulta?: number
+          novos?: number
+          outscraper_id?: string | null
+          situacao?: string
+          total?: number
+        }
+        Update: {
+          atualizado_em?: string
+          consultas?: string[]
+          criado_em?: string
+          criado_por?: string | null
+          erro?: string | null
+          id?: string
+          importados?: number
+          limite_por_consulta?: number
+          novos?: number
+          outscraper_id?: string | null
+          situacao?: string
+          total?: number
+        }
+        Relationships: []
+      }
       atividade_google_tarefa: {
         Row: {
           atividade_id: string
@@ -445,6 +580,29 @@ export type Database = {
       }
       empresas: {
         Row: {
+          avaliacoes_google: number | null
+          bairro: string | null
+          categoria_google: string | null
+          cep: string | null
+          divida_ativa: boolean | null
+          endereco: string | null
+          fonte: string | null
+          google_maps_url: string | null
+          google_place_id: string | null
+          grupo: string | null
+          instagram: string | null
+          latitude: number | null
+          longitude: number | null
+          nota_google: number | null
+          raspado_em: string | null
+          score_bairro: number | null
+          score_capacidade: number | null
+          score_contato: number | null
+          score_demanda: number | null
+          score_total: number | null
+          telefone: string | null
+          whatsapp: string | null
+          grupo_provisorio: boolean
           atualizado_em: string
           cidade: string | null
           cnpj: string | null
@@ -465,6 +623,29 @@ export type Database = {
           uf: string | null
         }
         Insert: {
+          avaliacoes_google?: number | null
+          bairro?: string | null
+          categoria_google?: string | null
+          cep?: string | null
+          divida_ativa?: boolean | null
+          endereco?: string | null
+          fonte?: string | null
+          google_maps_url?: string | null
+          google_place_id?: string | null
+          grupo?: string | null
+          instagram?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          nota_google?: number | null
+          raspado_em?: string | null
+          score_bairro?: number | null
+          score_capacidade?: number | null
+          score_contato?: number | null
+          score_demanda?: number | null
+          score_total?: number | null
+          telefone?: string | null
+          whatsapp?: string | null
+          grupo_provisorio?: boolean
           atualizado_em?: string
           cidade?: string | null
           cnpj?: string | null
@@ -485,6 +666,29 @@ export type Database = {
           uf?: string | null
         }
         Update: {
+          avaliacoes_google?: number | null
+          bairro?: string | null
+          categoria_google?: string | null
+          cep?: string | null
+          divida_ativa?: boolean | null
+          endereco?: string | null
+          fonte?: string | null
+          google_maps_url?: string | null
+          google_place_id?: string | null
+          grupo?: string | null
+          instagram?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          nota_google?: number | null
+          raspado_em?: string | null
+          score_bairro?: number | null
+          score_capacidade?: number | null
+          score_contato?: number | null
+          score_demanda?: number | null
+          score_total?: number | null
+          telefone?: string | null
+          whatsapp?: string | null
+          grupo_provisorio?: boolean
           atualizado_em?: string
           cidade?: string | null
           cnpj?: string | null
@@ -3215,6 +3419,10 @@ export type Database = {
       }
     }
     Functions: {
+      importar_raspagem: {
+        Args: { p_itens: string[]; p_raspagem: string }
+        Returns: number
+      }
       adicionar_produto_proposta: {
         Args: { p_produto: string; p_proposta: string; p_quantidade?: number }
         Returns: string
