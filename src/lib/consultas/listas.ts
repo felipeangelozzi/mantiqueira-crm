@@ -47,6 +47,8 @@ export interface ContatoDaLista {
   cargo: string | null;
   empresa: string | null;
   segmento: string | null;
+  /** Todos os segmentos da clínica; o filtro da prévia olha qualquer um. */
+  segmentos: string[];
   lote: string | null;
   qualidade_email: string;
   score_total: number | null;
@@ -317,7 +319,7 @@ async function contatosDaLista(
   const { data, error: erroContatos } = await supabase
     .from("contatos")
     .select(
-      "id, nome, sobrenome, email, cargo, qualidade_email, empresas(nome, segmento, lote, score_total)",
+      "id, nome, sobrenome, email, cargo, qualidade_email, empresas(nome, segmento, segmentos, lote, score_total)",
     )
     .in("id", ids);
 
@@ -336,6 +338,7 @@ async function contatosDaLista(
     empresas: {
       nome: string;
       segmento: string | null;
+      segmentos: string[] | null;
       lote: string | null;
       score_total: number | null;
     } | null;
@@ -348,6 +351,11 @@ async function contatosDaLista(
     cargo: c.cargo,
     empresa: c.empresas?.nome ?? null,
     segmento: c.empresas?.segmento ?? null,
+    segmentos: c.empresas?.segmentos?.length
+      ? c.empresas.segmentos
+      : c.empresas?.segmento
+        ? [c.empresas.segmento]
+        : [],
     lote: grupoDoLote(c.empresas?.lote),
     qualidade_email: c.qualidade_email,
     score_total: c.empresas?.score_total ?? null,
@@ -363,7 +371,7 @@ function aplicarFiltrosDaPrevia(
 
   const filtradas = linhas.filter((c) => {
     if (f.origem !== "todos" && c.origem !== f.origem) return false;
-    if (f.segmento.length && !f.segmento.includes(c.segmento ?? "")) return false;
+    if (f.segmento.length && !c.segmentos.some((s) => f.segmento.includes(s))) return false;
     if (f.qualidade.length && !f.qualidade.includes(c.qualidade_email)) return false;
     if (!termo) return true;
     const alvo = `${c.nome} ${c.empresa ?? ""} ${c.email ?? ""}`.toLocaleLowerCase(
@@ -540,6 +548,7 @@ export async function buscarContatosParaLista(
       cargo: c.cargo,
       empresa: c.empresa,
       segmento: null,
+      segmentos: [],
       lote: null,
       qualidade_email: c.qualidade_email ?? "nao_avaliado",
       score_total: null,

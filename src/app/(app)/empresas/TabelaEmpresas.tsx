@@ -10,7 +10,7 @@ import { BarraScore, Paginacao, SeloLote } from "@/components/listas/Paginacao";
 import { listarEmpresas } from "@/lib/consultas/empresas";
 import { ultimaAtividade } from "@/lib/datas";
 import { queryDeEmpresas, contarFiltrosEmpresas, type FiltrosEmpresas } from "@/lib/filtros";
-import { ESTAGIO_EMPRESA, SEGMENTO_EMPRESA, rotuloDe } from "@/lib/rotulos";
+import { ESTAGIO_EMPRESA, rotuloDe, textoDosSegmentos } from "@/lib/rotulos";
 
 /** Mesmas colunas do artboard Empresas. */
 const COLUNAS =
@@ -100,7 +100,7 @@ export async function TabelaEmpresas({ filtros }: { filtros: FiltrosEmpresas }) 
                 </div>
               </div>
               <div className="truncate text-texto-2">
-                {rotuloDe(SEGMENTO_EMPRESA, e.segmento, "—")}
+                {textoDosSegmentos(e)}
               </div>
               <div className="text-texto-2">{e.uf ?? "—"}</div>
               <div className="whitespace-nowrap text-texto-2">

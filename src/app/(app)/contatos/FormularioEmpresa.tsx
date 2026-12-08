@@ -21,6 +21,7 @@ import {
   salvarEmpresa,
 } from "./acoes";
 import { CampoLogo, type LogoEscolhido } from "./CampoLogo";
+import { CampoCidade } from "./CampoCidade";
 
 const ENTRADA =
   "h-[38px] w-full rounded-controle border border-linha bg-fundo px-3 text-sm text-texto outline-none focus-visible:outline-2 focus-visible:outline-acento focus-visible:outline-offset-2";
@@ -120,7 +121,9 @@ function Dialogo({
   const [site, setSite] = useState(iniciais?.site ?? "");
   const [cidade, setCidade] = useState(iniciais?.cidade ?? "");
   const [uf, setUf] = useState(iniciais?.uf ?? "");
-  const [segmento, setSegmento] = useState(iniciais?.segmento ?? "");
+  const [segmentos, setSegmentos] = useState<string[]>(
+    iniciais?.segmentos ?? (iniciais?.segmento ? [iniciais.segmento] : []),
+  );
   const [lote, setLote] = useState(iniciais?.lote ?? "");
   const [faixa, setFaixa] = useState(iniciais?.faixaFaturamento ?? "");
   const [estagio, setEstagio] = useState(iniciais?.estagio ?? "lead");
@@ -169,7 +172,8 @@ function Dialogo({
       site,
       cidade,
       uf,
-      segmento,
+      segmento: segmentos[0] ?? "",
+      segmentos,
       lote,
       faixaFaturamento: faixa,
       estagio,
@@ -236,28 +240,26 @@ function Dialogo({
         </header>
 
         <div className="flex flex-col gap-4 px-5 py-4">
-          <div className="flex items-start gap-4">
-            <CampoLogo
-              nome={nome}
-              logoPath={iniciais?.logoPath}
-              escolhido={logo}
-              aoEscolher={setLogo}
-              removido={logoRemovido}
-              aoRemover={setLogoRemovido}
-              desabilitado={pendente}
-              enviando={enviandoLogo}
-            />
-            <div className="min-w-0 flex-1">
-              <TextField
-                rotulo="Nome"
-                value={nome}
-                onChange={(e) => setNome(e.target.value)}
-                placeholder="Rede Alfa Distribuidora"
-                maxLength={160}
-                autoFocus
-              />
-            </div>
-          </div>
+          {/* Nome sozinho na linha: ao lado do logo ele ficava espremido. */}
+          <TextField
+            rotulo="Nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Clínica Bella Estética"
+            maxLength={160}
+            autoFocus
+          />
+
+          <CampoLogo
+            nome={nome}
+            logoPath={iniciais?.logoPath}
+            escolhido={logo}
+            aoEscolher={setLogo}
+            removido={logoRemovido}
+            aoRemover={setLogoRemovido}
+            desabilitado={pendente}
+            enviando={enviandoLogo}
+          />
 
           <div className="grid gap-3 md:grid-cols-2">
             <TextField
@@ -272,7 +274,7 @@ function Dialogo({
               rotulo="Site"
               value={site}
               onChange={(e) => setSite(e.target.value)}
-              placeholder="alfa.com.br"
+              placeholder="clinicabella.com.br"
             />
           </div>
 
@@ -291,51 +293,63 @@ function Dialogo({
             </p>
           ) : null}
 
-          <div className="grid gap-3 md:grid-cols-[1fr_90px]">
-            <TextField
-              rotulo="Cidade"
-              value={cidade}
-              onChange={(e) => setCidade(e.target.value)}
-            />
-            <TextField
-              rotulo="UF"
-              value={uf}
-              onChange={(e) => setUf(e.target.value.toUpperCase().slice(0, 2))}
-              placeholder="SP"
-              maxLength={2}
-            />
-          </div>
+          <CampoCidade
+            cidade={cidade}
+            uf={uf}
+            classeEntrada={ENTRADA}
+            aoMudar={(c, u) => {
+              setCidade(c);
+              setUf(u);
+            }}
+          />
 
-          <div className="grid gap-3 md:grid-cols-2">
-            <Campo rotulo="Segmento">
-              <select
-                value={segmento}
-                onChange={(e) => setSegmento(e.target.value)}
-                className={ENTRADA}
-              >
-                <option value="">Sem segmento</option>
-                {SEGMENTOS.map((s) => (
-                  <option key={s} value={s}>
+          {/* Mais de um segmento: a clínica costuma fazer várias coisas. O
+              primeiro marcado é o principal. */}
+          <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
+            <legend className="mb-1.5 text-[12.5px] text-texto-suave">
+              Segmentos <span className="text-texto-suave">(pode marcar mais de um)</span>
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {SEGMENTOS.map((s) => {
+                const marcado = segmentos.includes(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={marcado}
+                    onClick={() =>
+                      setSegmentos((atual) =>
+                        atual.includes(s) ? atual.filter((x) => x !== s) : [...atual, s],
+                      )
+                    }
+                    className={
+                      "inline-flex h-[32px] cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium focus-visible:outline-2 focus-visible:outline-acento focus-visible:outline-offset-2 " +
+                      (marcado
+                        ? "border-acento bg-tag-fundo text-tag-texto"
+                        : "border-linha bg-fundo text-texto-2")
+                    }
+                  >
+                    {marcado ? <Icone nome="check" tamanho={12} /> : null}
                     {rotuloDe(SEGMENTO_EMPRESA, s)}
-                  </option>
-                ))}
-              </select>
-            </Campo>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
-            <Campo rotulo="Estágio">
-              <select
-                value={estagio}
-                onChange={(e) => setEstagio(e.target.value)}
-                className={ENTRADA}
-              >
-                {ESTAGIOS.map((e) => (
-                  <option key={e} value={e}>
-                    {rotuloDe(ESTAGIO_EMPRESA, e)}
-                  </option>
-                ))}
-              </select>
-            </Campo>
-          </div>
+          <Campo rotulo="Estágio">
+            <select
+              value={estagio}
+              onChange={(e) => setEstagio(e.target.value)}
+              className={ENTRADA}
+            >
+              {ESTAGIOS.map((e) => (
+                <option key={e} value={e}>
+                  {rotuloDe(ESTAGIO_EMPRESA, e)}
+                </option>
+              ))}
+            </select>
+          </Campo>
 
           <div className="grid gap-3 md:grid-cols-2">
             {/* Texto livre com sugestões: o lote do banco não é lista fixa. */}
@@ -344,7 +358,7 @@ function Dialogo({
                 list="lotes-existentes"
                 value={lote}
                 onChange={(e) => setLote(e.target.value)}
-                placeholder="Lote 2 - 138-170km de SJBV"
+                placeholder="piloto-instagram-2026-12"
                 className={ENTRADA}
               />
               <datalist id="lotes-existentes">
@@ -359,7 +373,7 @@ function Dialogo({
                 list="faixas-existentes"
                 value={faixa}
                 onChange={(e) => setFaixa(e.target.value)}
-                placeholder="R$ 4,8 mi a R$ 78 mi"
+                placeholder="Até R$ 360 mil"
                 className={ENTRADA}
               />
               <datalist id="faixas-existentes">

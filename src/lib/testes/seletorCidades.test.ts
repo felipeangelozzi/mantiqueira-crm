@@ -64,3 +64,42 @@ test("região, cidade e grupo vão e voltam pela URL", () => {
   assert.equal(contarFiltrosNegocios(lido), 4);
   assert.deepEqual(lerFiltrosNegocios(new URLSearchParams("grupo=Z,B")).grupo, ["B"]);
 });
+
+import { cidadeDaCarteira } from "../seletorCidades.ts";
+import { dadosDaEmpresa } from "../cadastros.ts";
+
+test("cidade digitada sem acento vira a da carteira, com a UF certa", () => {
+  assert.equal(cidadeDaCarteira("pocos de caldas")?.nome, "Poços de Caldas");
+  assert.equal(cidadeDaCarteira("Limeira", "MG"), null);
+  assert.equal(cidadeDaCarteira("", "SP"), null);
+  const d = dadosDaEmpresa({
+    nome: "Clínica Teste", cnpj: "", site: "", cidade: " sao jose dos campos ", uf: "",
+    segmento: "", lote: "", faixaFaturamento: "", estagio: "lead",
+  });
+  assert.equal(d.cidade, "São José dos Campos");
+  assert.equal(d.uf, "SP");
+  const fora = dadosDaEmpresa({
+    nome: "X", cnpj: "", site: "", cidade: "Curitiba", uf: "pr",
+    segmento: "", lote: "", faixaFaturamento: "", estagio: "lead",
+  });
+  assert.equal(fora.cidade, "Curitiba");
+  assert.equal(fora.uf, "PR");
+});
+
+import { segmentosDaEmpresa, textoDosSegmentos } from "../rotulos.ts";
+
+test("mais de um segmento: o primeiro é o principal e valor estranho sai", () => {
+  const base = { nome: "X", cnpj: "", site: "", cidade: "", uf: "", segmento: "", lote: "", faixaFaturamento: "", estagio: "lead" };
+  const d = dadosDaEmpresa({ ...base, segmentos: ["harmonizacao", "spa", "harmonizacao", "inventado"] });
+  assert.equal(d.segmento, "harmonizacao");
+  assert.deepEqual(d.segmentos, ["harmonizacao", "spa"]);
+  const nenhum = dadosDaEmpresa({ ...base, segmentos: [] });
+  assert.equal(nenhum.segmento, null);
+  assert.deepEqual(nenhum.segmentos, []);
+  const antigo = dadosDaEmpresa({ ...base, segmento: "spa" });
+  assert.equal(antigo.segmento, "spa");
+  assert.equal("segmentos" in antigo, false);
+  assert.deepEqual(segmentosDaEmpresa({ segmentos: [], segmento: "spa" }), ["spa"]);
+  assert.equal(textoDosSegmentos({ segmentos: ["clinica_estetica", "spa"] }), "Clínica de estética, Spa");
+  assert.equal(textoDosSegmentos({ segmentos: null, segmento: null }), "—");
+});

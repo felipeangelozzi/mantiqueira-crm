@@ -2,7 +2,7 @@ import { empresasParaExportar } from "@/lib/consultas/empresas";
 import { formatarDataHora } from "@/lib/datas";
 import { lerFiltrosEmpresas } from "@/lib/filtros";
 import { respostaXlsx } from "@/lib/planilha";
-import { ESTAGIO_EMPRESA, SEGMENTO_EMPRESA, rotuloDe } from "@/lib/rotulos";
+import { ESTAGIO_EMPRESA, rotuloDe, textoDosSegmentos } from "@/lib/rotulos";
 
 /** Exportar Excel da consulta de Empresas: leva o que está filtrado (ADM-30). */
 export async function GET(requisicao: Request) {
@@ -31,7 +31,7 @@ export async function GET(requisicao: Request) {
     linhas: resultado.dados.map((e) => [
       e.nome,
       e.cnpj,
-      rotuloDe(SEGMENTO_EMPRESA, e.segmento, ""),
+      textoDosSegmentos(e, ""),
       e.cidade,
       e.uf,
       e.faixa_faturamento,

@@ -618,6 +618,7 @@ export type Database = {
           origem: string
           razao_social: string | null
           segmento: string | null
+          segmentos: string[]
           site: string | null
           uf: string | null
         }
@@ -660,6 +661,7 @@ export type Database = {
           origem?: string
           razao_social?: string | null
           segmento?: string | null
+          segmentos?: string[]
           site?: string | null
           uf?: string | null
         }
@@ -702,6 +704,7 @@ export type Database = {
           origem?: string
           razao_social?: string | null
           segmento?: string | null
+          segmentos?: string[]
           site?: string | null
           uf?: string | null
         }
@@ -2835,6 +2838,7 @@ export type Database = {
           score_total: number | null
           whatsapp: string | null
           segmento: string | null
+          segmentos: string[] | null
           site: string | null
           uf: string | null
           ultima_atividade_em: string | null
