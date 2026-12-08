@@ -1,5 +1,5 @@
 import { normalizar } from "./texto.ts";
-import type { CidadeDaCarteira } from "./carteiraCidades.ts";
+import { CIDADES_DA_CARTEIRA, type CidadeDaCarteira } from "./carteiraCidades.ts";
 
 /** Como a cidade vai para a consulta do Outscraper: "Pouso Alegre, MG". */
 export function rotuloDaCidade(c: Pick<CidadeDaCarteira, "nome" | "uf">): string {
@@ -54,4 +54,37 @@ export function cidadesJaRaspadas(consultas: readonly string[]): Set<string> {
 export function populacaoCurta(n: number): string {
   if (n >= 10_000) return `${Math.round(n / 1000).toLocaleString("pt-BR")} mil`;
   return `${(n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil`;
+}
+
+/* ------------------------------------------------ Filtro regional (Negócios) */
+
+
+function chaveDoLocal(local: string): string {
+  return normalizar(local).replace(/\s+/g, " ");
+}
+
+const MICRO_POR_LOCAL = new Map(CIDADES_DA_CARTEIRA.map((c) => [chaveDoLocal(rotuloDaCidade(c)), c.microrregiao]));
+
+/** Microrregiões da carteira, das mais populosas para as menores. */
+export const MICRORREGIOES_DA_CARTEIRA: readonly { nome: string; uf: string }[] = agruparCidades(CIDADES_DA_CARTEIRA).map(
+  (g) => ({ nome: g.microrregiao, uf: g.uf }),
+);
+
+/** "Limeira, SP" → "Limeira". Cidade fora da carteira devolve null. */
+export function microrregiaoDoLocal(local: string): string | null {
+  return MICRO_POR_LOCAL.get(chaveDoLocal(local)) ?? null;
+}
+
+/** Todas as cidades ("Cidade, UF") das microrregiões pedidas. */
+export function locaisDasRegioes(regioes: readonly string[]): string[] {
+  const pedidas = new Set(regioes);
+  return CIDADES_DA_CARTEIRA.filter((c) => pedidas.has(c.microrregiao)).map(rotuloDaCidade);
+}
+
+/**
+ * As cidades que o filtro de Negócios procura: as escolhidas uma a uma mais as
+ * das microrregiões. Lista vazia quer dizer "sem filtro regional".
+ */
+export function locaisDoFiltro(regioes: readonly string[], cidades: readonly string[]): string[] {
+  return [...new Set([...cidades, ...locaisDasRegioes(regioes)])];
 }

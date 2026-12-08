@@ -21,7 +21,10 @@ import {
   type FiltrosNegocios as Filtros,
 } from "@/lib/filtros";
 import { NATUREZA_ETAPA, rotuloDe } from "@/lib/rotulos";
-import type { CampoDeEtapa, Etapa, Produto } from "@/lib/consultas/negocios";
+import type { CampoDeEtapa, CidadeDosNegocios, Etapa, Produto } from "@/lib/consultas/negocios";
+import { MICRORREGIOES_DA_CARTEIRA, microrregiaoDoLocal } from "@/lib/seletorCidades";
+
+const ROTULO_DO_GRUPO: Record<string, string> = { A: "Grupo A", B: "Grupo B", C: "Grupo C", sem: "Sem grupo" };
 
 const NATUREZAS = Object.keys(NATUREZA_ETAPA);
 
@@ -48,6 +51,8 @@ export interface FiltrosNegociosProps {
    * porque texto livre não vira seletor.
    */
   camposFiltraveis?: CampoDeEtapa[];
+  /** Cidades das clínicas do funil, com quantos negócios cada uma tem. */
+  cidades?: CidadeDosNegocios[];
 }
 
 function Seletor({
@@ -115,6 +120,7 @@ export function FiltrosNegocios({
   responsaveis,
   meuId,
   camposFiltraveis = [],
+  cidades = [],
 }: FiltrosNegociosProps) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
@@ -126,6 +132,25 @@ export function FiltrosNegocios({
   }
 
   const ativos = contarFiltrosNegocios(filtros);
+
+  // Filtro regional: microrregiões da carteira com a contagem de negócios, e
+  // cidades restritas às microrregiões marcadas (quando há alguma).
+  const porRegiao = new Map<string, number>();
+  for (const c of cidades) {
+    const micro = microrregiaoDoLocal(c.local);
+    if (micro) porRegiao.set(micro, (porRegiao.get(micro) ?? 0) + c.quantos);
+  }
+  const opcoesDeRegiao = MICRORREGIOES_DA_CARTEIRA.filter(
+    (r) => porRegiao.has(r.nome) || filtros.regiao.includes(r.nome),
+  ).map((r) => ({ valor: r.nome, rotulo: `${r.nome} · ${r.uf} (${porRegiao.get(r.nome) ?? 0})` }));
+  const opcoesDeCidade = cidades
+    .filter(
+      (c) =>
+        !filtros.regiao.length ||
+        filtros.regiao.includes(microrregiaoDoLocal(c.local) ?? "") ||
+        filtros.cidade.includes(c.local),
+    )
+    .map((c) => ({ valor: c.local, rotulo: `${c.local} (${c.quantos})` }));
   const souEu = filtros.responsavel.includes("eu");
 
   const etiquetas: Array<{ chave: string; texto: string; remover: () => void }> = [
@@ -148,6 +173,21 @@ export function FiltrosNegocios({
             ? "Sem responsável"
             : (responsaveis.find((r) => r.id === v)?.nome ?? "Responsável"),
       remover: () => ir({ responsavel: filtros.responsavel.filter((x) => x !== v) }),
+    })),
+    ...filtros.regiao.map((v) => ({
+      chave: `reg-${v}`,
+      texto: `Região ${v}`,
+      remover: () => ir({ regiao: filtros.regiao.filter((x) => x !== v) }),
+    })),
+    ...filtros.cidade.map((v) => ({
+      chave: `cid-${v}`,
+      texto: v,
+      remover: () => ir({ cidade: filtros.cidade.filter((x) => x !== v) }),
+    })),
+    ...filtros.grupo.map((v) => ({
+      chave: `gr-${v}`,
+      texto: ROTULO_DO_GRUPO[v] ?? v,
+      remover: () => ir({ grupo: filtros.grupo.filter((x) => x !== v) }),
     })),
     ...filtros.produto.map((v) => ({
       chave: `prod-${v}`,
@@ -189,6 +229,24 @@ export function FiltrosNegocios({
 
   const seletores = (
     <>
+      <Seletor
+        rotulo="Região"
+        opcoes={opcoesDeRegiao}
+        valores={filtros.regiao}
+        aoTrocar={(regiao) => ir({ regiao })}
+      />
+      <Seletor
+        rotulo="Cidade"
+        opcoes={opcoesDeCidade}
+        valores={filtros.cidade}
+        aoTrocar={(cidade) => ir({ cidade })}
+      />
+      <Seletor
+        rotulo="Grupo"
+        opcoes={["A", "B", "C", "sem"].map((g) => ({ valor: g, rotulo: ROTULO_DO_GRUPO[g] }))}
+        valores={filtros.grupo}
+        aoTrocar={(grupo) => ir({ grupo })}
+      />
       <Seletor
         rotulo="Etapa"
         opcoes={etapas.map((e) => ({ valor: e.id, rotulo: e.nome }))}
@@ -317,6 +375,9 @@ export function FiltrosNegocios({
           previsaoAte: "",
           situacao: "abertos",
           semTarefa: false,
+          regiao: [],
+          cidade: [],
+          grupo: [],
           campo: "",
           campoValor: "",
           pagina: 1,

@@ -3095,6 +3095,9 @@ export type Database = {
           empresa_instagram: string | null
           empresa_score: number | null
           empresa_whatsapp: string | null
+          empresa_cidade: string | null
+          empresa_uf: string | null
+          empresa_local: string | null
           aberto: boolean | null
           atualizado_em: string | null
           contato_email: string | null

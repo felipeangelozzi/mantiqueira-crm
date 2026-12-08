@@ -7,6 +7,7 @@ import {
   type FiltrosNegocios,
 } from "@/lib/filtros";
 import type { Tabela, Visao } from "@/lib/supabase/tipos";
+import { locaisDoFiltro } from "@/lib/seletorCidades";
 
 export type NegocioDaLista = Visao<"vw_negocios_lista">;
 export type Negocio = Tabela<"negocios">;
@@ -118,6 +119,21 @@ function aplicarFiltros<T extends Filtravel<T>>(
   if (f.situacao === "fechados") c = c.eq("aberto", false);
 
   if (f.semTarefa) c = c.eq("sem_tarefa", true);
+
+  // Filtro regional: microrregiões viram a lista das cidades delas.
+  const locais = locaisDoFiltro(f.regiao, f.cidade);
+  if (locais.length) c = c.in("empresa_local", locais);
+
+  if (f.grupo.length) {
+    const letras = f.grupo.filter((g) => g !== "sem");
+    if (f.grupo.includes("sem") && letras.length) {
+      c = c.or(`empresa_grupo.is.null,empresa_grupo.in.(${letras.join(",")})`);
+    } else if (f.grupo.includes("sem")) {
+      c = c.is("empresa_grupo", null);
+    } else {
+      c = c.in("empresa_grupo", letras);
+    }
+  }
 
   // Filtro por campo de etapa: os ids vêm de `negocio_valores`, porque o
   // PostgREST não junta a tabela com a view. Lista vazia não acha nada, que é
@@ -870,6 +886,40 @@ export async function motivosAtivos(fonte?: FonteDoCliente): Promise<MotivoPerda
   } catch (erro) {
     if (ehSinalDoNext(erro)) throw erro;
     registrarFalha("motivosAtivos", erro);
+    return [];
+  }
+}
+
+export interface CidadeDosNegocios {
+  /** "Cidade, UF", como em empresa_local. */
+  local: string;
+  quantos: number;
+}
+
+/**
+ * As cidades que aparecem nos negócios do funil, com a contagem, para o
+ * seletor de cidade do filtro regional. Lê só a coluna empresa_local.
+ */
+export async function cidadesDosNegocios(funil: string, fonte?: FonteDoCliente): Promise<CidadeDosNegocios[]> {
+  try {
+    if (!funil) return [];
+    const supabase = await resolverCliente(fonte);
+    const { data, error } = await supabase
+      .from("vw_negocios_lista")
+      .select("empresa_local")
+      .eq("funil_id", funil)
+      .not("empresa_local", "is", null)
+      .limit(20000);
+    if (error) throw error;
+    const contagem = new Map<string, number>();
+    for (const linha of data ?? []) {
+      const local = linha.empresa_local as string | null;
+      if (local) contagem.set(local, (contagem.get(local) ?? 0) + 1);
+    }
+    return [...contagem].map(([local, quantos]) => ({ local, quantos })).sort((a, b) => a.local.localeCompare(b.local, "pt-BR"));
+  } catch (erro) {
+    if (ehSinalDoNext(erro)) throw erro;
+    registrarFalha("cidadesDosNegocios", erro);
     return [];
   }
 }

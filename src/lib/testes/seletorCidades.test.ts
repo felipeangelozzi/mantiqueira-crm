@@ -34,3 +34,33 @@ test("população curta", () => {
   assert.equal(populacaoCurta(697054), "697 mil");
   assert.equal(populacaoCurta(8412), "8,4 mil");
 });
+
+import { lerFiltrosNegocios, queryDeNegocios, contarFiltrosNegocios, FILTROS_NEGOCIOS_PADRAO } from "../filtros.ts";
+import { locaisDoFiltro, microrregiaoDoLocal, MICRORREGIOES_DA_CARTEIRA } from "../seletorCidades.ts";
+
+test("cidade da clínica acha a microrregião, com ou sem acento", () => {
+  assert.equal(microrregiaoDoLocal("Limeira, SP"), "Limeira");
+  assert.equal(microrregiaoDoLocal("pocos de caldas, mg"), "Poços de Caldas");
+  assert.equal(microrregiaoDoLocal("Curitiba, PR"), null);
+  assert.equal(MICRORREGIOES_DA_CARTEIRA.length, 14);
+});
+
+test("filtro regional junta cidades soltas e as da microrregião, sem repetir", () => {
+  const locais = locaisDoFiltro(["Pouso Alegre"], ["Pouso Alegre, MG", "Limeira, SP"]);
+  assert.equal(locais.filter((l) => l === "Pouso Alegre, MG").length, 1);
+  assert.ok(locais.includes("Limeira, SP"));
+  assert.equal(locais.length, 21);
+  assert.deepEqual(locaisDoFiltro([], []), []);
+});
+
+test("região, cidade e grupo vão e voltam pela URL", () => {
+  const f = { ...FILTROS_NEGOCIOS_PADRAO, regiao: ["Poços de Caldas"], cidade: ["Limeira, SP"], grupo: ["A", "sem"] };
+  const q = queryDeNegocios(f);
+  assert.ok(q.includes("cidade=Limeira%2FSP"));
+  const lido = lerFiltrosNegocios(new URLSearchParams(q.slice(1)));
+  assert.deepEqual(lido.regiao, ["Poços de Caldas"]);
+  assert.deepEqual(lido.cidade, ["Limeira, SP"]);
+  assert.deepEqual(lido.grupo, ["A", "sem"]);
+  assert.equal(contarFiltrosNegocios(lido), 4);
+  assert.deepEqual(lerFiltrosNegocios(new URLSearchParams("grupo=Z,B")).grupo, ["B"]);
+});

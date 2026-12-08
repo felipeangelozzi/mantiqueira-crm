@@ -15,6 +15,7 @@ import {
 import { SeloSomenteLeitura } from "@/components/ui";
 import { logosDasEmpresas } from "@/lib/consultas/empresas";
 import {
+  cidadesDosNegocios,
   kanbanDoFunil,
   motivosAtivos,
   opcoesDeNegocios,
@@ -68,9 +69,8 @@ export default async function PaginaNegocios({
   const hrefDaLista = `/negocios${queryDeNegocios(comFunil)}`;
 
   // Só lista e sim/não viram filtro: os dois têm valores fechados.
-  const camposFiltraveis = (await camposDoFunil(funilAtual)).filter((c) =>
-    ehFiltravel(c.tipo),
-  );
+  const [campos, cidades] = await Promise.all([camposDoFunil(funilAtual), cidadesDosNegocios(funilAtual)]);
+  const camposFiltraveis = campos.filter((c) => ehFiltravel(c.tipo));
 
   const acoes = (
     <div className="flex flex-wrap items-center gap-2">
@@ -156,6 +156,7 @@ export default async function PaginaNegocios({
         responsaveis={opcoes.responsaveis}
         meuId={meuId}
         camposFiltraveis={camposFiltraveis}
+        cidades={cidades}
       />
 
       {/* A chave refaz o Suspense a cada mudança de filtro, para o esqueleto

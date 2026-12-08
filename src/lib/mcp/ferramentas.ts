@@ -1,5 +1,6 @@
 import "server-only";
 import type { McpServer } from "@modelcontextprotocol/server";
+import { microrregiaoDoLocal } from "@/lib/seletorCidades";
 import {
   FILTROS_CONTATOS_PADRAO,
   FILTROS_EMPRESAS_PADRAO,
@@ -461,11 +462,11 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
     "listar_negocios",
     {
       title: "Listar negócios",
-      description: `Os negócios do funil, na ordem das etapas. Sem situação, traz só os abertos, como a tela de Negócios. O campo valorPotencial é o ${AVISO_RAP}`,
+      description: `Os negócios do funil, na ordem das etapas. Sem situação, traz só os abertos, como a tela de Negócios. Filtra por região (microrregião da carteira), cidade e grupo da clínica. O campo valorPotencial é o ${AVISO_RAP}`,
       inputSchema: p.listarNegociosParams,
       annotations: { readOnlyHint: true },
     },
-    async ({ funil, etapa, texto, situacao, limite }) => {
+    async ({ funil, etapa, texto, situacao, regiao, cidade, grupo, limite }) => {
       const pagina = await paginar(
         (n) =>
           listarNegocios(
@@ -475,6 +476,9 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
               etapa: etapa ? [etapa] : [],
               busca: texto ?? "",
               situacao,
+              regiao: regiao ?? [],
+              cidade: cidade ?? [],
+              grupo: grupo ?? [],
               pagina: n,
             },
             userId,
@@ -1201,6 +1205,9 @@ function resumoDeNegocio(n: LinhaDeNegocio) {
     titulo: n.titulo,
     empresa: n.empresa_nome,
     empresaId: n.empresa_id,
+    cidade: n.empresa_local,
+    regiao: n.empresa_local ? microrregiaoDoLocal(n.empresa_local) : null,
+    grupo: n.empresa_grupo,
     contato: n.contato_nome,
     funil: n.funil_nome,
     etapa: n.etapa_nome,

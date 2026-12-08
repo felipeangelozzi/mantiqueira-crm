@@ -499,6 +499,9 @@ const ORDENS_NEGOCIOS_ANTIGAS: Record<string, OrdemNegocios> = {
   fap: "rap",
 };
 
+export const GRUPOS_DA_CLINICA = ["A", "B", "C", "sem"] as const;
+export type GrupoDaClinica = (typeof GRUPOS_DA_CLINICA)[number];
+
 export interface FiltrosNegocios {
   busca: string;
   funil: string;
@@ -513,6 +516,12 @@ export interface FiltrosNegocios {
   situacao: "todos" | "abertos" | "fechados";
   /** Só os negócios sem tarefa em aberto. */
   semTarefa: boolean;
+  /** Microrregiões da carteira (nome), que viram a lista de cidades delas. */
+  regiao: string[];
+  /** Cidades da clínica, no formato "Cidade, UF". */
+  cidade: string[];
+  /** Grupo da clínica: A, B, C ou "sem". */
+  grupo: string[];
   /** Filtro por um campo de etapa do tipo lista ou sim/não: id do campo. */
   campo: string;
   /** O valor procurado nesse campo. Em sim/não, "sim" ou "nao". */
@@ -533,6 +542,9 @@ export const FILTROS_NEGOCIOS_PADRAO: FiltrosNegocios = {
   previsaoAte: "",
   situacao: "abertos",
   semTarefa: false,
+  regiao: [],
+  cidade: [],
+  grupo: [],
   campo: "",
   campoValor: "",
   pagina: 1,
@@ -565,6 +577,10 @@ export function lerFiltrosNegocios(entrada: Entrada): FiltrosNegocios {
     situacao:
       situacao === "todos" || situacao === "fechados" ? situacao : "abertos",
     semTarefa: lerUm(entrada, "sem_tarefa") === "1",
+    regiao: lerLista(entrada, "regiao"),
+    // Na URL a cidade vai como "Limeira/SP", porque a vírgula separa a lista.
+    cidade: lerLista(entrada, "cidade").map((c) => c.replace(/\s*\/\s*/, ", ")),
+    grupo: lerLista(entrada, "grupo").filter((g) => GRUPOS_DA_CLINICA.includes(g as GrupoDaClinica)),
     campo: lerUm(entrada, "campo").trim(),
     campoValor: lerUm(entrada, "campo_valor").trim(),
     pagina: Math.max(1, lerInteiro(entrada, "pagina", 1)),
@@ -585,6 +601,9 @@ export function queryDeNegocios(f: FiltrosNegocios): string {
     previsao_ate: f.previsaoAte,
     situacao: f.situacao === "abertos" ? null : f.situacao,
     sem_tarefa: f.semTarefa ? "1" : null,
+    regiao: f.regiao,
+    cidade: f.cidade.map((c) => c.replace(/,\s*/, "/")),
+    grupo: f.grupo,
     campo: f.campo,
     campo_valor: f.campoValor,
     pagina: f.pagina > 1 ? f.pagina : null,
@@ -604,6 +623,9 @@ export function contarFiltrosNegocios(f: FiltrosNegocios): number {
     (f.previsaoDe || f.previsaoAte ? 1 : 0) +
     (f.situacao === "abertos" ? 0 : 1) +
     (f.semTarefa ? 1 : 0) +
+    f.regiao.length +
+    f.cidade.length +
+    f.grupo.length +
     (f.campo && f.campoValor ? 1 : 0)
   );
 }
