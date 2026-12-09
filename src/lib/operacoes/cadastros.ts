@@ -4,7 +4,9 @@ import { mensagemDoBanco } from "@/lib/erroBanco";
 import {
   dadosDaEmpresa,
   dadosDoContato,
+  instagramValido,
   normalizarEmail,
+  whatsappValido,
   type ContatoDigitado,
   type EmpresaDigitada,
 } from "@/lib/cadastros";
@@ -189,6 +191,12 @@ export function conferirEmpresa(dados: EmpresaDigitada): string | null {
   }
   if (dados.uf.trim() && dados.uf.trim().length !== 2) {
     return "A UF tem duas letras.";
+  }
+  if (dados.instagram !== undefined && !instagramValido(dados.instagram)) {
+    return "Instagram inválido. Use @perfil ou o link do perfil.";
+  }
+  if (dados.whatsapp !== undefined && !whatsappValido(dados.whatsapp)) {
+    return "WhatsApp inválido. Use DDD e número, como (12) 99123-4567.";
   }
   if (
     dados.score != null &&
@@ -450,6 +458,8 @@ export async function atualizarEmpresa(
     ...(mudancas.razaoSocial !== undefined ? { razaoSocial: mudancas.razaoSocial } : {}),
     ...(mudancas.score !== undefined ? { score: mudancas.score } : {}),
     ...(mudancas.descricao !== undefined ? { descricao: mudancas.descricao } : {}),
+    ...(mudancas.instagram !== undefined ? { instagram: mudancas.instagram } : {}),
+    ...(mudancas.whatsapp !== undefined ? { whatsapp: mudancas.whatsapp } : {}),
   };
 
   return salvarEmpresa(id, completo, supabase);

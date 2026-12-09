@@ -323,6 +323,8 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
           razaoSocial: empresa.razao_social,
           cnpj: empresa.cnpj,
           site: empresa.site,
+          instagram: empresa.instagram,
+          whatsapp: empresa.whatsapp,
           cidade: empresa.cidade,
           uf: empresa.uf,
           segmentos: textoDosSegmentos(empresa, "") || undefined,
