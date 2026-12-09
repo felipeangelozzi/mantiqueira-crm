@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { COR_DO_GRUPO, linkDoInstagram } from "@/lib/regiao";
+import { COR_DO_GRUPO } from "@/lib/regiao";
+import { LinkInstagram } from "@/components/ui/LinkInstagram";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import {
@@ -383,16 +384,10 @@ function Cartao({
           </span>
         ) : null}
       </p>
-      {linkDoInstagram(negocio.empresa_instagram) ? (
-        <a
-          href={linkDoInstagram(negocio.empresa_instagram)!}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block truncate text-[11.5px] text-acento underline-offset-4 hover:underline"
-        >
-          {negocio.empresa_instagram}
-        </a>
-      ) : null}
+      <LinkInstagram
+        instagram={negocio.empresa_instagram}
+        className="block truncate text-[11.5px] text-acento underline-offset-4 hover:underline"
+      />
 
       {/* O valor potencial (a soma dos equipamentos) é o valor principal do
           negócio. Na prospecção ele ainda é zero: só aparece quando há equipamento. */}
