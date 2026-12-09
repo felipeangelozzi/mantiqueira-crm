@@ -3,6 +3,7 @@
 -- Tela: /negocios/prospeccao. Permissão: a mesma da área Negócios (ver = visualiza, mexer em meta e ajustes = edita).
 -- A atividade é contada pelo movimento do card no funil "Prospecção Instagram" (negocio_historico):
 -- um movimento conta para toda etapa que ele cruzou (Raspada -> Direct enviado conta como seguida e como direct).
+-- 09/12 (correção): card movido por engano e trazido de volta deixa de contar.
 begin;
 
 -- 1. Ajustes do placar (uma linha só)
@@ -73,23 +74,38 @@ et as (
   join f on f.id = e.funil_id
 ),
 h as (
-  select (h.em at time zone 'America/Sao_Paulo')::date as dia,
-         h.negocio_id,
+  -- Todo o histórico do funil: a passagem só vale se não foi desfeita depois.
+  select h.negocio_id,
+         h.em,
          coalesce(de.ordem, 0) as ordem_de,
+         coalesce(de.natureza = 'perdido', false) as de_perdido,
          para.ordem as ordem_para,
          para.natureza as natureza_para
   from public.negocio_historico h
   join et para on para.id = h.etapa_para
   left join et de on de.id = h.etapa_de
-  where h.em >= (p_inicio::timestamp at time zone 'America/Sao_Paulo')
-    and h.em <  ((p_fim + 1)::timestamp at time zone 'America/Sao_Paulo')
+),
+cruzamentos as (
+  -- Saldo por negócio e etapa: +1 a cada vez que o card cruzou a etapa para a frente,
+  -- -1 a cada vez que voltou para antes dela (mover por engano e desfazer zera).
+  -- Ir para Descartada não desfaz nada; sair de Descartada não conta de novo.
+  select h.negocio_id, et.ordem,
+         sum(case when et.ordem > h.ordem_de and et.ordem <= h.ordem_para then 1 else -1 end) as saldo,
+         max(h.em) filter (where et.ordem > h.ordem_de and et.ordem <= h.ordem_para) as ultima
+  from h
+  join et on et.natureza <> 'perdido'
+         and h.natureza_para <> 'perdido'
+         and ((et.ordem > h.ordem_de and et.ordem <= h.ordem_para)
+              or (not h.de_perdido and et.ordem > h.ordem_para and et.ordem <= h.ordem_de))
+  group by h.negocio_id, et.ordem
 ),
 passagens as (
-  select h.dia, et.ordem, count(distinct h.negocio_id)::int as qtd
-  from h
-  join et on et.natureza <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para
-  where h.natureza_para <> 'perdido'
-  group by h.dia, et.ordem
+  select (c.ultima at time zone 'America/Sao_Paulo')::date as dia, c.ordem, count(*)::int as qtd
+  from cruzamentos c
+  where c.saldo > 0
+    and c.ultima >= (p_inicio::timestamp at time zone 'America/Sao_Paulo')
+    and c.ultima <  ((p_fim + 1)::timestamp at time zone 'America/Sao_Paulo')
+  group by 1, 2
 ),
 estoque as (
   select et.ordem,
