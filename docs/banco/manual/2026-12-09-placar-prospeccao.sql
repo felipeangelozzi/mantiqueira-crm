@@ -4,6 +4,7 @@
 -- A atividade é contada pelo movimento do card no funil "Prospecção Instagram" (negocio_historico):
 -- um movimento conta para toda etapa que ele cruzou (Raspada -> Direct enviado conta como seguida e como direct).
 -- 09/12 (correção): card movido por engano e trazido de volta deixa de contar.
+-- 09/12 (correção 2): a função passou a security definer para não estourar o tempo do banco.
 begin;
 
 -- 1. Ajustes do placar (uma linha só)
@@ -16,7 +17,7 @@ create table if not exists public.prospeccao_config (
   corte_bloqueio_pct integer not null default 50 check (corte_bloqueio_pct between 0 and 100),
   dias_bloqueio integer not null default 3 check (dias_bloqueio between 0 and 30),
   dias_prospeccao integer[] not null default '{1,2,3,4,5}',
-  taxas_meta jsonb not null default '{"Aquecendo":100,"Direct enviado":90,"Respondeu":15,"Ligação":60,"Simulação":40,"Pré-análise":60,"Demonstração":70,"Passada à Cromatic":60}',
+  taxas_meta jsonb not null default '{"Aquecendo":100,"Direct enviado":90,"Respondeu":15,"Ligação":60,"Simulação":40,"Pré-análise":60,"Demonstração":70,"Ganho":60}',
   atualizado_em timestamptz not null default now(),
   atualizado_por uuid default auth.uid()
 );
@@ -63,8 +64,11 @@ create or replace function public.prospeccao_painel(p_inicio date, p_fim date)
 returns jsonb
 language sql
 stable
+security definer
 set search_path to ''
 as $function$
+-- Security definer: devolve só contagens, para quem vê a área Negócios. Antes era
+-- security invoker, e o RLS linha a linha do histórico estourava o tempo do banco.
 with f as (
   select id from public.funis where nome = 'Prospecção Instagram'
 ),
@@ -73,30 +77,47 @@ et as (
   from public.funil_etapas e
   join f on f.id = e.funil_id
 ),
-h as (
+hist as materialized (
+  select h.negocio_id, h.em, h.etapa_de, h.etapa_para
+  from public.negocio_historico h
+  where h.etapa_para in (select id from et)
+),
+h as materialized (
   -- Todo o histórico do funil: a passagem só vale se não foi desfeita depois.
   select h.negocio_id,
          h.em,
          coalesce(de.ordem, 0) as ordem_de,
          coalesce(de.natureza = 'perdido', false) as de_perdido,
+         coalesce(de.natureza = 'ganho', false) as de_ganho,
+         -- De onde veio o movimento que levou o card à etapa de origem deste.
+         lag(coalesce(de.ordem, 0)) over (partition by h.negocio_id order by h.em) as entrou_de,
          para.ordem as ordem_para,
          para.natureza as natureza_para
-  from public.negocio_historico h
+  from hist h
   join et para on para.id = h.etapa_para
   left join et de on de.id = h.etapa_de
 ),
 cruzamentos as (
   -- Saldo por negócio e etapa: +1 a cada vez que o card cruzou a etapa para a frente,
   -- -1 a cada vez que voltou para antes dela (mover por engano e desfazer zera).
-  -- Ir para Descartada não desfaz nada; sair de Descartada não conta de novo.
+  -- Ir para Descartada não desfaz nada, a não ser vindo direto do Ganho (engano);
+  -- sair de Descartada não conta de novo.
   select h.negocio_id, et.ordem,
-         sum(case when et.ordem > h.ordem_de and et.ordem <= h.ordem_para then 1 else -1 end) as saldo,
-         max(h.em) filter (where et.ordem > h.ordem_de and et.ordem <= h.ordem_para) as ultima
+         sum(case when h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para
+                  then 1 else -1 end) as saldo,
+         max(h.em) filter (where h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para) as ultima
   from h
   join et on et.natureza <> 'perdido'
-         and h.natureza_para <> 'perdido'
-         and ((et.ordem > h.ordem_de and et.ordem <= h.ordem_para)
-              or (not h.de_perdido and et.ordem > h.ordem_para and et.ordem <= h.ordem_de))
+         and (
+           -- ida
+           (h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para)
+           -- volta para uma etapa anterior
+           or (h.natureza_para <> 'perdido' and not h.de_perdido
+               and et.ordem > h.ordem_para and et.ordem <= h.ordem_de)
+           -- Ganho seguido de Descartada: foi engano, desfaz o pulo que levou ao Ganho
+           or (h.natureza_para = 'perdido' and h.de_ganho
+               and et.ordem > coalesce(h.entrou_de, 0) and et.ordem <= h.ordem_de)
+         )
   group by h.negocio_id, et.ordem
 ),
 passagens as (
@@ -124,8 +145,7 @@ estoque as (
 mov as (
   select h.etapa_para, h.em,
          lead(h.em) over (partition by h.negocio_id order by h.em) as saiu
-  from public.negocio_historico h
-  where h.etapa_para in (select id from et)
+  from hist h
 ),
 tempos as (
   select et.ordem,
@@ -146,7 +166,7 @@ descartes as (
     and coalesce(n.fechado_em, n.etapa_desde) <  ((p_fim + 1)::timestamp at time zone 'America/Sao_Paulo')
   group by 1
 )
-select jsonb_build_object(
+select case when not public.pode('negocios', 'visualiza') then null else jsonb_build_object(
   'funilId', (select id from f limit 1),
   'etapas', (select coalesce(jsonb_agg(jsonb_build_object(
                  'id', id, 'nome', nome, 'ordem', ordem, 'natureza', natureza, 'diasLimite', dias_limite)
@@ -160,7 +180,7 @@ select jsonb_build_object(
                  order by ordem), '[]'::jsonb) from tempos),
   'descartes', (select coalesce(jsonb_agg(jsonb_build_object('motivo', motivo, 'qtd', qtd)
                  order by qtd desc), '[]'::jsonb) from descartes)
-);
+) end;
 $function$;
 
 revoke all on function public.prospeccao_painel(date, date) from public, anon;

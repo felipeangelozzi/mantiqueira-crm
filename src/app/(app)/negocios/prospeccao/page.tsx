@@ -172,7 +172,7 @@ function Conteudo({ placar, edita }: { placar: Placar; edita: boolean }) {
       <Secao titulo="Mês">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <KpiCard
-            rotulo="Passadas à Cromatic"
+            rotulo="Ganhos"
             valor={mes.passadas}
             sufixo={placar.metaPassadas ? `/ ${placar.metaPassadas}` : undefined}
             progresso={placar.metaPassadas ? mes.passadas / placar.metaPassadas : undefined}
@@ -207,7 +207,7 @@ function Conteudo({ placar, edita }: { placar: Placar; edita: boolean }) {
             <FormularioMeta atual={placar.metaPassadas} podeEditar={edita} />
             {conta ? (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <Numero valor={`1 a cada ${conta.directsPorPassada}`} rotulo="primeiras mensagens vira clínica passada" />
+                <Numero valor={`1 a cada ${conta.directsPorPassada}`} rotulo="primeiras mensagens vira um Ganho" />
                 <Numero valor={conta.directsNoMes} rotulo="primeiras mensagens no mês" />
                 <Numero valor={`${conta.directsPorDia} / dia`} rotulo={`mensagens em ${conta.diasNoMes} dias de prospecção`} />
                 <Numero valor={`${conta.seguidasPorDia} / dia`} rotulo="seguidas para alimentar as mensagens" />

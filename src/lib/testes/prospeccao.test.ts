@@ -34,7 +34,7 @@ const NOMES = [
   "Simulação",
   "Pré-análise",
   "Demonstração",
-  "Passada à Cromatic",
+  "Ganho",
   "Descartada",
 ];
 
@@ -108,7 +108,7 @@ test("sem amostra a taxa usada é a meta; com amostra é a real", () => {
   assert.equal(gargalo(t2)?.nome, "Respondeu");
 });
 
-test("conta reversa: 8 passadas pedem ~42 directs e ~47 seguidas por dia (exemplo da proposta)", () => {
+test("conta reversa: 8 ganhos pedem ~42 directs e ~47 seguidas por dia (exemplo da proposta)", () => {
   const taxas = taxasDoFunil([], ETAPAS, CONFIG);
   const c = contaReversa(8, taxas, 21)!;
   assert.equal(c.directsPorPassada, 110);
