@@ -369,6 +369,12 @@ export const criarEmpresaParams = z.object({
   cidade: texto(120).optional(),
   uf: UF.optional(),
   site: texto(300).optional(),
+  instagram: texto(300)
+    .optional()
+    .describe("Perfil do Instagram: @perfil, perfil ou o link. Grava como @perfil. Texto vazio apaga."),
+  whatsapp: texto(40)
+    .optional()
+    .describe("WhatsApp com DDD, como (12) 99123-4567. Grava só os dígitos, com 55. Texto vazio apaga."),
   segmento: z.enum(Object.keys(SEGMENTO_EMPRESA) as [string, ...string[]]).optional(),
   lote: texto(120).optional(),
   score: z.number().int().min(0).max(100).optional(),
@@ -404,6 +410,12 @@ export const atualizarEmpresaParams = z.object({
   cidade: texto(120).optional(),
   uf: UF.optional(),
   site: texto(300).optional(),
+  instagram: texto(300)
+    .optional()
+    .describe("Perfil do Instagram: @perfil, perfil ou o link. Grava como @perfil. Texto vazio apaga."),
+  whatsapp: texto(40)
+    .optional()
+    .describe("WhatsApp com DDD, como (12) 99123-4567. Grava só os dígitos, com 55. Texto vazio apaga."),
   segmento: z.enum(Object.keys(SEGMENTO_EMPRESA) as [string, ...string[]]).optional(),
   lote: texto(120).optional(),
   score: z.number().int().min(0).max(100).optional(),

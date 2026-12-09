@@ -10,6 +10,7 @@
 import { normalizarCnpj } from "./filtros.ts";
 import { cidadeDaCarteira } from "./seletorCidades.ts";
 import { SEGMENTO_EMPRESA } from "./rotulos.ts";
+import { perfilDoInstagram } from "./raspagem.ts";
 
 /* ----------------------------------------------------------- Duplicados */
 
@@ -168,6 +169,12 @@ export interface EmpresaDigitada {
   razaoSocial?: string;
   score?: number | null;
   descricao?: string;
+  /**
+   * Instagram e WhatsApp: a raspagem preenche, e a tela e o MCP corrigem.
+   * Ausente quer dizer "não mexa"; texto vazio apaga.
+   */
+  instagram?: string;
+  whatsapp?: string;
 }
 
 export interface EmpresaParaGravar {
@@ -184,6 +191,8 @@ export interface EmpresaParaGravar {
   razao_social?: string | null;
   score_total?: number | null;
   descricao?: string | null;
+  instagram?: string | null;
+  whatsapp?: string | null;
 }
 
 /** 12.345.678/0001-95, que é como o banco já guarda os CNPJ importados. */
@@ -219,7 +228,40 @@ export function dadosDaEmpresa(digitada: EmpresaDigitada): EmpresaParaGravar {
     ...(digitada.descricao !== undefined
       ? { descricao: digitada.descricao.trim() || null }
       : {}),
+    ...(digitada.instagram !== undefined
+      ? { instagram: instagramParaGravar(digitada.instagram) }
+      : {}),
+    ...(digitada.whatsapp !== undefined
+      ? { whatsapp: whatsappParaGravar(digitada.whatsapp) }
+      : {}),
   };
+}
+
+/**
+ * "@perfil" em minúsculas, como a raspagem grava, a partir de "perfil",
+ * "@perfil" ou do link do perfil. Vazio vira null; o que não parece perfil
+ * também (quem barra antes é `instagramValido`).
+ */
+export function instagramParaGravar(bruto: string): string | null {
+  const v = bruto.trim();
+  if (!v) return null;
+  return perfilDoInstagram(v, v.startsWith("@") ? v : `@${v.replace(/\/+$/, "")}`);
+}
+
+export function instagramValido(bruto: string): boolean {
+  return !bruto.trim() || instagramParaGravar(bruto) !== null;
+}
+
+/** Só dígitos, com o 55 na frente: DDD + número, celular ou fixo. */
+export function whatsappParaGravar(bruto: string): string | null {
+  let d = bruto.replace(/\D/g, "");
+  if (!d) return null;
+  if (d.startsWith("55") && (d.length === 12 || d.length === 13)) d = d.slice(2);
+  return d.length === 10 || d.length === 11 ? `55${d}` : null;
+}
+
+export function whatsappValido(bruto: string): boolean {
+  return !bruto.trim() || whatsappParaGravar(bruto) !== null;
 }
 
 /**
