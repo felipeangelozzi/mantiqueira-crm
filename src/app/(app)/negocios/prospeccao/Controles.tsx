@@ -37,7 +37,7 @@ export function FormularioMeta({ atual, podeEditar }: { atual: number | null; po
   return (
     <form onSubmit={salvar} className="flex flex-wrap items-end gap-2">
       <TextField
-        rotulo="Meta do mês: clínicas passadas à Cromatic"
+        rotulo="Meta do mês: Ganhos (clínicas passadas à Cromatic)"
         type="number"
         min={0}
         max={1000}

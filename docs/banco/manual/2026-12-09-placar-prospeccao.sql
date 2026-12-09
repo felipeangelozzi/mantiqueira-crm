@@ -17,7 +17,7 @@ create table if not exists public.prospeccao_config (
   corte_bloqueio_pct integer not null default 50 check (corte_bloqueio_pct between 0 and 100),
   dias_bloqueio integer not null default 3 check (dias_bloqueio between 0 and 30),
   dias_prospeccao integer[] not null default '{1,2,3,4,5}',
-  taxas_meta jsonb not null default '{"Aquecendo":100,"Direct enviado":90,"Respondeu":15,"Ligação":60,"Simulação":40,"Pré-análise":60,"Demonstração":70,"Passada à Cromatic":60}',
+  taxas_meta jsonb not null default '{"Aquecendo":100,"Direct enviado":90,"Respondeu":15,"Ligação":60,"Simulação":40,"Pré-análise":60,"Demonstração":70,"Ganho":60}',
   atualizado_em timestamptz not null default now(),
   atualizado_por uuid default auth.uid()
 );
@@ -88,6 +88,9 @@ h as materialized (
          h.em,
          coalesce(de.ordem, 0) as ordem_de,
          coalesce(de.natureza = 'perdido', false) as de_perdido,
+         coalesce(de.natureza = 'ganho', false) as de_ganho,
+         -- De onde veio o movimento que levou o card à etapa de origem deste.
+         lag(coalesce(de.ordem, 0)) over (partition by h.negocio_id order by h.em) as entrou_de,
          para.ordem as ordem_para,
          para.natureza as natureza_para
   from hist h
@@ -97,15 +100,24 @@ h as materialized (
 cruzamentos as (
   -- Saldo por negócio e etapa: +1 a cada vez que o card cruzou a etapa para a frente,
   -- -1 a cada vez que voltou para antes dela (mover por engano e desfazer zera).
-  -- Ir para Descartada não desfaz nada; sair de Descartada não conta de novo.
+  -- Ir para Descartada não desfaz nada, a não ser vindo direto do Ganho (engano);
+  -- sair de Descartada não conta de novo.
   select h.negocio_id, et.ordem,
-         sum(case when et.ordem > h.ordem_de and et.ordem <= h.ordem_para then 1 else -1 end) as saldo,
-         max(h.em) filter (where et.ordem > h.ordem_de and et.ordem <= h.ordem_para) as ultima
+         sum(case when h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para
+                  then 1 else -1 end) as saldo,
+         max(h.em) filter (where h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para) as ultima
   from h
   join et on et.natureza <> 'perdido'
-         and h.natureza_para <> 'perdido'
-         and ((et.ordem > h.ordem_de and et.ordem <= h.ordem_para)
-              or (not h.de_perdido and et.ordem > h.ordem_para and et.ordem <= h.ordem_de))
+         and (
+           -- ida
+           (h.natureza_para <> 'perdido' and et.ordem > h.ordem_de and et.ordem <= h.ordem_para)
+           -- volta para uma etapa anterior
+           or (h.natureza_para <> 'perdido' and not h.de_perdido
+               and et.ordem > h.ordem_para and et.ordem <= h.ordem_de)
+           -- Ganho seguido de Descartada: foi engano, desfaz o pulo que levou ao Ganho
+           or (h.natureza_para = 'perdido' and h.de_ganho
+               and et.ordem > coalesce(h.entrou_de, 0) and et.ordem <= h.ordem_de)
+         )
   group by h.negocio_id, et.ordem
 ),
 passagens as (

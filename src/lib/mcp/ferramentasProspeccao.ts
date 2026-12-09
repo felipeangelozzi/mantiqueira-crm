@@ -21,7 +21,7 @@ export function registrarFerramentasDeProspeccao(server: McpServer, conexao: Con
     {
       title: "Placar de prospecção",
       description:
-        "O placar do dia no funil Prospecção Instagram, no estilo Receita Previsível: seguidas, primeiras mensagens (directs), respostas e ligações de hoje contra a meta do dia (limitada pelo teto do Instagram), a fila de hoje, o mês (passadas à Cromatic contra a meta e projeção), a conta de trás para frente, a conversão de cada etapa nos últimos 30 dias com o gargalo e quantas clínicas A/B ainda não foram tocadas. Tudo é contado pelo movimento do card.",
+        "O placar do dia no funil Prospecção Instagram, no estilo Receita Previsível: seguidas, primeiras mensagens (directs), respostas e ligações de hoje contra a meta do dia (limitada pelo teto do Instagram), a fila de hoje, o mês (Ganhos, isto é, clínicas passadas à Cromatic, contra a meta e projeção), a conta de trás para frente, a conversão de cada etapa nos últimos 30 dias com o gargalo e quantas clínicas A/B ainda não foram tocadas. Tudo é contado pelo movimento do card.",
       annotations: { readOnlyHint: true },
     },
     async () => {
@@ -48,7 +48,7 @@ export function registrarFerramentasDeProspeccao(server: McpServer, conexao: Con
         },
         fila: placar.fila,
         mes: limpar({
-          passadasACromatic: placar.mes.passadas,
+          ganhos: placar.mes.passadas,
           meta: placar.metaPassadas,
           projecao: placar.mes.projecao,
           qualificadas: placar.mes.qualificadas,
@@ -59,7 +59,7 @@ export function registrarFerramentasDeProspeccao(server: McpServer, conexao: Con
         }),
         contaDeTrasParaFrente: placar.conta
           ? {
-              umaPassadaACada: `${placar.conta.directsPorPassada} primeiras mensagens`,
+              umGanhoACada: `${placar.conta.directsPorPassada} primeiras mensagens`,
               mensagensPorDia: placar.conta.directsPorDia,
               seguidasPorDia: placar.conta.seguidasPorDia,
             }

@@ -2,7 +2,7 @@
 /**
  * Placar de prospecção (09/12/2026), inspirado no Receita Previsível: a
  * atividade do dia (seguir, mandar a primeira mensagem, ligar) separada do
- * resultado (clínica passada à Cromatic), e as duas ligadas pela matemática
+ * resultado (Ganho: clínica passada à Cromatic), e as duas ligadas pela matemática
  * do funil. Só contas puras aqui; a leitura mora em `consultas/prospeccao.ts`.
  *
  * Tudo é contado pelo movimento do card no funil "Prospecção Instagram"
@@ -120,7 +120,7 @@ export const CONFIG_PADRAO: ConfigProspeccao = {
     Simulação: 40,
     "Pré-análise": 60,
     Demonstração: 70,
-    "Passada à Cromatic": 60,
+    Ganho: 60,
   },
 };
 
@@ -300,7 +300,7 @@ export function probabilidade(taxas: readonly TaxaEtapa[], de: number, ate: numb
 export interface ContaReversa {
   metaPassadas: number;
   diasNoMes: number;
-  /** De cada direct, a chance de virar clínica passada à Cromatic. */
+  /** De cada direct, a chance de virar Ganho. */
   chancePorDirect: number;
   directsPorPassada: number;
   directsNoMes: number;
