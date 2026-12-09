@@ -17,6 +17,7 @@ import {
   Send,
   Smartphone,
   SlidersVertical,
+  Target,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -116,6 +117,22 @@ export const GRUPOS: GrupoMenu[] = [
   {
     titulo: "Prospecção",
     itens: [
+      {
+        href: "/negocios/prospeccao",
+        rotulo: "Placar",
+        icone: Target,
+        sinonimos: [
+          "placar de prospeccao",
+          "receita previsivel",
+          "meta do dia",
+          "metas",
+          "dashboard",
+          "seguidas",
+          "primeira mensagem",
+          "direct",
+          "conversao",
+        ],
+      },
       {
         href: "/empresas/raspagem",
         rotulo: "Raspagem",

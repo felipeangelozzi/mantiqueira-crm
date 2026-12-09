@@ -104,6 +104,7 @@ import {
 } from "./formato";
 import { registrarFerramentasDeEscrita } from "./ferramentasEscrita";
 import { registrarFerramentasDeMidias } from "./ferramentasMidias";
+import { registrarFerramentasDeProspeccao } from "./ferramentasProspeccao";
 import * as p from "./parametros";
 
 /**
@@ -1193,6 +1194,7 @@ export function registrarFerramentas(server: McpServer, conexao: ConexaoDoMcp) {
 
   // Calendário de mídias (08/12/2026).
   registrarFerramentasDeMidias(server, conexao);
+  registrarFerramentasDeProspeccao(server, conexao);
 }
 
 /* ----------------------------------------------------------- Pedaços */
