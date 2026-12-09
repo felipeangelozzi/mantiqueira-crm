@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { linkDoInstagram } from "@/lib/regiao";
+import { LinkInstagram } from "@/components/ui/LinkInstagram";
 import {
   Button,
   Card,
@@ -201,15 +202,13 @@ export default async function PaginaEmpresa({
               </Campo>
               <Campo rotulo="Instagram">
                 {linkDoInstagram(empresa.instagram) ? (
-                  <a
-                    href={linkDoInstagram(empresa.instagram)!}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <LinkInstagram
+                    instagram={empresa.instagram}
                     className="inline-flex items-center gap-1.5 text-acento underline-offset-4 hover:underline"
                   >
                     {empresa.instagram}
                     <Icone nome="externo" tamanho={13} />
-                  </a>
+                  </LinkInstagram>
                 ) : (
                   empresa.instagram ?? "—"
                 )}
