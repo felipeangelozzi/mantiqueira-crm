@@ -238,11 +238,13 @@ test("os grupos da matriz seguem o menu, na ordem do menu", () => {
     titulo: grupo.titulo ?? "Início",
     // A Demo molPay não é área: ela não entra na matriz.
     // Raspagem e Região moram em /empresas: a área já está em Cadastros.
+    // O Placar mora em /negocios: a área já está em Comercial.
     areas: grupo.itens
       .map((i) => areaDaRota(i.href))
       .filter((a) => a !== null)
       .filter((a, i, todas) => todas.indexOf(a) === i)
-      .filter((a) => grupo.titulo === "Cadastros" || a !== "empresas"),
+      .filter((a) => grupo.titulo === "Cadastros" || a !== "empresas")
+      .filter((a) => grupo.titulo === "Comercial" || a !== "negocios"),
   }));
 
   assert.deepEqual(
