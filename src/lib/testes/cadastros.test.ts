@@ -7,10 +7,14 @@ import {
   dominioDoSite,
   empresaDuplicada,
   formatarCnpj,
+  instagramParaGravar,
+  instagramValido,
   mesmoCnpj,
   mesmoDominio,
   mesmoEmail,
   normalizarEmail,
+  whatsappParaGravar,
+  whatsappValido,
   type ContatoDigitado,
   type EmpresaDigitada,
 } from "../cadastros.ts";
@@ -212,4 +216,36 @@ test("segmento e faixa em branco viram nulo", () => {
 test("o lote é texto livre e vai como foi digitado, sem espaço sobrando", () => {
   const linha = dadosDaEmpresa(empresa({ lote: "  Lote 2 - 138-170km de SJBV " }));
   assert.equal(linha.lote, "Lote 2 - 138-170km de SJBV");
+});
+
+test("Instagram vira @perfil em minúsculas, venha como vier", () => {
+  assert.equal(instagramParaGravar("clinicabella"), "@clinicabella");
+  assert.equal(instagramParaGravar(" @ClinicaBella "), "@clinicabella");
+  assert.equal(instagramParaGravar("https://www.instagram.com/clinica.bella/"), "@clinica.bella");
+  assert.equal(instagramParaGravar("instagram.com/clinica_bella?igsh=abc"), "@clinica_bella");
+  assert.equal(instagramParaGravar(""), null);
+});
+
+test("Instagram que não parece perfil é barrado; vazio passa (apaga)", () => {
+  assert.equal(instagramValido(""), true);
+  assert.equal(instagramValido("clinica bella"), false);
+  assert.equal(instagramValido("https://www.instagram.com/p/Cxyz/"), false);
+});
+
+test("WhatsApp grava só dígitos com 55, celular ou fixo", () => {
+  assert.equal(whatsappParaGravar("(12) 99123-4567"), "5512991234567");
+  assert.equal(whatsappParaGravar("+55 12 3921-0000"), "551239210000");
+  assert.equal(whatsappParaGravar("5512991234567"), "5512991234567");
+  assert.equal(whatsappParaGravar(""), null);
+  assert.equal(whatsappValido("9123-4567"), false);
+  assert.equal(whatsappValido(""), true);
+});
+
+test("Instagram e WhatsApp só entram na linha quando vieram", () => {
+  const sem = dadosDaEmpresa(empresa());
+  assert.equal("instagram" in sem, false);
+  assert.equal("whatsapp" in sem, false);
+  const com = dadosDaEmpresa(empresa({ instagram: "@Bella", whatsapp: "" }));
+  assert.equal(com.instagram, "@bella");
+  assert.equal(com.whatsapp, null);
 });

@@ -768,6 +768,8 @@ export function registrarFerramentasDeEscrita(
           razaoSocial: entrada.razaoSocial ?? "",
           score: entrada.score ?? null,
           descricao: entrada.descricao ?? "",
+          instagram: entrada.instagram ?? "",
+          whatsapp: entrada.whatsapp ?? "",
         },
         supabase,
       );

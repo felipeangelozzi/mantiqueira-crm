@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Button, Icone, TextField } from "@/components/ui";
-import type { Duplicado, EmpresaDigitada } from "@/lib/cadastros";
+import {
+  instagramValido,
+  whatsappValido,
+  type Duplicado,
+  type EmpresaDigitada,
+} from "@/lib/cadastros";
 import { cnpjValido } from "@/lib/validadores";
 import {
   ESTAGIO_EMPRESA,
@@ -119,6 +124,8 @@ function Dialogo({
   const [nome, setNome] = useState(iniciais?.nome ?? "");
   const [cnpj, setCnpj] = useState(iniciais?.cnpj ?? "");
   const [site, setSite] = useState(iniciais?.site ?? "");
+  const [instagram, setInstagram] = useState(iniciais?.instagram ?? "");
+  const [whatsapp, setWhatsapp] = useState(iniciais?.whatsapp ?? "");
   const [cidade, setCidade] = useState(iniciais?.cidade ?? "");
   const [uf, setUf] = useState(iniciais?.uf ?? "");
   const [segmentos, setSegmentos] = useState<string[]>(
@@ -163,6 +170,8 @@ function Dialogo({
 
   const repetidaAtual = cnpj.trim() || site.trim() ? repetida : null;
   const cnpjRuim = cnpj.trim().length > 0 && !cnpjValido(cnpj);
+  const instagramRuim = !instagramValido(instagram);
+  const whatsappRuim = !whatsappValido(whatsapp);
 
   function salvar() {
     setErro(null);
@@ -170,6 +179,8 @@ function Dialogo({
       nome,
       cnpj,
       site,
+      instagram,
+      whatsapp,
       cidade,
       uf,
       segmento: segmentos[0] ?? "",
@@ -275,6 +286,26 @@ function Dialogo({
               value={site}
               onChange={(e) => setSite(e.target.value)}
               placeholder="clinicabella.com.br"
+            />
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            <TextField
+              rotulo="Instagram"
+              value={instagram}
+              onChange={(e) => setInstagram(e.target.value)}
+              placeholder="@clinicabella"
+              autoCapitalize="none"
+              autoCorrect="off"
+              erro={instagramRuim ? "Use @perfil ou o link do perfil." : undefined}
+            />
+            <TextField
+              rotulo="WhatsApp"
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
+              placeholder="(12) 99123-4567"
+              inputMode="tel"
+              erro={whatsappRuim ? "Use DDD e número." : undefined}
             />
           </div>
 

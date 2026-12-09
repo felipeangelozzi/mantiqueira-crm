@@ -155,6 +155,8 @@ export default async function PaginaEmpresa({
                 nome: empresa.nome,
                 cnpj: empresa.cnpj ?? "",
                 site: empresa.site ?? "",
+                instagram: empresa.instagram ?? "",
+                whatsapp: empresa.whatsapp ?? "",
                 cidade: empresa.cidade ?? "",
                 uf: empresa.uf ?? "",
                 segmento: empresa.segmento ?? "",
