@@ -212,6 +212,7 @@ export function Kanban({
         colunas={colunasNaTela}
         aoMover={soltar}
         logos={logos}
+        podeMover={podeMover}
         className="md:hidden"
       />
 
@@ -291,6 +292,8 @@ export function Kanban({
                   logoPath={logos[negocio.empresa_id ?? ""] ?? null}
                   arrastando={arrastando === negocio.id}
                   podeMover={podeMover}
+                  colunas={colunasNaTela}
+                  aoMover={(etapa) => soltar(negocio, etapa)}
                   aoComecar={() => setArrastando(negocio.id ?? null)}
                   aoTerminar={() => setArrastando(null)}
                 />
@@ -330,6 +333,8 @@ function Cartao({
   logoPath,
   arrastando,
   podeMover,
+  colunas,
+  aoMover,
   aoComecar,
   aoTerminar,
 }: {
@@ -338,6 +343,8 @@ function Cartao({
   logoPath: string | null;
   arrastando: boolean;
   podeMover: boolean;
+  colunas: ColunaEnviada[];
+  aoMover: (etapa: Etapa) => void;
   aoComecar: () => void;
   aoTerminar: () => void;
 }) {
@@ -358,12 +365,25 @@ function Cartao({
         negocio.sem_tarefa && "border-l-2 border-l-atencao",
       )}
     >
-      <Link
-        href={`/negocios/${negocio.id}`}
-        className="block text-[13px] font-semibold text-texto no-underline hover:underline"
-      >
-        {negocio.titulo}
-      </Link>
+      <div className="flex items-start justify-between gap-2">
+        <Link
+          href={`/negocios/${negocio.id}`}
+          className="block min-w-0 flex-1 text-[13px] font-semibold text-texto no-underline hover:underline"
+        >
+          {negocio.titulo}
+        </Link>
+        {/* Mover sem arrastar: atalho para funil comprido, em que a etapa de
+            destino fica fora da tela. Passa pelas mesmas regras do arrasto
+            (obrigatórios da etapa, motivo de perda). */}
+        {podeMover ? (
+          <MenuMover
+            colunas={colunas}
+            etapaAtual={negocio.etapa_id}
+            aoEscolher={aoMover}
+            compacto
+          />
+        ) : null}
+      </div>
       <p className="flex min-w-0 items-center gap-1.5 text-[12px] text-texto-suave">
         {negocio.empresa_id ? (
           <LogoEmpresa
@@ -446,11 +466,13 @@ function AbasDoCelular({
   colunas,
   aoMover,
   logos,
+  podeMover,
   className,
 }: {
   colunas: ColunaEnviada[];
   aoMover: (negocio: NegocioDaLista, etapa: Etapa) => void;
   logos: Record<string, string>;
+  podeMover: boolean;
   className?: string;
 }) {
   const [aba, setAba] = useState(0);
@@ -511,11 +533,13 @@ function AbasDoCelular({
               >
                 {negocio.titulo}
               </Link>
-              <MenuMover
-                colunas={colunas}
-                etapaAtual={negocio.etapa_id}
-                aoEscolher={(etapa) => aoMover(negocio, etapa)}
-              />
+              {podeMover ? (
+                <MenuMover
+                  colunas={colunas}
+                  etapaAtual={negocio.etapa_id}
+                  aoEscolher={(etapa) => aoMover(negocio, etapa)}
+                />
+              ) : null}
             </div>
             <p className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-texto-suave">
               {negocio.empresa_id ? (
@@ -573,10 +597,13 @@ function MenuMover({
   colunas,
   etapaAtual,
   aoEscolher,
+  compacto = false,
 }: {
   colunas: ColunaEnviada[];
   etapaAtual: string | null;
   aoEscolher: (etapa: Etapa) => void;
+  /** No cartão do computador: botão pequeno, que não briga com o título. */
+  compacto?: boolean;
 }) {
   return (
     <div className="flex-none">
@@ -588,9 +615,17 @@ function MenuMover({
             {...p}
             type="button"
             aria-label="Mover para…"
-            className="inline-flex h-toque w-toque cursor-pointer items-center justify-center rounded-controle border border-linha text-texto-2"
+            title="Mover para…"
+            draggable={false}
+            className={cn(
+              "inline-flex cursor-pointer items-center justify-center rounded-controle border border-linha text-texto-2",
+              compacto
+                ? "h-6 gap-1 px-1.5 text-[11px] font-semibold hover:border-acento hover:text-texto"
+                : "h-toque w-toque",
+            )}
           >
-            <Icone nome="seta" tamanho={16} />
+            {compacto ? "Mover" : null}
+            <Icone nome="seta" tamanho={compacto ? 12 : 16} />
           </button>
         )}
         itens={colunas.map((coluna) => ({
